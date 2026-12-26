@@ -106,14 +106,14 @@
   .pill.keep{background:#e6f4ea;color:#1e6b35}.pill.back{background:#fde8e8;color:#a01a2f}.pill.half{background:#fff1d6;color:#8a5a00}
   .mean{color:var(--muted);font-size:.82rem}
   footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px}
-  @media print{nav,.bar .btn,#sim,header .xi{display:none!important}.step-b{display:block!important}.panel:not(.on){display:none!important}.btn,.spk{display:none!important}body{background:#fff}}
+  @media print{nav,.bar .btn,#sim,header .xi,.filter{display:none!important}.step-b{display:block!important}.panel:not(.on){display:none!important}.btn,.spk{display:none!important}body{background:#fff}}
 </style>
 </head>
 <body>
 <header>
   <span class="xi l">囍</span><span class="xi r">囍</span>
   <h1>媒人<span>模擬工作</span></h1>
-  <p>訂婚日・結婚日｜流程時間軸・吉祥話・情境練習　<small>v1.2</small></p>
+  <p>訂婚日・結婚日｜流程時間軸・吉祥話・情境練習　<small>v1.3</small></p>
 </header>
 
 <nav>
@@ -138,10 +138,20 @@
   </section>
 
   <section class="panel" id="p-prep">
-    <div class="card"><h3>💍 訂婚日 媒人要帶的東西</h3><div class="cl" id="cl-eng"></div></div>
-    <div class="card"><h3>🎎 結婚日 媒人要帶的東西</h3><div class="cl" id="cl-wed"></div></div>
-    <div class="card"><h3>📞 事前要跟雙方確認</h3><div class="cl" id="cl-ask"></div></div>
-    <div class="card"><h3>🧧 媒人禮（謝媒）參考</h3>
+    <div class="filter" id="pfilter">
+      <button data-pf="all" class="on">全部</button>
+      <button data-pf="mm">🧑‍🤝‍🧑 媒人準備</button>
+      <button data-pf="groom">🤵 男方準備</button>
+      <button data-pf="bride">👰 女方準備</button>
+    </div>
+    <div class="card" data-role="mm"><h3>💍 訂婚日 媒人要帶的東西</h3><div class="cl" id="cl-eng"></div></div>
+    <div class="card" data-role="mm"><h3>🎎 結婚日 媒人要帶的東西</h3><div class="cl" id="cl-wed"></div></div>
+    <div class="card" data-role="groom"><h3>🤵 訂婚日 男方要準備的東西</h3><div class="cl" id="cl-groom-eng"></div></div>
+    <div class="card" data-role="bride"><h3>👰 訂婚日 女方要準備的東西</h3><div class="cl" id="cl-bride-eng"></div></div>
+    <div class="card" data-role="groom"><h3>🤵 結婚日 男方要準備的東西</h3><div class="cl" id="cl-groom-wed"></div></div>
+    <div class="card" data-role="bride"><h3>👰 結婚日 女方要準備的東西</h3><div class="cl" id="cl-bride-wed"></div></div>
+    <div class="card" data-role="mm"><h3>📞 事前要跟雙方確認</h3><div class="cl" id="cl-ask"></div></div>
+    <div class="card" data-role="mm"><h3>🧧 媒人禮（謝媒）參考</h3>
       <ul>
         <li>訂婚、結婚當天雙方家長各自包紅包給媒人，通常男女方各包一份，金額取雙數吉利數字。</li>
         <li>傳統「謝媒」會送豬腳（蹄膀）或豬腿、雞、酒等，現在多以紅包＋伴手禮代替。</li>
@@ -149,7 +159,10 @@
         <li>收下時說：「多謝！祝恁兩家親情好、新人幸福美滿。」</li>
       </ul>
     </div>
-    <button class="btn ghost" id="resetAll">清除所有勾選紀錄</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn gold" onclick="window.print()">🖨️ 列印準備清單</button>
+      <button class="btn ghost" id="resetAll">清除所有勾選紀錄</button>
+    </div>
   </section>
 
   <section class="panel" id="p-words">
@@ -300,6 +313,44 @@ const FLOWS = {
 const CHECKLISTS = {
   'cl-eng':['聘禮清單（列印兩份）','雙方家長與主要親友名單、稱謂','紅包袋（多備數個）','吉時表／流程表','手機充飽電＋行動電源','面紙、筆','雙方聯絡電話'],
   'cl-wed':['迎娶流程表＋吉時表','米篩或黑傘','新娘摸橘子紅包、開車門紅包、闖關紅包','扇子（丟扇用）','喜糖','面紙、安全別針、OK 繃','喜宴致詞小抄','雙方聯絡電話'],
+  'cl-groom-eng':[
+    '大小聘金（依雙方協議裝紅包袋，取雙數吉利數字）',
+    '訂婚金飾組（三金／四金／五金）與交換戒指（金戒、鑽戒）',
+    '喜餅（大餅／西式喜餅，盒數取雙數）',
+    '六禮或十二禮（禮香、禮炮、禮燭、四色糖、福圓等，備妥雙份禮單）',
+    '禮車車隊（雙數，多為 6 或 12 輛）與搬聘禮親友（雙數）',
+    '紅包：開門禮、壓茶甌紅包（喝茶親友每人一份）、媒人禮、司機／扛禮紅包',
+    '鞭炮或環保禮炮（出發與抵達時使用）'
+  ],
+  'cl-bride-eng':[
+    '奉茶用甜茶（紅棗、桂圓、糖）與茶杯組（雙數，依男方喝茶人數多備 1～2 杯）',
+    '客廳中央高椅與小矮凳（戴戒指時新娘面朝外坐用）',
+    '祭祖供品與香燭（向女方祖先稟告婚事）',
+    '回禮新郎「頭尾」（帽子、西裝／襯衫、領帶、皮帶、皮夾、皮鞋，依協議增減）',
+    '給新郎的交換戒指（金戒或對戒；手錶、金項鍊可選）',
+    '退回的部分聘禮與大聘（依協議裝妥成雙、不空盒）',
+    '紅包：媒人禮、好命婆紅包、搬禮／開車回禮紅包',
+    '訂婚宴與主桌安排、迎賓鞭炮、橘子或蘋果（男童迎新郎用）'
+  ],
+  'cl-groom-wed':[
+    '禮車車隊（雙數）、車頭彩與手把花；主禮車掛帶根青竹綁豬肉（依家庭習俗）',
+    '新娘捧花、主婚人／伴郎伴娘胸花、迎娶鞭炮或環保禮炮',
+    '紅包：開門禮、闖關討喜紅包、好命婆紅包、伴郎／司機／工作人員紅包、媒人禮',
+    '進門儀式用品：橘子或蘋果 2 顆（男童端盤請新娘摸）、火爐（炭爐）、瓦片',
+    '祭祖供品與香燭（拜男方祖先）、甜湯圓或桂圓紅棗茶（入洞房吃甜湯）',
+    '新房與安床佈置（新床罩、坐床用長凳或雙椅套新郎長褲）',
+    '喜宴接待、主桌座位安排、送客喜糖與喜糖籃'
+  ],
+  'cl-bride-wed':[
+    '新娘婚紗、頭紗、新鞋與嫁妝用品（依雙方協議準備）',
+    '帶路雞（傳統活雞或現代布偶／金雞擺飾）、扇子兩把（1 把丟扇、1 把帶進男方家）',
+    '潑水用臉盆與清水（現代簡化可省略）、迎娶鞭炮',
+    '迎賓甜茶／點心、兩顆橘子或蘋果（男童端盤請新郎下車用）',
+    '祭祖香燭（拜別前拜女方祖先）、面紙（拜別父母備用）',
+    '新娘隨身紅包：摸橘子紅包、壓箱／探房紅包（依習俗）',
+    '紅包：媒人禮、伴娘／好命婆／幫忙親友紅包',
+    '壓箱行李（通常 2 只行李箱，內放新娘衣物與吉利小物）'
+  ],
   'cl-ask':['訂婚／結婚吉時（含出發、抵達、進門時間）','聘金收多少、退多少，大小聘如何處理','六禮／十二禮要準備哪些','車隊數量與座位安排','女方回禮（頭尾）內容','是否有潑水、丟扇、過火爐等儀式','好命婆／男童是誰','喜宴桌次、媒人座位、是否上台致詞']
 };
 
@@ -421,13 +472,19 @@ document.getElementById('simPrev').onclick=()=>{if(sim.i>0){sim.i--;drawSim();}}
 document.getElementById('simClose').onclick=closeSim;
 
 /* ================= 準備清單 ================= */
+let pf='all';
 function renderCL(){
   for(const id in CHECKLISTS){
     document.getElementById(id).innerHTML=CHECKLISTS[id].map((t,i)=>{
       const key=id+i; return `<label><input type="checkbox" data-c="${key}" ${S.cl[key]?'checked':''}><span>${esc(t)}</span></label>`;
     }).join('');
   }
+  document.querySelectorAll('#pfilter button').forEach(b=>b.classList.toggle('on',b.dataset.pf===pf));
+  document.querySelectorAll('#p-prep .card[data-role]').forEach(c=>{
+    c.style.display=(pf==='all'||c.dataset.role===pf)?'':'none';
+  });
 }
+document.getElementById('pfilter').onclick=e=>{if(e.target.dataset.pf){pf=e.target.dataset.pf;renderCL();}};
 document.getElementById('p-prep').addEventListener('change',e=>{if(e.target.dataset.c){S.cl[e.target.dataset.c]=e.target.checked;save();}});
 document.getElementById('resetAll').onclick=()=>{if(confirm('確定清除所有勾選與完成紀錄？')){S={done:{},cl:{},start:S.start,gift:S.gift};save();renderAll();}};
 
