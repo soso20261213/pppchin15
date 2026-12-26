@@ -113,7 +113,7 @@
 <header>
   <span class="xi l">囍</span><span class="xi r">囍</span>
   <h1>媒人<span>模擬工作</span></h1>
-  <p>訂婚日・結婚日｜流程時間軸・吉祥話・情境練習　<small>v1.3</small></p>
+  <p>訂婚日・結婚日｜流程時間軸・吉祥話・情境練習　<small>v1.4</small></p>
 </header>
 
 <nav>
@@ -559,9 +559,14 @@ function renderGift(){
   if(gold.length) rows+=`<tr><td><b>金飾（${goldName}）</b><div class="mean">${gold.map(esc).join('、')}</div></td><td>${pill('keep','收下，金飾是給新娘的，不退回')}</td></tr>`;
   items.forEach(x=>rows+=`<tr><td><b>${esc(x.n)}</b><div class="mean">${esc(x.m)}</div></td><td>${pill(x.h,x.ht)}</td></tr>`);
   // 回禮
+  const noPin=(g.pin==='none'||g.pin==='token');
   const back=[
     '<b>頭尾（新郎全身行頭，「從頭到尾」）</b>：帽子、西裝或襯衫、領帶、皮帶、皮夾、皮鞋',
-    gold.length?'<b>新郎戒指</b>：交換戒指時由新娘幫新郎戴上（金戒或對戒）':'<b>新郎戒指</b>（若有交換戒指）',
+    gold.length
+      ?(noPin
+        ?'<b>新郎戒指（可不另回男方金項鍊）</b>：女方已不收／全退聘金時，三金可視為婆婆疼媳婦的見面心意，回禮以頭尾＋交換戒指或手錶為主，事前由媒人講開即可'
+        :'<b>新郎金飾／戒指</b>：傳統台灣文定多由岳母回贈新郎金項鍊＋金戒指；若雙方講好簡化，也可只回交換戒指、手錶或改用租借')
+      :'<b>新郎戒指</b>（若有交換戒指）',
     '<b>手錶</b>：常見的回禮，象徵「惜時、守時」（可選）',
     '<b>退回的聘禮</b>：依上表「退回／收部分」的項目，裝好讓男方帶回'+(g.pin==='small'?'（含大聘）':g.pin==='token'?'（含聘金）':''),
     '<b>回禮紅包</b>：給男方幫忙搬聘禮的人、開車的人（金額小、雙數）',
@@ -569,16 +574,29 @@ function renderGift(){
   ];
   if(g.pin==='all') back.push('<b>嫁妝</b>：女方全收聘金時，常以嫁妝回饋（可在結婚日一起送）');
   const says=[P.say];
-  if(gold.length) says.push(`${goldName}戴上身，富貴滿家門！`);
+  if(gold.length){
+    says.push(`${goldName}戴上身，富貴滿家門！`);
+    if(noPin) says.push(`女方免收聘金有夠大氣，這套${goldName}是婆婆疼媳婦的心意，女方回頭尾搭戒指就真圓滿囉！`);
+  }
   says.push(`${setName}送入來，雙雙對對好事來！`,'有來有去，親情才會長長久久！');
   const notes=[...P.note,
     '聘金、紅包金額取吉利數字（如 6、8、9、12、16、36、66、88、120…），避開「4」。',
     '女方「收一半、退一半」的禮品，表示有來有往；退回時不可空盒，數量要雙數。',
     '所有收退內容請在訂婚前由媒人跟雙方確認，並列成清單一式兩份。'];
+  const goldTalk='女方這邊已經體諒不收聘金了，三金就當作男方疼惜新娘的見面心意；女方回禮準備新郎頭尾和交換戒指，就不另外買男方金項鍊，兩家都輕鬆圓滿喔！';
   document.getElementById('giftOut').innerHTML=`
    <div class="card"><h3>📦 男方準備・女方收退（${setName}${goldName?'＋'+goldName:''}）</h3>
      <table class="g"><tr><th>男方準備</th><th>女方處理</th></tr>${rows}</table></div>
    <div class="card"><h3>🎀 女方回禮給男方</h3><ul>${back.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div class="card"><h3>💡 不收聘金時，三金要不要回禮？媒人怎麼談</h3>
+     <ul>
+       <li><b>婚冊與傳統說法</b>：婚冊寫三金「全收、不退回」是指不退原物；台灣傳統文定講究互贈（岳母回新郎金項鍊＋戒指），大陸習俗則歸在彩禮內、女方通常不回金飾。</li>
+       <li><b>不收聘金、只留女方金飾（最常見）</b>：把三金當作婆婆疼媳婦的見面心意，女方回禮以<b>新郎頭尾（衣鞋）＋交換對戒／手錶</b>為主，不另買男方金項鍊，避免「沒收聘金還倒貼」。</li>
+       <li><b>單純交換對戒</b>：訂婚當天只交換對戒，不走「岳母回戴金項鍊」流程；婆婆若想送金飾可私下送或單純幫新娘戴上，避免場面冷掉。</li>
+       <li><b>金飾用租的或雙方都不買</b>：單純為了儀式感與拍照，直接銀樓租一套或講好雙方都免買，省錢也最沒爭議。</li>
+     </ul>
+     <div class="say"><div class="txt">${esc(goldTalk)}<small>事前由媒人替兩家講開的溝通話術</small></div><button class="spk" data-t="${esc(goldTalk)}">🔊</button></div>
+   </div>
    <div class="card"><h3>🗣️ 媒人點交時怎麼說</h3>${says.map(t=>`<div class="say"><div class="txt">${esc(t)}</div><button class="spk" data-t="${esc(t)}">🔊</button></div>`).join('')}</div>
    <div class="card"><h3>⚠️ 禮儀提醒</h3><ul>${notes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
      <button class="btn gold sm" onclick="window.print()">🖨️ 列印這份清單</button></div>`;
