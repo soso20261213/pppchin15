@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>媒人模擬工作｜訂婚日・結婚日</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#b3122b">
+<style>
+  :root{
+    --red:#b3122b; --red2:#d7263d; --gold:#e8b64c; --gold2:#fff4d6;
+    --ink:#3a1d12; --muted:#8a6d5d; --bg:#fff8ef; --card:#fff; --line:#f0dcc0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  header{background:linear-gradient(135deg,var(--red),#7d0b1d);color:#fff;padding:18px 16px 14px;text-align:center;position:relative}
+  header h1{margin:0;font-size:1.45rem;letter-spacing:2px}
+  header h1 span{color:var(--gold)}
+  header p{margin:4px 0 0;font-size:.85rem;opacity:.85}
+  .xi{position:absolute;top:10px;font-size:1.6rem;color:var(--gold);opacity:.9}
+  .xi.l{left:14px}.xi.r{right:14px}
+  nav{display:flex;gap:6px;padding:10px;background:#fff;position:sticky;top:0;z-index:5;border-bottom:2px solid var(--line);overflow-x:auto}
+  nav button{flex:1;min-width:84px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 10px;font-size:.95rem;font-weight:700;cursor:pointer;white-space:nowrap}
+  nav button.on{background:var(--red);border-color:var(--red);color:#fff}
+  main{max-width:860px;margin:0 auto;padding:14px 12px 90px}
+  .panel{display:none}.panel.on{display:block}
+  .bar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .bar label{font-weight:700;font-size:.9rem}
+  .bar input[type=time]{font-size:1rem;padding:5px 8px;border:1px solid var(--line);border-radius:8px}
+  .btn{border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:.95rem;cursor:pointer;background:var(--red);color:#fff}
+  .btn.gold{background:var(--gold);color:var(--ink)}
+  .btn.ghost{background:#fff;color:var(--red);border:2px solid var(--red)}
+  .btn.sm{padding:5px 10px;font-size:.82rem}
+  .prog{flex-basis:100%;height:10px;background:#f6e6cf;border-radius:99px;overflow:hidden}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red2));transition:width .4s}
+  .progtxt{font-size:.85rem;color:var(--muted)}
+  .timeline{position:relative;padding-left:22px}
+  .timeline:before{content:"";position:absolute;left:8px;top:4px;bottom:4px;width:3px;background:var(--line);border-radius:3px}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:.2s}
+  .step:before{content:"";position:absolute;left:-19px;top:18px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
+  .step.done{opacity:.6}
+  .step.done:before{background:var(--red);border-color:var(--red)}
+  .step-h{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer}
+  .step-h .t{font-weight:800;color:var(--red);font-size:.95rem;min-width:52px}
+  .step-h .n{flex:1;font-weight:800;font-size:1.05rem}
+  .step-h .tag{font-size:.75rem;background:var(--gold2);color:#8a5a00;border-radius:99px;padding:2px 8px;white-space:nowrap}
+  .chk{width:26px;height:26px;accent-color:var(--red);cursor:pointer;flex-shrink:0}
+  .step-b{display:none;padding:0 14px 14px;border-top:1px dashed var(--line)}
+  .step.open .step-b{display:block}
+  .sec{margin-top:10px}
+  .sec h4{margin:0 0 4px;font-size:.88rem;color:var(--muted)}
+  .sec ul{margin:0;padding-left:20px}
+  .say{background:linear-gradient(135deg,#fff3f3,#fff8e6);border-left:5px solid var(--red);border-radius:10px;padding:10px 12px;margin-top:6px;font-size:1.08rem;font-weight:700;display:flex;gap:8px;align-items:center}
+  .say .txt{flex:1}
+  .say small{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
+  .spk{border:none;background:var(--red);color:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer;flex-shrink:0;font-size:1rem}
+  .warn{background:#fff6e0;border:1px solid #f3d38a;border-radius:10px;padding:8px 10px;font-size:.9rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .card h3{margin:0 0 8px;color:var(--red)}
+  .cl label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+  .cl label:last-child{border:none}
+  .cl input{width:20px;height:20px;accent-color:var(--red);margin-top:3px;flex-shrink:0}
+  .cl input:checked+span{text-decoration:line-through;color:var(--muted)}
+  .filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .filter button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer;font-weight:700}
+  .filter button.on{background:var(--gold);border-color:var(--gold)}
+  /* 模擬模式 */
+  #sim{position:fixed;inset:0;background:linear-gradient(160deg,#7d0b1d,var(--red) 60%,#a01a2f);color:#fff;z-index:50;display:none;flex-direction:column}
+  #sim.on{display:flex}
+  .sim-top{display:flex;align-items:center;gap:10px;padding:12px 14px}
+  .sim-top .ttl{flex:1;font-weight:800}
+  .sim-top button{background:rgba(255,255,255,.18);border:none;color:#fff;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer}
+  .sim-prog{height:6px;background:rgba(255,255,255,.2);margin:0 14px;border-radius:9px;overflow:hidden}
+  .sim-prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+  .sim-body{flex:1;overflow:auto;padding:16px 18px;max-width:760px;width:100%;margin:0 auto}
+  .sim-body .time{color:var(--gold);font-weight:800;font-size:1.05rem}
+  .sim-body h2{margin:4px 0 12px;font-size:1.7rem}
+  .sim-body .box{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+  .sim-body .box h4{margin:0 0 6px;color:var(--gold)}
+  .sim-body ul{margin:0;padding-left:20px}
+  .sim-say{background:var(--gold2);color:var(--red);border-radius:16px;padding:16px;font-size:1.45rem;font-weight:900;text-align:center;margin-bottom:12px;position:relative}
+  .sim-say small{display:block;font-size:.85rem;color:var(--muted);font-weight:500;margin-top:4px}
+  .sim-say .spk{position:absolute;right:10px;top:10px}
+  .sim-quiz button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font-size:1rem;cursor:pointer}
+  .sim-quiz button.ok{background:#2e7d32;border-color:#81c784}
+  .sim-quiz button.no{background:#6d1b1b;border-color:#e57373}
+  .sim-quiz .exp{margin-top:6px;font-size:.92rem;color:var(--gold2)}
+  .sim-nav{display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+  .sim-nav button{flex:1;padding:14px;border-radius:14px;border:none;font-size:1.1rem;font-weight:900;cursor:pointer}
+  .sim-nav .prev{background:rgba(255,255,255,.18);color:#fff}
+  .sim-nav .next{background:var(--gold);color:var(--ink)}
+  .score{font-size:.9rem;background:rgba(0,0,0,.2);border-radius:99px;padding:3px 10px}
+  .end{text-align:center;padding-top:30px}
+  .end .big{font-size:4rem}
+  .opt{margin:8px 0}
+  .opt b{display:block;font-size:.9rem;margin-bottom:4px}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-weight:700;cursor:pointer;font-size:.9rem;color:var(--ink)}
+  .seg button.on{background:var(--red);border-color:var(--red);color:#fff}
+  table.g{width:100%;border-collapse:collapse;font-size:.92rem}
+  table.g th,table.g td{border-bottom:1px dashed var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+  table.g th{background:var(--gold2);color:#8a5a00;font-size:.85rem}
+  .pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:.78rem;font-weight:700;white-space:nowrap}
+  .pill.keep{background:#e6f4ea;color:#1e6b35}.pill.back{background:#fde8e8;color:#a01a2f}.pill.half{background:#fff1d6;color:#8a5a00}
+  .mean{color:var(--muted);font-size:.82rem}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px}
+  @media print{nav,.bar .btn,#sim,header .xi{display:none!important}.step-b{display:block!important}.panel:not(.on){display:none!important}.btn,.spk{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <span class="xi l">囍</span><span class="xi r">囍</span>
+  <h1>媒人<span>模擬工作</span></h1>
+  <p>訂婚日・結婚日｜流程時間軸・吉祥話・情境練習　<small>v1.0</small></p>
+</header>
+
+<nav>
+  <button data-tab="eng" class="on">💍 訂婚日</button>
+  <button data-tab="wed">🎎 結婚日</button>
+  <button data-tab="gift">🎁 聘禮回禮</button>
+  <button data-tab="prep">🧧 準備清單</button>
+  <button data-tab="words">🗣️ 吉祥話庫</button>
+</nav>
+
+<main>
+  <section class="panel on" id="p-eng"></section>
+  <section class="panel" id="p-wed"></section>
+
+  <section class="panel" id="p-gift">
+    <div class="card">
+      <h3>🎁 聘禮・回禮 組合產生器</h3>
+      <p class="progtxt" style="margin:0 0 8px">依雙方談好的條件選擇，下方自動列出：男方要準備什麼、女方收／退什麼、女方回禮、媒人怎麼說。</p>
+      <div id="giftOpts"></div>
+    </div>
+    <div id="giftOut"></div>
+  </section>
+
+  <section class="panel" id="p-prep">
+    <div class="card"><h3>💍 訂婚日 媒人要帶的東西</h3><div class="cl" id="cl-eng"></div></div>
+    <div class="card"><h3>🎎 結婚日 媒人要帶的東西</h3><div class="cl" id="cl-wed"></div></div>
+    <div class="card"><h3>📞 事前要跟雙方確認</h3><div class="cl" id="cl-ask"></div></div>
+    <div class="card"><h3>🧧 媒人禮（謝媒）參考</h3>
+      <ul>
+        <li>訂婚、結婚當天雙方家長各自包紅包給媒人，通常男女方各包一份，金額取雙數吉利數字。</li>
+        <li>傳統「謝媒」會送豬腳（蹄膀）或豬腿、雞、酒等，現在多以紅包＋伴手禮代替。</li>
+        <li>媒人禮多在喜宴結束、送客前後由家長私下交給媒人。</li>
+        <li>收下時說：「多謝！祝恁兩家親情好、新人幸福美滿。」</li>
+      </ul>
+    </div>
+    <button class="btn ghost" id="resetAll">清除所有勾選紀錄</button>
+  </section>
+
+  <section class="panel" id="p-words">
+    <div class="filter" id="wfilter"></div>
+    <div id="wlist"></div>
+  </section>
+  <footer>※ 各地、各家習俗不同，實際流程以雙方家長協議為準。本工具僅供練習與參考。</footer>
+</main>
+
+<div id="sim">
+  <div class="sim-top">
+    <span class="ttl" id="simTitle">模擬中</span>
+    <span class="score" id="simScore"></span>
+    <button id="simClose">✕ 結束</button>
+  </div>
+  <div class="sim-prog"><i id="simProg"></i></div>
+  <div class="sim-body" id="simBody"></div>
+  <div class="sim-nav">
+    <button class="prev" id="simPrev">◀ 上一步</button>
+    <button class="next" id="simNext">下一步 ▶</button>
+  </div>
+</div>
+
+<script>
+/* ================= 資料 ================= */
+// off：相對「出發時間」的分鐘數
+const FLOWS = {
+  eng:{
+    name:'訂婚日', icon:'💍', defStart:'09:00',
+    steps:[
+      {off:-60,title:'出發前最後確認',tag:'男方家',
+       todo:['到男方家集合，確認吉時與出發時間','依清單點交聘禮：大小聘金、喜餅、六禮或十二禮','確認車隊數量（雙數，多為 6 或 12 輛）與誰坐哪台車','準備好迎賓紅包、壓茶甌紅包，提醒男方家長'],
+       say:[{t:'今仔日好日子，兩姓結親成好事！',r:'出發前對男方家人打氣'}],
+       note:'聘禮清單最好列印兩份，男女方各一份，點交時才不會漏。',
+       q:{q:'車隊數量一般安排幾台比較吉利？',o:['5 台','6 台','7 台'],a:1,e:'婚禮講究「好事成雙」，車隊多用雙數 6 或 12 台。'}},
+      {off:0,title:'男方出發',tag:'車隊',
+       todo:['吉時一到，提醒鳴炮出發','媒人通常坐在男方第一或第二台車，負責帶路','途中跟女方聯絡，回報預計抵達時間'],
+       say:[{t:'車頭行出去，好運隨後來！',r:'車隊出發時'}],
+       note:'提前 10 分鐘打給女方，讓女方準備鳴炮迎接。'},
+      {off:40,title:'抵達女方家',tag:'女方家',
+       todo:['車隊到達，女方鳴炮迎接','女方晚輩（男童）幫新郎開車門、端茶或送橘子，新郎回贈紅包','媒人先下車，向女方家長問好並介紹男方家長、親友'],
+       say:[{t:'恭喜恭喜！男方來囉，好日子好時辰！',r:'下車向女方問好'},{t:'這位是新郎的爸爸、媽媽……',r:'媒人負責雙方介紹'}],
+       note:'媒人要記住雙方主要親友的稱謂，介紹時才順。',
+       q:{q:'抵達女方家時，誰應該先下車和女方打招呼？',o:['新郎','媒人','司機'],a:1,e:'媒人是雙方的橋樑，應先下車問好、引介雙方家長。'}},
+      {off:50,title:'納采・點交聘禮',tag:'女方家',
+       todo:['引導男方親友把聘禮依序搬進女方客廳','對照清單逐項點交，聘金、金飾當面交給女方家長','請女方家長將聘禮放到神桌前（祖先前）'],
+       say:[{t:'大餅送入來，親情好往來！',r:'喜餅搬入時'},{t:'聘禮雙雙對對，新人和和美美！',r:'點交完成時'}],
+       note:'搬聘禮的人數也以雙數為佳。'},
+      {off:60,title:'奉甜茶',tag:'儀式',
+       todo:['由好命婆（福氣人）牽新娘出廳','新娘依輩分順序向男方親友奉甜茶','媒人在旁逐一介紹稱謂，讓新娘開口稱呼'],
+       say:[{t:'食甜甜，予恁明年生後生！',r:'新娘奉茶時'},{t:'新娘真媠，男方好福氣！',r:'新娘出場時'}],
+       note:'新娘奉茶時媒人要提醒男方親友：茶喝完要等一下「壓茶甌」，杯子別先還。',
+       q:{q:'奉甜茶時，媒人主要的工作是？',o:['幫忙泡茶','在旁介紹稱謂、說吉祥話','負責收紅包'],a:1,e:'媒人要逐一介紹男方親友，讓新娘正確稱呼，並適時說好話。'}},
+      {off:75,title:'壓茶甌（收茶杯）',tag:'儀式',
+       todo:['新娘再出來收茶杯','男方親友將紅包摺好放入杯中，連杯子還給新娘','媒人提醒大家準備紅包'],
+       say:[{t:'茶甌圓圓，夫妻團圓！',r:'新娘收杯時'},{t:'紅包壓落去，新娘好福氣！',r:'親友放紅包時'}],
+       note:'紅包摺好放在杯上，金額取雙數。'},
+      {off:85,title:'戴戒指・戴金飾',tag:'儀式',
+       todo:['新娘坐在客廳中央高椅（面朝外，腳踩小矮凳）','新郎為新娘戴戒指（先金戒、後鑽戒）','新娘再為新郎戴戒指','準婆婆為新娘戴項鍊、金飾，新娘改口叫「媽」'],
+       say:[{t:'戒指戴落去，兩人做伙一世人！',r:'交換戒指時'},{t:'金戴手，富貴代代有！',r:'婆婆戴金飾時'}],
+       note:'老習俗：新娘戴戒指時手指可微彎，象徵日後不被吃得死死的，帶點趣味即可。',
+       q:{q:'戴戒指時新娘坐的位置，一般是？',o:['坐在房間床上','坐在客廳中央的高椅，面朝外','站在門口'],a:1,e:'新娘坐客廳中央高椅、腳踩矮凳，面朝外（象徵將出嫁）。'}},
+      {off:100,title:'女方祭祖',tag:'女方家',
+       todo:['點香向女方祖先稟告婚事','媒人陪同，協助提醒男女雙方上香順序'],
+       say:[{t:'祖公祖媽保庇，新人百年好合！',r:'祭祖時'}],
+       note:'祭祖由女方家長主導，媒人在旁輔助即可。'},
+      {off:110,title:'女方回禮',tag:'交接',
+       todo:['女方退回部分聘禮（如部分喜餅、聘金只收大聘或退回）','女方準備回禮給新郎：西裝、皮鞋、皮帶、錢包等（俗稱「頭尾」）','媒人確認回禮清單，協助搬上男方車'],
+       say:[{t:'有來有去，親情才會長長久久！',r:'女方回禮時'}],
+       note:'聘金收多少、退多少要事先講好，媒人負責兩邊確認，避免當天尷尬。詳細組合請看「🎁 聘禮回禮」分頁。'},
+      {off:130,title:'訂婚宴',tag:'宴客',
+       todo:['女方宴請雙方親友，媒人通常坐主桌','新人敬酒時，媒人可陪同說好話','宴席接近尾聲時，媒人提醒男方準備離開'],
+       say:[{t:'飲一杯，祝新人甜甜蜜蜜、早生貴子！',r:'敬酒時'}],
+       note:'訂婚宴通常由女方作東。'},
+      {off:200,title:'男方離開',tag:'禁忌',
+       todo:['男方離開時不說「再見」，安靜離開','新娘不出門送客','媒人帶頭向女方家長道謝、致意後離開'],
+       say:[{t:'今仔日辛苦恁，大家都歡喜！',r:'向女方家長致意（不說再見）'}],
+       note:'「再見」有再嫁之意，訂婚、結婚當天都要避免。',
+       q:{q:'男方離開女方家時，下列哪個做法正確？',o:['大聲說「再見！」','安靜離開、不說再見','請新娘送到車上'],a:1,e:'訂婚當天忌說「再見」，新娘也不送客。'}},
+      {off:210,title:'收工・謝媒',tag:'收尾',
+       todo:['回男方家回報，確認回禮已交接','雙方家長致贈媒人紅包','媒人記錄結婚日的吉時與準備事項，提醒雙方'],
+       say:[{t:'多謝！祝恁兩家親情好、新人幸福美滿！',r:'收媒人禮時'}],
+       note:'把結婚日需要的物品（帶路雞、米篩、青竹等）提前提醒雙方。'}
+    ]},
+  wed:{
+    name:'結婚日', icon:'🎎', defStart:'08:00',
+    steps:[
+      {off:-60,title:'男方祭祖・出發前確認',tag:'男方家',
+       todo:['男方祭祖，稟告今日迎娶','確認禮車布置、車隊數量（雙數）','禮車頭掛「帶根青竹」綁豬肉（防白虎），依家庭習俗準備','確認米篩、黑傘、扇子、喜糖、紅包都在車上'],
+       say:[{t:'新郎今仔日去娶某，萬事順利好彩頭！',r:'出發前'}],
+       note:'媒人最好自己再對一次清單，最常漏的是紅包和米篩。',
+       q:{q:'禮車上為何掛帶根青竹、綁豬肉？',o:['裝飾好看','有頭有尾、避白虎煞','給司機當午餐'],a:1,e:'帶根帶葉的青竹象徵有頭有尾，豬肉用來餵「白虎」避煞，屬傳統習俗。'}},
+      {off:0,title:'迎娶出發',tag:'車隊',
+       todo:['吉時鳴炮出發，媒人坐前導車','聯繫女方回報預計到達時間'],
+       say:[{t:'車隊行出去，娶個好新娘轉來！',r:'出發時'}],
+       note:'迎娶與回程路線最好不同（不走回頭路），事先規劃。'},
+      {off:40,title:'抵達女方・請新郎',tag:'女方家',
+       todo:['女方鳴炮迎接','男童端茶或捧橘子請新郎，新郎摸橘子、給紅包','媒人先下車向女方家長道喜'],
+       say:[{t:'新郎來娶新娘囉，好事成雙對！',r:'抵達時'}],
+       note:'紅包要預先交給伴郎或新郎放身上，避免手忙腳亂。'},
+      {off:45,title:'闖關・討喜',tag:'熱鬧',
+       todo:['伴娘團出題考新郎，伴郎幫忙過關','媒人居中協調，控制時間，不要誤了吉時','過關後新郎捧花見新娘'],
+       say:[{t:'新郎誠心誠意，伴娘手下留情喔！',r:'闖關卡關時打圓場'}],
+       note:'闖關最多 15～20 分鐘，媒人要盯緊時間。',
+       q:{q:'闖關時間拖太久，媒人該怎麼做？',o:['跟著一起起鬨','打圓場、提醒吉時，協助新郎過關','先回車上休息'],a:1,e:'媒人要掌控吉時，適時打圓場推進流程。'}},
+      {off:65,title:'拜別父母',tag:'儀式',
+       todo:['新人先拜女方祖先','新人向女方父母跪拜或鞠躬拜別','父親為新娘蓋頭紗','媒人說吉祥話，引導氣氛'],
+       say:[{t:'拜別爸母，感謝養育恩情；今日出嫁，夫妻和好一世人！',r:'拜別時'}],
+       note:'這段容易落淚，媒人準備面紙，語氣溫柔。'},
+      {off:80,title:'出門・遮米篩',tag:'禁忌',
+       todo:['新娘由父親或兄長牽出門','媒人或好命婆在新娘頭上撐米篩（或黑傘）','新娘出門不回頭'],
+       say:[{t:'米篩遮頭頂，新娘好命一世人！',r:'撐米篩出門時'}],
+       note:'米篩／黑傘有遮天、避邪之意，新娘頭頂不可直接見天。',
+       q:{q:'新娘出門時頭上撐米篩或黑傘的意義是？',o:['防曬','遮天避邪、新娘最大','讓攝影好拍'],a:1,e:'傳統上新娘地位當天最大，不可頂天，用米篩或黑傘遮擋並避邪。'}},
+      {off:85,title:'上禮車・丟扇・潑水',tag:'儀式',
+       todo:['新娘上禮車，車開動後丟扇子出窗外','女方家人撿起扇子，並潑一盆水（象徵嫁出去的女兒）','女方準備的「帶路雞」放上禮車','鳴炮，車隊出發'],
+       say:[{t:'扇放落，壞性留外家，好性帶過去！',r:'丟扇子時'}],
+       note:'丟扇子與潑水各家做法不同，現在很多家庭省略潑水，媒人事先問清楚。'},
+      {off:125,title:'抵達男方・摸橘子',tag:'男方家',
+       todo:['男方鳴炮迎接','男童捧兩顆橘子（或蘋果）請新娘，新娘摸橘子並回贈紅包','新娘由媒人或好命婆牽下車，米篩繼續遮頭'],
+       say:[{t:'摸橘子，雙雙對對大吉利！',r:'新娘摸橘子時'}],
+       note:'新娘紅包可由媒人先準備，交給新娘遞出。'},
+      {off:130,title:'過火爐・踩瓦片',tag:'儀式',
+       todo:['門口放火爐（或炭爐），新娘跨過','門檻前放瓦片，新娘一腳踩破','提醒新娘：不可踩門檻，要跨過去'],
+       say:[{t:'跨火爐，年年好運到！',r:'跨火爐時'},{t:'踏破瓦，無災無禍！',r:'踩瓦片時'}],
+       note:'旁邊要有人扶，穿婚紗高跟鞋特別小心安全。',
+       q:{q:'新娘進男方家門時，門檻要怎麼過？',o:['踩在門檻上','跨過門檻','從旁邊繞'],a:1,e:'傳統認為門檻代表門面，新娘要跨過、不可踩。'}},
+      {off:140,title:'拜堂・男方祭祖',tag:'儀式',
+       todo:['新人一起拜男方祖先','媒人提醒上香順序','新娘正式成為男方一份子'],
+       say:[{t:'祖先保庇，新人百年好合、子孫滿堂！',r:'拜祖先時'}],
+       note:'有些家庭會在這裡奉茶給長輩，媒人要事先問。'},
+      {off:150,title:'入洞房・坐床',tag:'儀式',
+       todo:['新人進新房，同坐床沿（新娘坐在新郎衣角上或並坐長凳）','媒人或好命婆說吉祥話','吃湯圓或甜湯（圓滿甜蜜）'],
+       say:[{t:'新娘新婿坐雙雙，明年生一個狀元郎！',r:'坐床時'},{t:'食湯圓，夫妻和好團團圓圓！',r:'吃湯圓時'}],
+       note:'婚床在婚禮前後不要讓外人亂坐（除了滾床的男童）。'},
+      {off:240,title:'喜宴',tag:'宴客',
+       todo:['媒人坐主桌，協助介紹雙方長輩','陪新人敬酒，適時說好話','留意流程：進場、敬酒、送客時間'],
+       say:[{t:'恭喜恭喜！祝新人早生貴子、白頭偕老！',r:'敬酒時'}],
+       note:'喜宴上媒人常被請上台致詞，事先準備 1 分鐘講稿。',
+       q:{q:'喜宴被請上台致詞，媒人最好的準備是？',o:['臨場發揮講半小時','準備約 1 分鐘、簡短溫馨的祝福','拒絕上台'],a:1,e:'簡短溫馨最得體：介紹緣分＋祝福新人即可。'}},
+      {off:360,title:'送客・謝媒',tag:'收尾',
+       todo:['新人捧喜糖送客','雙方家長致贈媒人禮（紅包，傳統另送豬腳）','媒人向雙方家長道喜、告辭，不說「再見」'],
+       say:[{t:'多謝！祝恁兩家親情好、新人幸福美滿！',r:'收媒人禮時'}],
+       note:'恭喜！媒人任務圓滿完成 🎉'}
+    ]}
+};
+
+const CHECKLISTS = {
+  'cl-eng':['聘禮清單（列印兩份）','雙方家長與主要親友名單、稱謂','紅包袋（多備數個）','吉時表／流程表','手機充飽電＋行動電源','面紙、筆','雙方聯絡電話'],
+  'cl-wed':['迎娶流程表＋吉時表','米篩或黑傘','新娘摸橘子紅包、開車門紅包、闖關紅包','扇子（丟扇用）','喜糖','面紙、安全別針、OK 繃','喜宴致詞小抄','雙方聯絡電話'],
+  'cl-ask':['訂婚／結婚吉時（含出發、抵達、進門時間）','聘金收多少、退多少，大小聘如何處理','六禮／十二禮要準備哪些','車隊數量與座位安排','女方回禮（頭尾）內容','是否有潑水、丟扇、過火爐等儀式','好命婆／男童是誰','喜宴桌次、媒人座位、是否上台致詞']
+};
+
+/* ================= 狀態 ================= */
+const KEY='matchmaker_sim_v1';
+let S=JSON.parse(localStorage.getItem(KEY)||'{}');
+S.done=S.done||{}; S.cl=S.cl||{}; S.start=S.start||{};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+
+/* ================= 工具 ================= */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fmt(start,off){
+  let [h,m]=start.split(':').map(Number); let t=h*60+m+off; t=((t%1440)+1440)%1440;
+  return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+}
+function speak(text){
+  if(!('speechSynthesis' in window)){alert('此瀏覽器不支援語音朗讀');return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text); u.lang='zh-TW'; u.rate=.9;
+  speechSynthesis.speak(u);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.spk'); if(b){e.stopPropagation();speak(b.dataset.t);}
+});
+
+/* ================= 時間軸 ================= */
+function renderFlow(k){
+  const F=FLOWS[k], start=S.start[k]||F.defStart, el=document.getElementById('p-'+k);
+  const done=F.steps.filter((_,i)=>S.done[k+i]).length;
+  el.innerHTML=`
+   <div class="bar">
+     <label>${F.icon} 出發吉時</label><input type="time" value="${start}" data-k="${k}" class="st">
+     <button class="btn" data-sim="${k}">▶ 開始模擬</button>
+     <button class="btn gold sm" data-open="${k}">全部展開</button>
+     <button class="btn ghost sm" data-clear="${k}">重設</button>
+     <div class="prog"><i style="width:${done/F.steps.length*100}%"></i></div>
+     <span class="progtxt">已完成 ${done} / ${F.steps.length} 步　（時間依吉時自動推算，僅供參考）</span>
+   </div>
+   <div class="timeline">${F.steps.map((s,i)=>`
+     <div class="step ${S.done[k+i]?'done':''}" data-i="${i}">
+       <div class="step-h">
+         <span class="t">${fmt(start,s.off)}</span>
+         <span class="n">${esc(s.title)}</span>
+         <span class="tag">${esc(s.tag)}</span>
+         <input type="checkbox" class="chk" data-d="${k+i}" ${S.done[k+i]?'checked':''} title="完成">
+       </div>
+       <div class="step-b">
+         <div class="sec"><h4>📋 媒人要做的事</h4><ul>${s.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+         <div class="sec"><h4>🗣️ 吉祥話</h4>${s.say.map(w=>`<div class="say"><div class="txt">${esc(w.t)}<small>${esc(w.r)}</small></div><button class="spk" data-t="${esc(w.t)}">🔊</button></div>`).join('')}</div>
+         ${s.note?`<div class="sec warn">💡 ${esc(s.note)}</div>`:''}
+       </div>
+     </div>`).join('')}</div>`;
+}
+function bindFlow(k){
+  const el=document.getElementById('p-'+k);
+  el.onclick=e=>{
+    const t=e.target;
+    if(t.classList.contains('chk')){S.done[t.dataset.d]=t.checked;save();renderFlow(k);return;}
+    if(t.dataset.sim){openSim(t.dataset.sim);return;}
+    if(t.dataset.open){const all=el.querySelectorAll('.step');const anyClosed=[...all].some(s=>!s.classList.contains('open'));all.forEach(s=>s.classList.toggle('open',anyClosed));t.textContent=anyClosed?'全部收合':'全部展開';return;}
+    if(t.dataset.clear){if(confirm('重設此流程的完成紀錄？')){FLOWS[k].steps.forEach((_,i)=>delete S.done[k+i]);save();renderFlow(k);}return;}
+    const h=t.closest('.step-h'); if(h&&!t.classList.contains('chk')) h.parentElement.classList.toggle('open');
+  };
+  el.onchange=e=>{if(e.target.classList.contains('st')){S.start[k]=e.target.value;save();renderFlow(k);}};
+}
+
+/* ================= 模擬模式 ================= */
+let sim={k:null,i:0,score:0,answered:{}};
+function openSim(k){
+  sim={k,i:0,score:0,answered:{}};
+  document.getElementById('sim').classList.add('on');
+  document.body.style.overflow='hidden';
+  drawSim();
+}
+function closeSim(){document.getElementById('sim').classList.remove('on');document.body.style.overflow='';speechSynthesis&&speechSynthesis.cancel();renderFlow(sim.k);}
+function quizCount(k){return FLOWS[k].steps.filter(s=>s.q).length;}
+function drawSim(){
+  const F=FLOWS[sim.k], n=F.steps.length, body=document.getElementById('simBody');
+  document.getElementById('simTitle').textContent=`${F.icon} ${F.name} 媒人模擬`;
+  document.getElementById('simScore').textContent=`⭐ ${sim.score} / ${quizCount(sim.k)}`;
+  document.getElementById('simProg').style.width=(Math.min(sim.i,n)/n*100)+'%';
+  const prev=document.getElementById('simPrev'), next=document.getElementById('simNext');
+  prev.style.visibility=sim.i>0?'visible':'hidden';
+  if(sim.i>=n){
+    const q=quizCount(sim.k), pct=q?sim.score/q:1;
+    body.innerHTML=`<div class="end"><div class="big">${pct>=.8?'🎉':'💪'}</div>
+      <h2>${F.name}模擬完成！</h2>
+      <p style="font-size:1.2rem">情境題答對 <b style="color:var(--gold)">${sim.score} / ${q}</b></p>
+      <p>${pct===1?'滿分！你已經是專業媒人了 👏':pct>=.8?'很棒！再複習一下就能上場了。':'再多練習幾次，熟悉流程與禁忌吧！'}</p></div>`;
+    next.textContent='回到時間軸'; return;
+  }
+  next.textContent=sim.i===n-1?'完成 ✔':'下一步 ▶';
+  const s=F.steps[sim.i], start=S.start[sim.k]||F.defStart, ans=sim.answered[sim.i];
+  body.innerHTML=`
+    <div class="time">第 ${sim.i+1} / ${n} 步　⏰ ${fmt(start,s.off)}　📍${esc(s.tag)}</div>
+    <h2>${esc(s.title)}</h2>
+    ${s.say.map(w=>`<div class="sim-say">「${esc(w.t)}」<small>${esc(w.r)}</small><button class="spk" data-t="${esc(w.t)}">🔊</button></div>`).join('')}
+    <div class="box"><h4>📋 媒人要做的事</h4><ul>${s.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+    ${s.note?`<div class="box"><h4>💡 小提醒</h4>${esc(s.note)}</div>`:''}
+    ${s.q?`<div class="box sim-quiz"><h4>❓ 情境考驗</h4><div>${esc(s.q.q)}</div>
+      ${s.q.o.map((o,j)=>`<button data-j="${j}" class="${ans!==undefined?(j===s.q.a?'ok':(j===ans?'no':'')):''}">${'ABC'[j]}. ${esc(o)}</button>`).join('')}
+      ${ans!==undefined?`<div class="exp">${ans===s.q.a?'✅ 答對了！':'❌ 再想想～'} ${esc(s.q.e)}</div>`:''}</div>`:''}`;
+  body.scrollTop=0;
+}
+document.getElementById('simBody').addEventListener('click',e=>{
+  const b=e.target.closest('.sim-quiz button'); if(!b) return;
+  if(sim.answered[sim.i]!==undefined) return;
+  const j=+b.dataset.j, s=FLOWS[sim.k].steps[sim.i];
+  sim.answered[sim.i]=j; if(j===s.q.a) sim.score++;
+  drawSim();
+});
+document.getElementById('simNext').onclick=()=>{
+  const n=FLOWS[sim.k].steps.length;
+  if(sim.i>=n){closeSim();return;}
+  S.done[sim.k+sim.i]=true; save();
+  sim.i++; drawSim();
+};
+document.getElementById('simPrev').onclick=()=>{if(sim.i>0){sim.i--;drawSim();}};
+document.getElementById('simClose').onclick=closeSim;
+
+/* ================= 準備清單 ================= */
+function renderCL(){
+  for(const id in CHECKLISTS){
+    document.getElementById(id).innerHTML=CHECKLISTS[id].map((t,i)=>{
+      const key=id+i; return `<label><input type="checkbox" data-c="${key}" ${S.cl[key]?'checked':''}><span>${esc(t)}</span></label>`;
+    }).join('');
+  }
+}
+document.getElementById('p-prep').addEventListener('change',e=>{if(e.target.dataset.c){S.cl[e.target.dataset.c]=e.target.checked;save();}});
+document.getElementById('resetAll').onclick=()=>{if(confirm('確定清除所有勾選與完成紀錄？')){S={done:{},cl:{},start:S.start,gift:S.gift};save();renderAll();}};
+
+/* ================= 吉祥話庫 ================= */
+let wf='all';
+function renderWords(){
+  const groups=[['all','全部'],['eng','💍 訂婚'],['wed','🎎 結婚']];
+  document.getElementById('wfilter').innerHTML=groups.map(([k,v])=>`<button data-w="${k}" class="${wf===k?'on':''}">${v}</button>`).join('');
+  let html='';
+  for(const k of ['eng','wed']){
+    if(wf!=='all'&&wf!==k) continue;
+    html+=`<div class="card"><h3>${FLOWS[k].icon} ${FLOWS[k].name}</h3>`;
+    FLOWS[k].steps.forEach(s=>s.say.forEach(w=>{
+      html+=`<div class="say"><div class="txt">${esc(w.t)}<small>${esc(s.title)}｜${esc(w.r)}</small></div><button class="spk" data-t="${esc(w.t)}">🔊</button></div>`;
+    }));
+    html+='</div>';
+  }
+  document.getElementById('wlist').innerHTML=html;
+}
+document.getElementById('wfilter').onclick=e=>{if(e.target.dataset.w){wf=e.target.dataset.w;renderWords();}};
+
+/* ================= 聘禮回禮 ================= */
+const GOPT={
+  pin:{label:'💰 聘金',items:[
+    ['all','全收'],['small','收小聘、退大聘'],['token','象徵收一點、其餘全退'],['none','完全不收（男方不準備）']]},
+  gold:{label:'💍 金飾',items:[['3','三金'],['4','四金'],['5','五金'],['0','不送金飾']]},
+  set:{label:'🧺 禮數',items:[['6','六禮'],['12','十二禮'],['s','簡化（喜餅＋香炮燭）']]}
+};
+const GOLD={
+  '3':['金戒指','金項鍊','金耳環（或金手鍊）'],
+  '4':['金戒指','金項鍊','金耳環','金手鐲'],
+  '5':['金戒指','金項鍊','金耳環','金手鐲','金手鍊（或腳鍊、胸針，依各家）'],
+  '0':[]
+};
+// sets: 6=六禮 12=十二禮 s=簡化 ； h: keep/back/half
+const GITEMS=[
+  {k:'cake',n:'喜餅（大餅或西餅）',m:'分送親友報喜',sets:'6,12,s',h:'half',ht:'收下分送親友；可退回少部分讓男方帶回分送'},
+  {k:'xiang',n:'禮香・禮炮・禮燭',m:'女方祭祖稟告婚事用',sets:'6,12,s',h:'half',ht:'收下祭祖；多數家庭退回一部分（有來有往）'},
+  {k:'tang',n:'四色糖（冬瓜糖、冰糖、桔餅、糖果）',m:'甜甜蜜蜜',sets:'6,12',h:'half',ht:'收一半、退一半'},
+  {k:'long',n:'福圓（龍眼乾）',m:'圓滿、多子多孫',sets:'6,12',h:'half',ht:'收一半、退一半'},
+  {k:'mi',n:'米香',m:'好人緣、歡喜',sets:'12',h:'keep',ht:'收下分送'},
+  {k:'mian',n:'麵線',m:'長長久久',sets:'12',h:'half',ht:'收一半、退一半'},
+  {k:'zhu',n:'豬腳或禮肉',m:'豐盛、有頭有尾',sets:'12',h:'keep',ht:'收下；部分家庭會退回一部分'},
+  {k:'jiu',n:'酒',m:'「酒」音同「久」，長長久久',sets:'12',h:'keep',ht:'收下'},
+  {k:'bu',n:'布料（衣料）',m:'給新娘做新衣、全家添衣',sets:'12',h:'keep',ht:'收下'},
+  {k:'ji',n:'雞鴨（或以罐頭代替）',m:'「雞」音同「家」，起家',sets:'12',h:'keep',ht:'收下'}
+];
+const PIN={
+  all:{prep:'大聘＋小聘（各包紅包，金額取吉利數字）',h:'keep',ht:'全部收下',
+    say:'聘金收落去，親情結落去，女方歡喜收！',
+    note:['女方全收聘金時，通常會以嫁妝（家具、家電、金飾等）回饋男方。']},
+  small:{prep:'大聘＋小聘（各包紅包）',h:'half',ht:'小聘收下；大聘當場原封退回',
+    say:'小聘收心意，大聘退轉去，兩家情意長長久久！',
+    note:['最常見的做法：小聘給女方辦訂婚宴、補貼嫁妝，大聘退回給男方。','大聘退回前，媒人要在雙方面前打開確認，再交給男方家長收好。']},
+  token:{prep:'大聘＋小聘照樣準備（禮數要到）',h:'back',ht:'只收象徵性紅包（或抽出一兩張），其餘全部退回',
+    say:'女方疼惜男方，聘金退轉去，親情比黃金較重！',
+    note:['建議男方仍然把聘金準備好帶到場，女方再當場退回：男方有誠意、女方有面子。','女方象徵性收一點，表示「有收到心意」，比全部原封不動退回更圓滿。']},
+  none:{prep:'（雙方事先講好不準備聘金）',h:'',ht:'無',
+    say:'兩家早就講好，免聘金，新人幸福上要緊！',
+    note:['不準備聘金一定要事先講清楚，最好由媒人當面跟雙方家長確認。','點交時由媒人主動說明「雙方講好免聘金」，避免長輩誤會。']}
+};
+function giftState(){S.gift=S.gift||{pin:'small',gold:'3',set:'6'};return S.gift;}
+function pill(h,t){const c={keep:'keep',back:'back',half:'half'}[h]||'';const l={keep:'收下',back:'退回',half:'收部分'}[h]||'—';return `<span class="pill ${c}">${l}</span> ${esc(t)}`;}
+function renderGift(){
+  const g=giftState();
+  document.getElementById('giftOpts').innerHTML=Object.entries(GOPT).map(([k,o])=>`<div class="opt"><b>${o.label}</b><div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div></div>`).join('');
+  const P=PIN[g.pin], gold=GOLD[g.gold], items=GITEMS.filter(x=>x.sets.split(',').includes(g.set));
+  const setName={'6':'六禮','12':'十二禮','s':'簡化禮'}[g.set], goldName={'3':'三金','4':'四金','5':'五金','0':''}[g.gold];
+  // 男方準備 + 女方收退
+  let rows='';
+  if(g.pin!=='none') rows+=`<tr><td><b>聘金</b><div class="mean">${esc(P.prep)}</div></td><td>${pill(P.h,P.ht)}</td></tr>`;
+  if(gold.length) rows+=`<tr><td><b>金飾（${goldName}）</b><div class="mean">${gold.map(esc).join('、')}</div></td><td>${pill('keep','收下，金飾是給新娘的，不退回')}</td></tr>`;
+  items.forEach(x=>rows+=`<tr><td><b>${esc(x.n)}</b><div class="mean">${esc(x.m)}</div></td><td>${pill(x.h,x.ht)}</td></tr>`);
+  // 回禮
+  const back=[
+    '<b>頭尾（新郎全身行頭，「從頭到尾」）</b>：帽子、西裝或襯衫、領帶、皮帶、皮夾、皮鞋',
+    gold.length?'<b>新郎戒指</b>：交換戒指時由新娘幫新郎戴上（金戒或對戒）':'<b>新郎戒指</b>（若有交換戒指）',
+    '<b>手錶</b>：常見的回禮，象徵「惜時、守時」（可選）',
+    '<b>退回的聘禮</b>：依上表「退回／收部分」的項目，裝好讓男方帶回'+(g.pin==='small'?'（含大聘）':g.pin==='token'?'（含聘金）':''),
+    '<b>回禮紅包</b>：給男方幫忙搬聘禮的人、開車的人（金額小、雙數）',
+    '<b>吉祥植物（可選）</b>：蓮蕉花（連招貴子）、石榴（多子）、芋頭苗（好頭路）'
+  ];
+  if(g.pin==='all') back.push('<b>嫁妝</b>：女方全收聘金時，常以嫁妝回饋（可在結婚日一起送）');
+  const says=[P.say];
+  if(gold.length) says.push(`${goldName}戴上身，富貴滿家門！`);
+  says.push(`${setName}送入來，雙雙對對好事來！`,'有來有去，親情才會長長久久！');
+  const notes=[...P.note,
+    '聘金、紅包金額取吉利數字（如 6、8、9、12、16、36、66、88、120…），避開「4」。',
+    '女方「收一半、退一半」的禮品，表示有來有往；退回時不可空盒，數量要雙數。',
+    '所有收退內容請在訂婚前由媒人跟雙方確認，並列成清單一式兩份。'];
+  document.getElementById('giftOut').innerHTML=`
+   <div class="card"><h3>📦 男方準備・女方收退（${setName}${goldName?'＋'+goldName:''}）</h3>
+     <table class="g"><tr><th>男方準備</th><th>女方處理</th></tr>${rows}</table></div>
+   <div class="card"><h3>🎀 女方回禮給男方</h3><ul>${back.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div class="card"><h3>🗣️ 媒人點交時怎麼說</h3>${says.map(t=>`<div class="say"><div class="txt">${esc(t)}</div><button class="spk" data-t="${esc(t)}">🔊</button></div>`).join('')}</div>
+   <div class="card"><h3>⚠️ 禮儀提醒</h3><ul>${notes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+     <button class="btn gold sm" onclick="window.print()">🖨️ 列印這份清單</button></div>`;
+}
+document.getElementById('giftOpts').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-gk]'); if(!b) return;
+  giftState()[b.dataset.gk]=b.dataset.gv; save(); renderGift();
+});
+
+/* ================= 分頁 ================= */
+document.querySelector('nav').onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.tab));
+  window.scrollTo(0,0);
+};
+
+function renderAll(){renderFlow('eng');renderFlow('wed');renderCL();renderWords();renderGift();}
+bindFlow('eng');bindFlow('wed');renderAll();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

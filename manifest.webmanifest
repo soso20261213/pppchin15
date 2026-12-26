@@ -1,0 +1,12 @@
+{
+  "name": "媒人模擬工作",
+  "short_name": "媒人模擬",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8ef",
+  "theme_color": "#b3122b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
