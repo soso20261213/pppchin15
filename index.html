@@ -192,7 +192,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v2.7</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v2.8</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -540,9 +540,11 @@ function renderEngSetupHtml(){
     {l:'💍 金飾',k:'gold',opts:[['3','實體金飾',isGold],['rent','用租的',g.gold==='rent'],['0','免金飾',g.gold==='0']]},
     {l:'💎 婚戒',k:'ring',opts:[['yes','有婚戒',g.ring!=='no'],['no','無婚戒',g.ring==='no']]},
     {l:'🍵 奉茶',k:'tea',opts:[['both','雙向奉茶',tMode==='both'],['trad','傳統奉茶',tMode==='trad'],['none','不奉茶',tMode==='none']]},
-    {l:'🕯️ 祭拜',k:'worship',opts:[['both','雙方祭拜',wMode==='both'],['one','單方祭拜（退餅）',wMode==='one'],['none','不祭拜',wMode==='none']]},
-    {l:'🍽️ 訂婚宴',k:'banquet',opts:[['yes','有訂婚宴',g.banquet!=='no'],['no','無訂婚宴',g.banquet==='no']]}
+    {l:'🕯️ 祭拜',k:'worship',opts:[['both','雙方祭拜',wMode==='both'],['one','單方祭拜（退餅）',wMode==='one'],['none','不祭拜',wMode==='none']]}
   ];
+  if(g.dayMode!=='sameDay'){
+    rows.push({l:'🍽️ 訂婚宴',k:'banquet',opts:[['yes','有訂婚宴',g.banquet!=='no'],['no','無訂婚宴',g.banquet==='no']]});
+  }
   return `<div class="setup-card">
     <div class="setup-hd">
       <h3>📋 提親共識同步 → 訂婚日推薦步驟</h3>
@@ -773,7 +775,7 @@ const GOPT={
     ['both','雙向奉茶（敬雙方父母）'],['trad','傳統奉茶（新娘敬男方＋壓茶甌）'],['none','省略不奉茶']]},
   worship:{label:'⑧ 🕯️ 祭拜祖先（影響喜餅退禮與香炮燭）',items:[
     ['both','雙方都有祭拜'],['one','僅單一方有祭拜（需喜餅退禮）'],['none','雙方都不祭拜（免祭祖）']]},
-  banquet:{label:'⑨ 🍽️ 訂婚宴（勾選「有」可自填壓桌禮併入成本評估）',items:[
+  banquet:{label:'⑨ 🍽️ 訂婚宴（勾選「有」可自填壓桌禮併入成本評估）',show:g=>g.dayMode!=='sameDay',items:[
     ['yes','有訂婚宴（含壓桌禮）'],['no','沒有訂婚宴（純儀式／茶點）']]}
 };
 const GSPECIAL=[
@@ -809,7 +811,7 @@ function buildCustomEngFlow(){
   const isEq=(g.pin==='none'), isRent=(g.gold==='rent'), hasGold=['3','4','5'].includes(g.gold);
   const hasRing=(g.ring!=='no'), wMode=g.worship||'both';
   const wOne=(wMode==='one'), wBoth=(wMode==='both'), wNone=(wMode==='none');
-  const noBanquet=(g.banquet==='no');
+  const noBanquet=(g.dayMode==='sameDay'||g.banquet==='no');
   const tMode=g.tea||(isEq?'both':'trad');
   const tblAmt=Math.max(0,Math.round(Number(g.tableGift)||0));
   const pInfo=AMT_INFO[g.pinAmt]||AMT_INFO.p2;
@@ -1026,8 +1028,12 @@ function buildSameDayWedFlow(){
       note:wOne?'單一方有祭拜務必保留喜餅退禮（雙數 2～6 盒）！':'保留雙數喜餅給男方帶回拜祖先最圓滿。'});
   }
 
+  const transTodo=['拍下訂婚全家福合照，收妥退禮喜餅'+(isRent?'與租借金飾盒':'')+'與相關物品'];
+  if(g.pin==='small') transTodo.push('大聘當場打開確認後，原封退回男方家長收好');
+  else if(g.pin==='token') transTodo.push('象徵性收一點聘金後，其餘聘金當場退回男方收好');
+  transTodo.push('新娘換白紗／補妝（約 20～30 分鐘），男方整理迎娶禮車與闖關紅包');
   steps.push({off:45,title:'文定禮成合照・準備換白紗迎娶',tag:'轉場',
-    todo:['拍下訂婚全家福合照，收妥退禮喜餅與相關物品','新娘換白紗／補妝（約 20～30 分鐘），男方整理迎娶禮車與闖關紅包'],
+    todo:transTodo,
     say:[{t:'文定禮成真圓滿，接著喜氣迎接迎娶好時辰！',r:'文定結束轉場時'}],
     note:'上午訂婚順利收尾，接著原班人馬直接進入結婚迎娶流程。'});
 
@@ -1119,7 +1125,7 @@ function getNoPinPrompts(g){
   if(g.worship==='one'||g.worship==='both'){
     out.worship=[{id:'worship',t:`雖免聘金，但因${g.worship==='one'?'單一方':'雙方'}有祭拜祖先，男方／長輩通常會要求女方做「喜餅退禮（雙數 2～6 盒）」${g.worship==='both'?'與退部分香炮燭':''}——請當場確認退幾盒、誰帶回，避免當天漏留！`,ackLbl:'已確認退餅盒數'}];
   }
-  if(g.banquet==='yes'){
+  if(g.dayMode!=='sameDay'&&g.banquet==='yes'){
     out.banquet=[{id:'banquet',t:'已選「免聘金」但要辦訂婚宴，請當場跟男方確認：「壓桌禮是否足額補貼男方親友桌錢？」避免女方沒收聘金還倒貼酒席！',ackLbl:'已確認壓桌禮分攤'}];
   }
   const spList=[];
@@ -1164,7 +1170,10 @@ function renderGiftOpts(){
     .filter(([,o])=>!o.show||o.show(g))
     .map(([k,o])=>{
       let extra='';
-      if(k==='banquet'&&g.banquet==='yes'){
+      if(k==='dayMode'&&g.dayMode==='sameDay'){
+        extra=`<div style="margin-top:6px;font-size:.82rem;color:#8a2c38">💡 訂結同天採男女合請喜宴，無須另辦訂婚宴與包壓桌禮（第 ⑨ 題已自動隱藏）。</div>`;
+      }
+      if(k==='banquet'&&g.banquet==='yes'&&g.dayMode!=='sameDay'){
         const cur=Number(g.tableGift)||0;
         const quick=[16000,26000,36000,60000];
         extra=`<div class="amt-box">
@@ -1202,8 +1211,10 @@ function renderGiftOut(){
   const setName={'6':'六禮','12':'十二禮','s':'簡化禮','min':'極簡平等'}[g.set];
   const goldName={'3':'三金','4':'四金','5':'五金','rent':'租借金飾','0':''}[g.gold]||'';
   const isRent=(g.gold==='rent'), isEq=(g.pin==='none'), noPin=(g.pin==='none'||g.pin==='token');
-  const noBanquet=(g.banquet==='no');
-  const tblAmt=noBanquet?0:Math.max(0,Math.round(Number(g.tableGift)||0));
+  const isSameDayMode=(g.dayMode==='sameDay');
+  const hasEngBanquet=(!isSameDayMode&&g.banquet!=='no');
+  const noBanquet=!hasEngBanquet;
+  const tblAmt=hasEngBanquet?Math.max(0,Math.round(Number(g.tableGift)||0)):0;
   const tMode=g.tea||(isEq?'both':'trad');
   const pInfo=AMT_INFO[g.pinAmt]||AMT_INFO.p2;
   const gInfo=AMT_INFO[g.goldAmt]||AMT_INFO.g2;
@@ -1216,13 +1227,23 @@ function renderGiftOut(){
   const highPin=(!noPin&&(g.pinAmt==='p3'||g.pinAmt==='p4'));
   const highGold=(['3','4','5'].includes(g.gold)&&(g.goldAmt==='g2'||g.goldAmt==='g3'));
 
-  // 估算大約總金額區間（萬元；婚戒不列價，有訂婚宴則併入壓桌禮）
+  // 動態組裝儀式步驟摘要（完全忠於目前勾選，不出現矛盾字眼）
+  const activeStageList=[];
+  if(tMode!=='none') activeStageList.push(tMode==='both'?'雙向奉茶':'奉茶');
+  if(hasRing) activeStageList.push('交換婚戒');
+  if(isRent) activeStageList.push('租借金飾拍照');
+  else if(['3','4','5'].includes(g.gold)) activeStageList.push(`配戴${goldName}`);
+  activeStageList.push(wNone?'長輩祝福':'祭祖');
+  activeStageList.push('全家福合照');
+  const stageSeqText=activeStageList.join(' → ');
+
+  // 估算大約總金額區間（萬元；婚戒不列價，分開辦且有訂婚宴才併入壓桌禮）
   let estMin=0, estMax=0;
   if(g.pin==='all'||g.pin==='small'){estMin+=pInfo.min;estMax+=pInfo.max;}
   if(['3','4','5'].includes(g.gold)){estMin+=gInfo.min;estMax+=gInfo.max;}
   else if(isRent){estMin+=0.3;estMax+=0.8;}
   estMin+=cInfo.min; estMax+=cInfo.max;
-  if(!noBanquet&&tblAmt>0){estMin+=tblAmt/10000;estMax+=tblAmt/10000;}
+  if(hasEngBanquet&&tblAmt>0){estMin+=tblAmt/10000;estMax+=tblAmt/10000;}
   const fmtWan=v=>v===0?'0':(Math.abs(v-Math.round(v))<0.01?String(Math.round(v)):v.toFixed(1));
 
   // 依勾選金額與婚戒狀態自動判斷建議
@@ -1230,36 +1251,40 @@ function renderGiftOut(){
   const pinSummary=isEq?'0 元（免聘金）':(g.pin==='token'?`象徵性收一點（其餘退回，擺盤約 ${pInfo.l}）`:`${pInfo.l}（${g.pin==='all'?'全收':'收小聘、退大聘'}）`);
   const goldSummary=isRent?'約 3,000～8,000 元（租借歸還）':(g.gold==='0'?'0 元（免金飾）':`${goldName}約 ${gInfo.l}`);
   const cakeSummary=`約 ${cInfo.l}（男方出）`;
-  const tblSummary=noBanquet?'0 元（無訂婚宴）':(tblAmt?`${fmtNtd(tblAmt)}`:'請自填壓桌禮金額');
-  budgetJudges.push(`<b>目前勾選金額概估</b>：聘金 ${esc(pinSummary)} ／ 金飾 ${esc(goldSummary)} ／ 喜餅 ${esc(cakeSummary)}${!noBanquet?` ／ 壓桌禮 ${esc(tblSummary)}`:''} → 合計約 <b>${fmtWan(estMin)}～${fmtWan(estMax)} 萬元</b>（${!noBanquet&&tblAmt?'已含壓桌禮，':''}不含婚戒與女方宴客總桌費）。`);
-  if(!noBanquet){
+  const tblSummary=tblAmt?`${fmtNtd(tblAmt)}`:'請自填壓桌禮金額';
+  const estTail=isSameDayMode
+    ?'不含婚戒與男女合請喜宴桌費'
+    :(hasEngBanquet?`${tblAmt?'已含壓桌禮，':''}不含婚戒與女方宴客其餘桌費`:'不含婚戒，無訂婚宴');
+  budgetJudges.push(`<b>目前勾選金額概估</b>：聘金 ${esc(pinSummary)} ／ 金飾 ${esc(goldSummary)} ／ 喜餅 ${esc(cakeSummary)}${hasEngBanquet?` ／ 壓桌禮 ${esc(tblSummary)}`:''} → 合計約 <b>${fmtWan(estMin)}～${fmtWan(estMax)} 萬元</b>（${estTail}）。`);
+  if(hasEngBanquet){
     budgetJudges.push(tblAmt
       ?`<b>訂婚宴壓桌禮評估（自填 ${esc(fmtNtd(tblAmt))}）</b>：壓桌禮依男方出席桌數估算（例：男方親友 2～3 桌 × 每桌單價，取雙數吉利數字）由男方於宴末交給女方補貼桌錢；${isEq?'免聘金但有訂婚宴時，男方出壓桌禮涵蓋男方桌數、女方負責女方親友桌數，清清楚楚最不傷感情！':'可降低女方辦訂婚宴的現金負擔。'}`
-      :'<b>訂婚宴壓桌禮提醒</b>：已勾選「有訂婚宴」，請在上方填入預計的壓桌禮金額（通常依男方出席桌數估算、取雙數），即可一起計入總成本評估！');
+      :'<b>訂婚宴壓桌禮提醒</b>：已勾選「有訂婚宴」，請至「🤝 提親」第 ⑨ 題填入預計的壓桌禮金額（通常依男方出席桌數估算、取雙數），即可一起計入總成本評估！');
   }
+  const afterSkipText=(tMode!=='none'?'奉茶後':'開場寒暄後')+'直接進'+(wNone?'長輩祝福與合照':'祭祖與合照');
   budgetJudges.push(hasRing
     ?(isRent||['3','4','5'].includes(g.gold)
       ?'<b>婚戒程序判斷（有婚戒＋金飾）</b>：訂婚儀式會安排「<b>交換婚戒</b>」＋「<b>長輩協助戴金飾</b>」兩段程序'+(isRent?'（租借金飾拍完當場清點收盒歸還）':'')+'。'
       :'<b>婚戒程序判斷（有婚戒、免金飾）</b>：儀式精簡為「<b>純交換婚戒</b>」，省去繁瑣戴金飾流程，自然大方。')
     :(isRent||['3','4','5'].includes(g.gold)
       ?'<b>婚戒程序判斷（無婚戒、有金飾）</b>：省略交換戒指環節，僅留「<b>長輩協助戴金飾拍照</b>」。'
-      :'<b>婚戒程序判斷（無婚戒、免金飾）</b>：完全省略戴戒與戴金飾環節，奉茶後直接進祭祖／祝福與合照。'));
+      :`<b>婚戒程序判斷（無婚戒、免金飾）</b>：完全省略戴戒與戴金飾環節，${afterSkipText}。`));
 
   if(isEq&&!highCake&&!highGold){
-    budgetJudges.push('<b>判斷：免聘金・輕量平等型</b>：男方誠意負擔喜餅（約 '+esc(cInfo.l)+'）'+(hasRing?'＋交換婚戒程序':'')+'，其餘聘嫁兩免！最適合搭配下方推薦方案直接產生「訂婚當日流程」。');
+    budgetJudges.push('<b>判斷：免聘金・輕量平等型</b>：男方誠意負擔喜餅（約 '+esc(cInfo.l)+'）'+(hasRing?'＋交換婚戒程序':'')+'，其餘聘嫁兩免！最適合搭配下方推薦方案直接產生當日流程。');
   }else if(isEq){
     if(highCake) budgetJudges.push(`<b>判斷：免聘金但喜餅預算較高（約 ${esc(cInfo.l)}，男方出）</b>：依習俗喜餅仍由男方全額負擔，代表對女方親友的報喜誠意；金額達 5 萬以上建議事前對好盒數上限與實報實銷，讓男方好抓預算。`);
-    if(highGold) budgetJudges.push(`<b>判斷：免聘金但實體金飾預算較高（約 ${esc(gInfo.l)}）</b>：務必由媒人事先講明「金飾是長輩送新人的祝福心意」，女方不需破費回買同等金飾，以交換婚戒或小額心意即可。`);
+    if(highGold) budgetJudges.push(`<b>判斷：免聘金但實體金飾預算較高（約 ${esc(gInfo.l)}）</b>：務必由媒人事先講明「金飾是長輩送新人的祝福心意」，女方不需破費回買同等金飾，${hasRing?'以交換婚戒或小額心意即可':'以小額心意對等即可'}。`);
   }else if(g.pin==='all'){
     if(highPin){
       budgetJudges.push(`<b>判斷：全收中高聘金（約 ${esc(pInfo.l)}）</b>：實收金額高，傳統上女方多會準備相應比例的<b>嫁妝</b>（家電、家具、現金壓箱等）或較完整回禮（頭尾＋男方金飾／手錶），讓兩家面子與實質平衡。`);
     }else if(g.pinAmt==='p2'){
-      budgetJudges.push(`<b>判斷：全收一般聘金（約 ${esc(pInfo.l)}）</b>：實務上女方回禮抓約 2～5 萬元（頭尾禮＋交換婚戒／手錶），或將部分聘金轉作訂婚宴與新家佈置，不必過度壓力。`);
+      budgetJudges.push(`<b>判斷：全收一般聘金（約 ${esc(pInfo.l)}）</b>：實務上女方回禮抓約 2～5 萬元（頭尾禮${hasRing?'＋交換婚戒／手錶':'或手錶'}），或將部分聘金轉作訂婚宴與新家佈置，不必過度壓力。`);
     }else{
       budgetJudges.push(`<b>判斷：全收精簡小聘（約 ${esc(pInfo.l)}）</b>：金額多剛好補貼籌備與紅包開銷，女方回禮以實用頭尾禮（約 1～3 萬元或改紅包）為主即可，不必硬買昂貴嫁妝。`);
     }
   }else if(g.pin==='small'){
-    budgetJudges.push(`<b>判斷：收小聘、退大聘（約 ${esc(pInfo.l)}）</b>：請把「實收小聘」與「原封退回大聘」分兩包寫清楚；女方回禮依<b>實收的小聘比例</b>規劃頭尾禮與戒指（約 1～4 萬元）最合情理。`);
+    budgetJudges.push(`<b>判斷：收小聘、退大聘（約 ${esc(pInfo.l)}）</b>：請把「實收小聘」與「原封退回大聘」分兩包寫清楚；女方回禮依<b>實收的小聘比例</b>規劃頭尾禮${hasRing?'與戒指':''}（約 1～4 萬元）最合情理。`);
   }else if(g.pin==='token'){
     budgetJudges.push(`<b>判斷：聘金僅象徵性收一點（擺盤約 ${esc(pInfo.l)}，幾乎全退）</b>：實質等同免聘金！女方不須硬買高價回禮或嫁妝，頭尾禮改各自負擔／紅包過場最輕鬆。`);
   }
@@ -1331,10 +1356,12 @@ function renderGiftOut(){
   }else if(wBoth&&g.set==='min'){
     rows+=`<tr><td><b>祭祖儀式（雙方）</b><div class="mean">兩家皆需拜祖先稟告</div></td><td>${pill('half','各自備香燭祭祖，並保留雙數喜餅（2～6 盒）讓雙方皆有喜餅拜祖先')}</td></tr>`;
   }
-  if(noBanquet){
+  if(isSameDayMode){
+    rows+=`<tr><td><b>宴客方式（訂結同天）</b><div class="mean">上午文定＋結婚迎娶＋男女合請喜宴</div></td><td>${pill('custom','免另辦訂婚宴，也不必另外包訂婚宴壓桌禮；喜宴依兩家出席桌數合辦')}</td></tr>`;
+  }else if(noBanquet){
     rows+=`<tr><td><b>訂婚宴</b><div class="mean">雙方講好不辦訂婚宴</div></td><td>${pill('custom','純儀式完成即圓滿，免壓桌禮、免酒席排場；可改小茶點／合照')}</td></tr>`;
   }else{
-    rows+=`<tr><td><b>訂婚宴・壓桌禮${tblAmt?`（${esc(fmtNtd(tblAmt))}）`:''}</b><div class="mean">男方補貼女方訂婚宴桌錢（依男方出席桌數取雙數）</div></td><td>${pill('keep',tblAmt?'男方於宴末致贈女方家長收下，補貼酒席費用':'請於上方自填壓桌禮金額納入成本試算')}</td></tr>`;
+    rows+=`<tr><td><b>訂婚宴・壓桌禮${tblAmt?`（${esc(fmtNtd(tblAmt))}）`:''}</b><div class="mean">男方補貼女方訂婚宴桌錢（依男方出席桌數取雙數）</div></td><td>${pill('keep',tblAmt?'男方於宴末致贈女方家長收下，補貼酒席費用':'請至「🤝 提親」第 ⑨ 題自填壓桌禮金額納入成本試算')}</td></tr>`;
   }
 
   // 回禮／男女平等對等安排（解除制式清單衝突）
@@ -1365,8 +1392,10 @@ function renderGiftOut(){
     }else{
       back.push(`<b>🥮 喜餅男方出（約 ${esc(cInfo.l)}）・免祭祖退餅</b>：依習俗喜餅由男方負擔，因雙方無祭祖流程，女方收下分送親友即可，不必刻意退餅`);
     }
-    if(noBanquet){
-      back.push('<b>無訂婚宴・免壓桌禮</b>：'+(wNone?'向雙方父母致謝':'祭祖')+'、交換婚戒與全家福合照後即圓滿禮成，現場改茶點配喜餅輕鬆聊天，無須任何酒席或壓桌禮');
+    if(isSameDayMode){
+      back.push(`<b>訂結同天・合請喜宴</b>：上午完成「${esc(stageSeqText)}」後直接銜接結婚迎娶與男女合請喜宴，無須另辦訂婚宴或壓桌禮`);
+    }else if(noBanquet){
+      back.push(`<b>無訂婚宴・免壓桌禮</b>：完成「${esc(stageSeqText)}」即圓滿禮成，現場改茶點配喜餅輕鬆聊天，無須任何酒席或壓桌禮`);
     }else{
       back.push(`<b>訂婚宴與壓桌禮</b>：女方作東款待雙方親友，男方於宴末致贈壓桌禮${tblAmt?`（約 ${esc(fmtNtd(tblAmt))}）`:''}涵蓋男方出席桌數，兩家分擔清楚最圓滿`);
     }
@@ -1403,8 +1432,10 @@ function renderGiftOut(){
     }else{
       back.push('<b>無需特別退回聘禮</b>：目前組合已簡化，儀式後不用刻意湊退禮箱');
     }
-    if(noBanquet){
-      back.push('<b>無訂婚宴・免壓桌禮</b>：祭祖、戴戒與合照完成即禮成；可準備輕食／茶點招待男方親友');
+    if(isSameDayMode){
+      back.push(`<b>訂結同天・合請喜宴</b>：上午完成「${esc(stageSeqText)}」後直接接結婚迎娶與男女合請喜宴，無須另辦訂婚宴與壓桌禮`);
+    }else if(noBanquet){
+      back.push(`<b>無訂婚宴・免壓桌禮</b>：完成「${esc(stageSeqText)}」即圓滿禮成；可準備輕食／茶點招待男方親友`);
     }else{
       back.push(`<b>訂婚宴與壓桌禮</b>：女方設訂婚宴款待男方親友，男方於宴末給壓桌禮${tblAmt?`（約 ${esc(fmtNtd(tblAmt))}）`:''}補貼桌錢`);
     }
@@ -1432,8 +1463,8 @@ function renderGiftOut(){
   }else if(wNone){
     conflicts.push('<b>雙方都不祭拜（簡化提醒）</b>：免準備禮香炮燭與祭祖供品，也不必硬走「喜餅退禮」動作；原本的祭祖步驟可改為向雙方父母鞠躬致謝，溫馨又清爽。');
   }
-  if(noBanquet){
-    conflicts.push('<b>沒有訂婚宴（避開「壓桌禮／敬酒送客」衝突）</b>：儀式在「奉茶 → 交換婚戒 → 祭祖／長輩祝福 → 全家福合照」後即可圓滿結束，免壓桌禮。事前告知長輩當天不辦酒席，現場備簡單茶點配喜餅最溫馨！');
+  if(noBanquet&&!isSameDayMode){
+    conflicts.push(`<b>沒有訂婚宴（避開「壓桌禮／敬酒送客」衝突）</b>：儀式在「${esc(stageSeqText)}」後即可圓滿結束，免壓桌禮。事前告知長輩當天不辦酒席，現場備簡單茶點配喜餅最溫馨！`);
   }
 
   // 媒人話術（動態對應情境）
@@ -1456,7 +1487,9 @@ function renderGiftOut(){
   }else{
     says.push('喜餅送入來，兩家親情甜甜蜜蜜、好往來！');
   }
-  if(noBanquet){
+  if(isSameDayMode){
+    says.push('今仔日訂結同天雙喜臨門，文定儀式圓滿成功，接著喜氣迎娶、喜宴熱鬧喔！');
+  }else if(noBanquet){
     says.push('今仔日訂婚儀式簡潔隆重、兩家歡喜圓滿，咱先用茶點甜一下，祝新人百年好合！');
   }else{
     says.push(isEq?'兩家平起平坐結親家，親情長長久久！':'有來有去，親情才會長長久久！');
@@ -1465,7 +1498,8 @@ function renderGiftOut(){
   const notes=[...P.note];
   if(isEq) notes.push('男女平等簡化訂婚重在「雙方父母同等被尊重」，可把傳統單向奉茶改為新人一起向雙方父母奉茶，或直接省略。');
   if(isRent) notes.push('租借金飾請在儀式結束後當場核對件數（項鍊、手鐲、耳環、戒指等）再裝盒歸還，避免遺失。');
-  if(noBanquet) notes.push('無訂婚宴時，事前先跟雙方確認結束時間與是否安排茶點，避免長輩臨時等待用餐。');
+  if(isSameDayMode) notes.push('訂結同天行程緊湊，上午文定建議控制在 40～45 分鐘內完成，保留充裕時間換白紗與迎娶。');
+  else if(noBanquet) notes.push('無訂婚宴時，事前先跟雙方確認結束時間與是否安排茶點，避免長輩臨時等待用餐。');
   else notes.push('有訂婚宴時，壓桌禮請事前確認男方出席桌數與金額（取吉利雙數），由男方家長於宴末交給女方家長。');
   notes.push(
     '若有包祝福紅包，金額取吉利雙數（如 6、8、12、16、36…），避開「4」。',
@@ -1474,12 +1508,14 @@ function renderGiftOut(){
 
   const goldTalk=isRent
     ?'兩家講好不收聘金、男女平等輕鬆辦，金飾用租的來拍照留念就好，儀式結束統一收好歸還；雙方都不用破費互買金項鍊，省下來的錢留給新人成家最實在喔！'
-    :'女方這邊已經體諒不收聘金了，三金就當作長輩疼惜新人的心意；雙方對等簡化、不另外買男方金項鍊，兩家都輕鬆圓滿喔！';
+    :(g.gold==='0'
+      ?`兩家早就講好免聘金也不另外買金飾，${hasRing?'新人交換婚戒、':''}把省下來的錢留給新人成家最實在喔！`
+      :'女方這邊已經體諒不收聘金了，三金就當作長輩疼惜新人的心意；雙方對等簡化、不另外買男方金項鍊，兩家都輕鬆圓滿喔！');
 
   const col1Title=isEq?'準備項目':'男方準備';
   const col2Title=isEq?'雙方對等安排':((isRent||noBanquet)?'收退／處理':'女方處理');
-  const tags=[isEq?'男女平等簡化':'',setName,goldName,hasRing?'有婚戒':'',wOne?'單方祭拜(退餅)':(wNone?'免祭拜':''),noBanquet?'無訂婚宴':'含訂婚宴'].filter(Boolean).join('＋');
-  const eqBanner=isEq?`<div class="eq-banner"><b>⚖️ 已切換為「免聘金・男女平等簡化」設計</b><br>不收聘金就不套用「男方下聘、女方回禮」的單向禮俗，下方已全部改為<b>雙方對等、簡化溫馨</b>版本，並可從下方方案一鍵產生當日訂婚流程。</div>`:'';
+  const tags=[isSameDayMode?'訂結同天':'',isEq?'男女平等簡化':'',setName,goldName,hasRing?'有婚戒':'',wOne?'單方祭拜(退餅)':(wNone?'免祭拜':''),isSameDayMode?'合請喜宴':(noBanquet?'無訂婚宴':'含訂婚宴')].filter(Boolean).join('＋');
+  const eqBanner=isEq?`<div class="eq-banner"><b>⚖️ 已切換為「免聘金・男女平等簡化」設計</b><br>不收聘金就不套用「男方下聘、女方回禮」的單向禮俗，下方已全部改為<b>雙方對等、簡化溫馨</b>版本，並可從下方方案一鍵產生當日流程。</div>`:'';
 
   const rec=recPlan(g);
   const activePlan=g.plan||rec;
@@ -1487,14 +1523,14 @@ function renderGiftOut(){
   const previewFlow=isSameDay?buildSameDayWedFlow():buildCustomEngFlow();
   const cFlow=buildCustomEngFlow(), sFlow=buildSameDayWedFlow();
   const chipList=[
-    g.dayMode==='sameDay'?'📅 訂結同天':'📅 訂結分開辦',
+    isSameDayMode?'📅 訂結同天（合請喜宴）':'📅 訂結分開辦',
     isEq?'💰 免聘金（男女平等）':`💰 聘金：${g.pin==='all'?'全收':(g.pin==='small'?'收小聘退大聘':'象徵收')}（約 ${pInfo.l}）`,
     isRent?'💍 金飾用租的':(g.gold==='0'?'💍 免金飾':`💍 ${goldName}（約 ${gInfo.l}）`),
     hasRing?'💎 有婚戒':'💎 無婚戒',
     `🥮 喜餅男方出（約 ${cInfo.l}）`,
     tMode==='both'?'🍵 雙向奉茶':(tMode==='none'?'🍵 不奉茶':'🍵 傳統奉茶'),
     wOne?'🕯️ 單方祭拜（需退餅）':(wNone?'🕯️ 免祭拜':'🕯️ 雙方祭拜'),
-    noBanquet?'🍽️ 無訂婚宴':`🍽️ 有訂婚宴${tblAmt?`（壓桌禮 ${fmtNtd(tblAmt)}）`:''}`
+    isSameDayMode?'🍽️ 合請喜宴（免另包壓桌禮）':(noBanquet?'🍽️ 無訂婚宴':`🍽️ 有訂婚宴${tblAmt?`（壓桌禮 ${fmtNtd(tblAmt)}）`:''}`)
   ];
   const propNextEl=document.getElementById('propNext');
   if(propNextEl){
@@ -1528,12 +1564,15 @@ function renderGiftOut(){
       <div class="tag-chips">${chipList.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
     </div>`;
   }
+  const planTip=isSameDayMode
+    ?'<div class="live-warn acked" style="margin-bottom:8px"><b>✅ 已選「訂結同天」最省妝髮與時間</b>：禮服、新秘全妝與婚攝一次到位，不用另找一天早起梳化！直接點下方按鈕前往「🎎 結婚日（訂結同天）」完整流程。</div>'
+    :((noBanquet||(isEq&&g.set==='min'))?'<div class="conflict-box"><b>別忽略「禮服＋新秘全妝」的隱形成本！</b>訂婚宴原本是女方的大喜慶。若物件已大幅簡化、又沒有訂婚宴，還另找一天讓新娘早起花 <b>2～4 萬元租禮服＋請新秘化全妝</b> 只走 1 小時過場，既不划算又容易委屈；選「方案 A 訂結同天」會直接套用到<b>「🎎 結婚日」</b>完整流程，不用拆進訂婚日！</div>':'');
   const planCard=`<div class="card"><h3>🗓️ 評定建議方案｜選擇後直接產生當日流程</h3>
-     ${(noBanquet||(isEq&&g.set==='min'))?'<div class="conflict-box"><b>別忽略「禮服＋新秘全妝」的隱形成本！</b>訂婚宴原本是女方的大喜慶。若物件已大幅簡化、又沒有訂婚宴，還另找一天讓新娘早起花 <b>2～4 萬元租禮服＋請新秘化全妝</b> 只走 1 小時過場，既不划算又容易委屈；選「方案 A 訂結同天」會直接套用到<b>「🎎 結婚日」</b>完整流程，不用拆進訂婚日！</div>':''}
+     ${planTip}
      <div class="plan-grid">${PLANS.map(p=>`<button type="button" class="plan-opt ${activePlan===p.k?'on':''}" data-plan="${p.k}"><div class="pt">${esc(p.t)}${rec===p.k?'<span class="rec-tag">👍 依條件推薦</span>':''}</div><div class="pd">${esc(p.d)}</div></button>`).join('')}</div>
      <div class="plan-prev"><b>📋 即將套用到「${isSameDay?'🎎 結婚日（訂結同天）':'💍 訂婚日'}」（共 ${previewFlow.steps.length} 步）</b>：${previewFlow.steps.map((s,i)=>`${i+1}. ${esc(s.title)}`).join(' → ')}</div>
      <button class="btn" id="applyPlanBtn">${isSameDay?'✨ 依此方案開啟「🎎 結婚日（訂結同天）」完整流程':'✨ 依此方案產生並開啟「💍 訂婚日」流程'}</button>
-     ${(noBanquet||(isEq&&g.set==='min'))?'<div class="say" style="margin-top:10px"><div class="txt">「既然咱不收聘金也沒有訂婚宴，如果另外一天再租禮服、請新秘化全妝，女生最辛苦又多花一筆；不如改成訂結同天省一次妝髮，或是辦一兩桌溫馨小家宴、禮服妝髮新人共同出，這樣女生美美的、兩家也上圓滿喔！」<small>媒人幫女方考量妝髮成本的貼心建議話術</small></div><button class="spk" data-t="既然咱不收聘金也沒有訂婚宴，如果另外一天再租禮服、請新秘化全妝，女生最辛苦又多花一筆；不如改成訂結同天省一次妝髮，或是辦一兩桌溫馨小家宴、禮服妝髮新人共同出，這樣女生美美的、兩家也上圓滿喔！">🔊</button></div>':''}
+     ${(!isSameDayMode&&(noBanquet||(isEq&&g.set==='min')))?'<div class="say" style="margin-top:10px"><div class="txt">「既然咱不收聘金也沒有訂婚宴，如果另外一天再租禮服、請新秘化全妝，女生最辛苦又多花一筆；不如改成訂結同天省一次妝髮，或是辦一兩桌溫馨小家宴、禮服妝髮新人共同出，這樣女生美美的、兩家也上圓滿喔！」<small>媒人幫女方考量妝髮成本的貼心建議話術</small></div><button class="spk" data-t="既然咱不收聘金也沒有訂婚宴，如果另外一天再租禮服、請新秘化全妝，女生最辛苦又多花一筆；不如改成訂結同天省一次妝髮，或是辦一兩桌溫馨小家宴、禮服妝髮新人共同出，這樣女生美美的、兩家也上圓滿喔！">🔊</button></div>':''}
    </div>`;
 
   const teaOriginCard=`<div class="card"><h3>🍵 奉茶典故｜男女平等、沒收聘金，還要不要奉茶？</h3>
