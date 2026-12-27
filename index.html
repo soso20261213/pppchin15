@@ -320,6 +320,9 @@
   .pm-box{background:var(--bg);border-radius:16px;max-width:980px;width:100%;height:100%;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.4)}
   .pm-top{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;padding:10px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .pm-top h3{margin:0;font-size:1.05rem;flex:1;min-width:160px}
+  .pm-export-pill{border:2px solid #fff;background:#0f766e;color:#fff;border-radius:999px;padding:6px 14px;font-size:.86rem;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.22);transition:background-color .15s,transform .12s}
+  .pm-export-pill:hover{background:#115e59;transform:translateY(-1px)}
+  .pm-print-pill{border-radius:999px!important;padding:6px 14px!important}
   .pm-ctrl{background:#fff8ec;border-bottom:1.5px solid var(--line);padding:10px 14px;display:flex;flex-direction:column;gap:8px}
   .pm-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .pm-lbl{font-size:.82rem;font-weight:800;color:var(--red);min-width:74px}
@@ -377,7 +380,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v5.8</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v6.0</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -535,8 +538,9 @@
   <div class="pm-box">
     <div class="pm-top">
       <h3>🖨️ 列印輸出中心（預設給新人看・可切媒人說明版）</h3>
-      <button type="button" class="btn gold sm" id="btnDoPrint">🖨️ 立即列印／存成 PDF</button>
-      <button type="button" class="btn ghost sm" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)" id="btnClosePrint">✕ 關閉</button>
+      <button type="button" class="pm-export-pill" id="btnExportHtml" title="將整份總表、收退清單、訂婚與結婚詳細流程及準備清單打包成單一 HTML 檔，可直接用 LINE 傳給新人">📦 匯出整份 HTML</button>
+      <button type="button" class="btn gold sm pm-print-pill" id="btnDoPrint">🖨️ 立即列印／存成 PDF</button>
+      <button type="button" class="btn ghost sm pm-print-pill" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)" id="btnClosePrint">✕ 關閉</button>
     </div>
     <div class="pm-ctrl">
       <div class="pm-row">
@@ -1177,7 +1181,7 @@ function renderEngSetupHtml(){
   const rows=[
     {l:'📅 訂結',k:'dayMode',opts:[['split','分開辦',g.dayMode!=='sameDay'],['sameDay','訂結同天',g.dayMode==='sameDay']]},
     {l:'💰 聘金',k:'pin',opts:[['small','收小聘退大聘',g.pin==='small'],['smallOnly','僅收小聘',g.pin==='smallOnly'],['all','全收',g.pin==='all'],['none','免聘金',isEq]]},
-    {l:'💍 金飾',k:'gold',opts:[['3','實體金飾',isGold],['rent','用租的',g.gold==='rent'],['0','免金飾',g.gold==='0']]},
+    {l:'💍 金飾',k:'gold',opts:[['tbd','尚未決定',!g.gold||g.gold==='tbd'],['3','實體金飾',isGold],['rent','租借金飾',g.gold==='rent'],['0','不準備',g.gold==='0']]},
     {l:'💎 婚戒',k:'ring',opts:[['yes','有婚戒',g.ring!=='no'],['no','無婚戒',g.ring==='no']]},
     {l:'🍵 奉茶',k:'tea',opts:[['both','雙向奉茶',tMode==='both'],['trad','傳統奉茶',tMode==='trad'],['none','不奉茶',tMode==='none']]},
     {l:'🕯️ 祭拜',k:'worship',opts:[['both','雙方祭拜',wMode==='both'],['one','單方祭拜（退餅）',wMode==='one'],['none','不祭拜',wMode==='none']]}
@@ -1207,7 +1211,7 @@ function renderEngSetupHtml(){
           <button type="button" class="btn ghost sm" data-go-gift="1">🎁 看「禮清單」與金額</button>
         </div>
       </div>`
-    :`<div style="font-size:.84rem;color:var(--muted)">目前（同步自提親）：${g.dayMode==='sameDay'?'訂結同天':'分開辦'}・${isEq?'免聘金':'收聘金'}・${g.gold==='rent'?'租借金飾':(g.gold==='0'?'免金飾':'實體金飾')}・${g.ring!=='no'?'有婚戒':'無婚戒'}・${tMode==='both'?'雙向奉茶':(tMode==='none'?'不奉茶':'傳統奉茶')}・${wMode==='one'?'單方祭拜退餅':(wMode==='none'?'不祭拜':'雙方祭拜')}・${g.dayMode==='sameDay'?'合請喜宴':(g.banquet==='no'?'無訂婚宴':'有訂婚宴')}</div>`}
+    :`<div style="font-size:.84rem;color:var(--muted)">目前（同步自提親）：${g.dayMode==='sameDay'?'訂結同天':'分開辦'}・${isEq?'免聘金':'收聘金'}・${g.gold==='rent'?'租借金飾':(isGold?'實體金飾':(g.gold==='0'?'不準備金飾':'金飾尚未決定'))}・${g.ring!=='no'?'有婚戒':'無婚戒'}・${tMode==='both'?'雙向奉茶':(tMode==='none'?'不奉茶':'傳統奉茶')}・${wMode==='one'?'單方祭拜退餅':(wMode==='none'?'不祭拜':'雙方祭拜')}・${g.dayMode==='sameDay'?'合請喜宴':(g.banquet==='no'?'無訂婚宴':'有訂婚宴')}</div>`}
   </div>`;
 }
 function renderFlow(k){
@@ -1473,13 +1477,14 @@ function buildDynamicChecklists(){
   if(isRent) bEng.push(['rent_keep', '指定專人（伴娘或家人）保管租借金飾盒，拍完照立刻清點件數歸還銀樓']);
   if(!wNone) bEng.push(['worship', '祭祖供品與香燭（向祖先稟告婚事）'+(wOne?'，並備妥 2～6 盒雙數喜餅做「喜餅退禮」':'，並預留雙數喜餅與部分香炮燭退回男方祭祖')]);
   if(!isEq){
-    if(!sp.simpleWear) bEng.push(['wear', '回禮新郎「頭尾」（帽子、西裝／襯衫、領帶、皮帶、皮夾、皮鞋，依協議增減）']);
-    else bEng.push(['wear_s', '頭尾禮已簡化／互免或改紅包過場（備妥協議紅包即可）']);
+    if(!sp.simpleWear) bEng.push(['wear', '回禮新郎「頭尾禮」（常態 6 樣：帽子／領帶、西裝襯衫、西裝褲、皮帶、皮夾、皮鞋，依協議增減）']);
+    else bEng.push(['wear_s', '頭尾禮紅包（紅包袋封面寫「頭尾禮」，與男方包相同雙數金額互贈最公平；或雙方互免各自買）']);
     if(hasGold&&g.goldReturn) bEng.push(['gold_back', '回禮男方金飾（如二金：金項鍊＋金戒指，依雙方講好之對等預算或手錶等實用品準備）']);
     if(pin==='small') bEng.push(['ret_pin', `大聘退回確認（現場點驗大聘 ${ps.bTxt} 後原封退還男方家長，實收小聘 ${ps.sTxt}）`]);
     else if(pin==='smallOnly'&&ps.big>0) bEng.push(['ret_pin', `大聘退回確認（僅收小聘 ${ps.sTxt}，若現場有擺大聘 ${ps.bTxt} 則原封退還男方）`]);
   }else{
-    if(!sp.simpleWear) bEng.push(['wear', '頭尾禮（已取消省略，依雙方協議項目與預算準備）']);
+    if(sp.simpleWear) bEng.push(['wear_s', '頭尾禮紅包（紅包袋寫「頭尾禮」，雙方包相同雙數金額如 6,000／12,000／16,000 元互贈過場，兩家都不吃虧；或互免）']);
+    else bEng.push(['wear', '回禮新郎「頭尾禮」（常態 6 樣：帽子／領帶、西裝襯衫、西裝褲、皮帶、皮夾、皮鞋，或改紅包代替）']);
     if(hasGold&&g.goldReturn) bEng.push(['gold_back', '回禮男方金飾（已勾選收金回禮：依雙方協議之對等預算、輕量款或等值實用品準備）']);
     if(!wNone) bEng.push(['eq_cake_ret', '喜餅退禮袋（免退聘金，因有祭拜祖先需退回 2～6 盒雙數喜餅分享福氣）']);
     if(isDinnerOnly) bEng.push(['eq_wear', '輕鬆漂亮日常洋裝／襯衫（省略儀式聚餐版，免另花錢租禮服化全妝）']);
@@ -1557,9 +1562,9 @@ function buildDynamicChecklists(){
 
   const skipped=[];
   if(isEq) skipped.push('大小聘金');
-  if(sp.simpleWear) skipped.push('雙方頭尾禮');
+  if(sp.simpleWear) skipped.push('實體頭尾禮（改紅包代替或互免）');
   if(sp.noDowry) skipped.push('傳統嫁妝與壓箱');
-  if(gold==='0') skipped.push('金飾');
+  if(gold==='0'||gold==='tbd'||!gold) skipped.push(gold==='0'?'金飾':'金飾（尚未決定，暫不準備）');
   if(hasGold&&!g.goldReturn) skipped.push('回禮二金');
   if(!hasRing) skipped.push('交換婚戒');
   if(setMode==='min'||(setMode==='s'&&wNone)) skipped.push('傳統六禮／十二禮');
@@ -1578,7 +1583,7 @@ function buildDynamicChecklists(){
   const chips=[
     isSameDay?'📅 訂結同天':'📅 訂結分開辦',
     ps.chip,
-    isRent?'💍 金飾用租的':(hasGold?`💍 ${goldName}`:'💍 免金飾'),
+    isRent?'💍 租借金飾':(hasGold?`💍 ${goldName}`:(gold==='0'?'💍 不準備金飾':'💍 金飾尚未決定（暫不準備）')),
     hasRing?'💎 有婚戒':'💎 無婚戒',
     `🥮 喜餅男方出（${cInfo.l}）`,
     tMode==='both'?'🍵 雙向奉茶':(tMode==='none'?'🍵 不奉茶':'🍵 傳統奉茶'),
@@ -1689,7 +1694,7 @@ const GOPT={
   pin:{label:'② 💰 聘金共識（選有聘金時下方可手動填大小聘金額）',items:[
     ['small','收小聘、退大聘（最常見）'],['smallOnly','僅收小聘（不擺大聘）'],['all','大小聘全收'],['none','完全不收（男女平等簡化）']]},
   gold:{label:'③ 💍 金飾共識',items:[
-    ['3','三金'],['4','四金'],['5','五金'],['rent','三金／金飾用租的'],['0','不準備金飾']]},
+    ['tbd','尚未決定'],['3','三金'],['4','四金'],['5','五金'],['rent','租借金飾'],['0','不準備金飾']]},
   goldAmt:{label:'✨ 金飾大約金額',show:g=>['3','4','5'].includes(g.gold),items:[
     ['g1','6 萬以下（輕巧套組）'],['g2','6～15 萬（常見套組）'],['g3','15 萬以上（足重套組）']]},
   ring:{label:'④ 💎 婚戒／對戒（決定是否走交換戒指程序）',items:[
@@ -1768,7 +1773,7 @@ function renderWedGuideHtml(){
   </div>`;
 }
 const GSPECIAL=[
-  {k:'simpleWear',t:'👔 頭尾禮互免／各自買／改紅包',d:'雙方省略互買全套行頭（西裝、皮鞋、衣物等），改新人各自準備、共同基金或紅包過場'},
+  {k:'simpleWear',t:'🧧 頭尾禮改用「紅包袋寫頭尾禮」代替（雙方同金額不吃虧）或互免',d:'免挑不合身衣物！雙方紅包袋寫「頭尾禮」包一樣雙數金額（例：各 6,000／12,000／16,000 元）互贈過場，兩家都不吃虧；或互免各自買'},
   {k:'noDowry',t:'🏠 省略傳統嫁妝與壓箱（聘嫁兩免）',d:'雙方一併省略傳統嫁妝、家電家具與壓箱，把預算留給新人共同成家'}
 ];
 const AMT_INFO={
@@ -1824,7 +1829,7 @@ function pinStats(g){
 const PRESETS={
   mainstream:{_v48DateDefault:1,dayMode:'split',pin:'small',bigPin:360000,smallPin:160000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'yes',tableGift:36000,wedMeal:'noon',sendDate:'yes',inviteCard:'yes',engGroomCnt:6,engBrideCnt:6,teaCnt:6,wedCarCnt:6,wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:false},ack:{}},
   smallOnly:{_v48DateDefault:1,dayMode:'sameDay',pin:'smallOnly',bigPin:0,smallPin:120000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'no',tableGift:0,wedMeal:'noon',sendDate:'yes',inviteCard:'yes',engGroomCnt:6,engBrideCnt:6,teaCnt:6,wedCarCnt:6,wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:false},ack:{}},
-  modernEq:{_v48DateDefault:1,dayMode:'sameDay',pin:'none',bigPin:0,smallPin:0,gold:'rent',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'s',tea:'both',worship:'one',banquet:'no',tableGift:0,wedMeal:'eve',sendDate:'yes',inviteCard:'yes',engGroomCnt:6,engBrideCnt:6,teaCnt:4,wedCarCnt:2,wedOpts:{games:false,sieve:false,fan:false,fire:false,room:true,tempRoom:false},plan:'',sp:{simpleWear:true,noDowry:true},ack:{}}
+  modernEq:{_v48DateDefault:1,dayMode:'sameDay',pin:'none',bigPin:0,smallPin:0,gold:'tbd',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'both',worship:'one',banquet:'no',tableGift:0,wedMeal:'eve',sendDate:'yes',inviteCard:'yes',engGroomCnt:6,engBrideCnt:6,teaCnt:4,wedCarCnt:2,wedOpts:{games:false,sieve:false,fan:false,fire:false,room:true,tempRoom:false},plan:'',sp:{simpleWear:true,noDowry:true},ack:{}}
 };
 function applyPinDefaults(g,val){
   g.pin=val;
@@ -1832,8 +1837,9 @@ function applyPinDefaults(g,val){
   g.sp=g.sp||{};
   g.wedOpts=g.wedOpts||{};
   if(val==='none'){
-    // 免聘金 → 自動套用現代平權簡化版預設（第 11、12 項一樣預設第一點「有」，仍可手動微調）
-    g.set=(g.worship==='none')?'min':'s';
+    // 免聘金 → 仍保留六禮（頭尾禮改紅包袋同金額代替最公平），金飾不強迫先設尚未決定
+    g.set='6';
+    g.gold='tbd';
     g.tea='both';
     if(!g.teaCnt||g.teaCnt===6) g.teaCnt=4;
     g.goldReturn=false;
@@ -1847,7 +1853,7 @@ function applyPinDefaults(g,val){
     g.set='6';
     g.tea='trad';
     if(!g.teaCnt||g.teaCnt===4) g.teaCnt=6;
-    if(g.gold==='0'||g.gold==='rent') g.gold='3';
+    if(!g.gold||g.gold==='tbd'||g.gold==='0'||g.gold==='rent') g.gold='3';
     g.worship='both';
     g.sendDate='yes';
     g.inviteCard='yes';
@@ -2017,7 +2023,7 @@ function recPlan(g){
   if(g.dayMode==='sameDay') return 'sameDay';
   const noBanquet=(g.banquet==='no');
   if(g.pin!=='none') return 'tradFull';
-  if(noBanquet&&g.set==='min'&&g.worship==='none'&&g.gold==='0') return 'dinnerOnly';
+  if(noBanquet&&g.set==='min'&&g.worship==='none'&&(g.gold==='0'||g.gold==='tbd'||!g.gold)) return 'dinnerOnly';
   return 'homeSimple';
 }
 function fmtWan(v){return v===0?'0':(Math.abs(v-Math.round(v))<0.01?String(Math.round(v)):v.toFixed(1));}
@@ -2386,6 +2392,7 @@ function buildSameDayWedFlow(){
   return {name:'結婚日（訂結同天完整）',icon:'💍',defStart:'08:30',desc:`訂結同天全流程｜${mealLbl}｜${tMode==='none'?'不奉茶':(tMode==='both'?'雙向奉茶':'傳統奉茶')}｜${hasRing?'有婚戒':'無婚戒'}`,steps};
 }
 const GOLD={
+  'tbd':[],
   '3':['金戒指','金項鍊','金耳環（或金手鍊）'],
   '4':['金戒指','金項鍊','金耳環','金手鐲'],
   '5':['金戒指','金項鍊','金耳環','金手鐲','金手鍊（或腳鍊、胸針，依各家）'],
@@ -2429,6 +2436,7 @@ function giftState(){
   if(S.gift.smallPin===undefined||S.gift.smallPin===null){
     S.gift.smallPin=(S.gift.pin==='none')?0:160000;
   }
+  if(!['tbd','3','4','5','rent','0'].includes(S.gift.gold)) S.gift.gold='tbd';
   S.gift.goldAmt=S.gift.goldAmt||'g2';
   S.gift.goldReturn=!!S.gift.goldReturn;
   if(!S.gift.ring){S.gift.ring=(S.gift.ringAmt==='r0')?'no':'yes';}
@@ -2456,9 +2464,9 @@ function getNoPinPrompts(g){
   if(['3','4','5'].includes(g.gold)&&g.goldReturn){
     out.gold=[{id:'gold',t:'已選「免聘金」又勾選「收金飾需要回禮」：現今金價較高，免聘金同時安排實物回金容易讓兩家產生預算落差與溝通壓力。實務常見圓滿解法：① 若照古禮走「收三金回二金」，通常會同步搭配「收小聘」方便兩家籌備；② 或兩邊金飾一起改租借；③ 或雙方互免金飾、改交換婚戒！',fixes:[{fix:'pin:small',lbl:'改搭「收小聘」照古禮有收有回'},{fix:'gold:rent',lbl:'兩邊金飾一起用租的'},{fix:'gold:0',lbl:'兩邊互免金飾改換婚戒'}],ackLbl:'雙方已協調好作法'}];
   }
-  if(g.set==='6'||g.set==='12'){
+  if((g.set==='6'||g.set==='12')&&!sp.simpleWear){
     const sn=g.set==='6'?'六禮':'十二禮';
-    out.set=[{id:'set',t:`已選「免聘金」，若男方仍要求走完整「${sn}」，請當場確認女方是否也要對應回送「男方頭尾${sn}」與退回一半禮品？避免沒收聘金還額外破費！`,fix:'set:min',fixLbl:'改極簡平等',ackLbl:'雙方已確認走'+sn}];
+    out.set=[{id:'set',t:`免聘金仍可走「${sn}」增添儀式感！其中「頭尾禮」最常見做法是用「紅包袋寫頭尾禮」代替，雙方包相同金額（例：各 6,000／12,000／16,000 元），誰都不吃虧又省去挑衣煩惱！`,fix:'sp:simpleWear',fixLbl:'頭尾禮改紅包同金額代替',ackLbl:'雙方已講好實體頭尾禮'}];
   }
   if(g.tea==='trad'){
     out.tea=[{id:'tea',t:'已講好「免聘金・男女平等」，卻選「新娘單向奉茶給男方」——請當場確認女方是否介意，或改為「雙向奉茶（敬雙方父母）」更平等！',fix:'tea:both',fixLbl:'改雙向奉茶',ackLbl:'雙方已確認保留'}];
@@ -2509,7 +2517,7 @@ const GOPT_CLS={
   worship:'oc-worship', banquet:'oc-banquet', wedMeal:'oc-wed',
   sendDate:'oc-date', inviteCard:'oc-inv'
 };
-let teaTipOpen=false, sendDateTipOpen=false, inviteTipOpen=false;
+let teaTipOpen=false, sendDateTipOpen=false, inviteTipOpen=false, wearTipOpen=false;
 function renderGiftOpts(){
   const g=giftState(), sp=g.sp||{}, ack=g.ack||{}, ps=pinStats(g);
   const prompts=getNoPinPrompts(g);
@@ -2518,7 +2526,7 @@ function renderGiftOpts(){
     <div class="qchips" style="margin-top:4px">
       <button type="button" data-preset="mainstream" class="${g.pin==='small'&&g.dayMode==='split'&&g.set==='6'?'on':''}">🏮 一般最常用（收小聘 16 萬・退大聘 36 萬）</button>
       <button type="button" data-preset="smallOnly" class="${g.pin==='smallOnly'&&g.dayMode==='sameDay'?'on':''}">🧧 精簡小聘（僅收小聘 12 萬・訂結同天）</button>
-      <button type="button" data-preset="modernEq" class="${g.pin==='none'&&g.gold==='rent'?'on':''}">⚖️ 現代平權簡化（免聘金・租三金）</button>
+      <button type="button" data-preset="modernEq" class="${g.pin==='none'&&(g.gold==='tbd'||g.gold==='rent')?'on':''}">⚖️ 現代平權簡化（免聘金・頭尾紅包）</button>
     </div>
   </div>`;
   const segHtml=Object.entries(GOPT)
@@ -2531,19 +2539,19 @@ function renderGiftOpts(){
       if(k==='pin'&&g.pin==='none'){
         const cInf=AMT_INFO[g.cakeAmt]||AMT_INFO.c2;
         const setOm=(g.set==='s'||g.set==='min');
-        const goldOm=(g.gold==='0'||g.gold==='rent');
+        const goldOm=(g.gold==='0'||g.gold==='tbd'||!g.gold||g.gold==='rent');
         const goldLbl={'3':'三金','4':'四金','5':'五金'}[g.gold]||'金飾';
         const teaOm=(g.tea==='both'||g.tea==='none');
         const banqOm=(g.dayMode==='sameDay'||g.banquet==='no');
         const stTag=(ok,yesTxt,noTxt)=>`<span style="display:inline-block;padding:1px 7px;border-radius:99px;font-size:.75rem;font-weight:800;margin-right:4px;${ok?'background:#e6f4ea;color:#1e6b35':'background:#fff1d6;color:#8a4b00'}">${ok?yesTxt:noTxt}</span>`;
         extra=`<div class="tea-tip" style="border-color:#e5c38b;background:#fffcf7;margin-top:8px">
-          <div style="font-weight:800;color:#9a4400">📋 勾選「完全不收聘金」時・可一併省略項目一覽（讓男方與女方先有個底）</div>
+          <div style="font-weight:800;color:#9a4400">📋 勾選「完全不收聘金」時・可省略或改紅包代替項目一覽（讓男方與女方先有個底）</div>
           <div style="font-size:.81rem;color:var(--muted);margin:2px 0 6px">以下狀態與下方各題及最底「☑️ 其他簡化情境」<b>即時雙向同步</b>，不會上下矛盾，需要保留哪項都可隨時點選微調：</div>
           <ul style="margin:4px 0 6px">
             <li>${stTag(!!sp.noDowry,'已省略','保留中')}<b>傳統嫁妝與壓箱（聘嫁兩免）</b>：免聘金通常雙方一併省略嫁妝與壓箱 <button type="button" class="btn ghost sm" style="padding:1px 8px;font-size:.75rem;margin-left:4px" data-toggle-sp="noDowry">${sp.noDowry?'改為保留':'改為省略'}</button></li>
-            <li>${stTag(!!sp.simpleWear,'已省略','保留中')}<b>雙方頭尾禮（西裝／衣物全身行頭）</b>：可互免、新人各自買或改紅包過場 <button type="button" class="btn ghost sm" style="padding:1px 8px;font-size:.75rem;margin-left:4px" data-toggle-sp="simpleWear">${sp.simpleWear?'改為保留':'改為省略'}</button></li>
-            <li>${stTag(setOm,'已簡化省略','目前選六／十二禮')}<b>傳統六禮／十二禮與繁複退禮箱</b>：目前第 ⑥ 題為「${g.set==='min'?'極簡平等':(g.set==='s'?'簡化（喜餅＋香炮燭）':(g.set==='12'?'十二禮':'六禮'))}」</li>
-            <li>${stTag(goldOm||!g.goldReturn,goldOm?'已省略／租借':'免回二金','已勾選回禮')}<b>實體金飾與回二金</b>：目前第 ③ 題為「${g.gold==='0'?'不準備金飾':(g.gold==='rent'?'用租的':`${goldLbl}（${g.goldReturn?'已勾選要回禮':'未勾選回禮'}）`)}」</li>
+            <li>${stTag(!!sp.simpleWear,'紅包代替／互免','實體頭尾禮')}<b>男女雙方「頭尾禮」</b>：免聘金仍可走六禮，頭尾禮最常用<b>「紅包袋寫頭尾禮」雙方包一樣金額互贈</b>（兩家都不吃虧）或互免 <button type="button" class="btn ghost sm" style="padding:1px 8px;font-size:.75rem;margin-left:4px" data-toggle-sp="simpleWear">${sp.simpleWear?'改實體頭尾禮':'改紅包代替／互免'}</button></li>
+            <li>${stTag(true,setOm?'已簡化':'保留六／十二禮','')}<b>六禮／十二禮規模</b>：免聘金仍常見保留<b>六禮</b>添儀式感（目前第 ⑥ 題為「${g.set==='min'?'極簡平等':(g.set==='s'?'簡化（喜餅＋香炮燭）':(g.set==='12'?'十二禮':'六禮'))}」，香炮燭與四色糖等僅幾千元）</li>
+            <li>${stTag(goldOm||!g.goldReturn,(g.gold==='tbd'||!g.gold)?'尚未決定（暫不準備）':(goldOm?'已省略／租借':'免回二金'),'已勾選回禮')}<b>金飾與回二金</b>：目前第 ③ 題為「${(!g.gold||g.gold==='tbd')?'尚未決定（暫當作不準備）':(g.gold==='0'?'不準備金飾':(g.gold==='rent'?'租借金飾':`${goldLbl}（${g.goldReturn?'已勾選要回禮':'未勾選回禮'}）`))}」</li>
             <li>${stTag(teaOm,'已調整／省略','保留傳統奉茶')}<b>單向奉茶與舊禁忌</b>：目前第 ⑦ 題為「${g.tea==='none'?'省略不奉茶':(g.tea==='both'?'雙向奉茶敬雙方父母':'傳統單向奉茶')}」（另放寬高椅面朝外、不送客等舊禁忌）</li>
             <li>${stTag(banqOm,'已省略','保留訂婚宴')}<b>另辦訂婚宴與壓桌禮</b>：${g.dayMode==='sameDay'?'訂結同天合請喜宴，無須另辦訂婚宴':(g.banquet==='no'?'無訂婚宴・免壓桌禮':'有訂婚宴（壓桌禮依男方出席桌數估算）')}</li>
           </ul>
@@ -2565,9 +2573,12 @@ function renderGiftOpts(){
           <div id="pinBoxSum" style="margin-top:8px;padding-top:6px;border-top:1px dashed #e2be86;font-size:.83rem;color:var(--ink)">💡 ${ps.boxSum}</div>
         </div>`;
       }
-      if(k==='gold'&&['3','4','5'].includes(g.gold)){
+      if(k==='gold'){
+        extra+=`<div style="margin-top:7px;font-size:.82rem;color:#78553a;line-height:1.5">💡 貼心提醒：金飾件數與形式依雙方長輩共識為主，亦可選擇租借或簡化流程（未勾選／「尚未決定」時系統暫當作不準備；再點一次已選項目可取消）。</div>`;
+      }
+      if(k==='gold'&&g.gold!=='0'&&g.gold!=='rent'){
         const isRet=!!g.goldReturn, isNoPinNow=(g.pin==='none');
-        extra+=`<label class="chk-item ${isRet?'on':''}" style="margin-top:8px;padding:7px 10px"><input type="checkbox" data-gold-ret="1" ${isRet?'checked':''}><span><strong>⚖️ 收金飾需要回禮（例：收三金回二金〔金項鍊＋金戒〕）</strong><small>若雙方協議收金需回禮請打勾，將依「免聘金／有收小聘」自動顯示對應協調說明並同步至清單</small></span></label>`;
+        extra+=`<label class="chk-item ${isRet?'on':''}" style="margin-top:8px;padding:7px 10px"><input type="checkbox" data-gold-ret="1" ${isRet?'checked':''}><span><strong>⚖️ 收金飾需要回禮（例如：收三金回二金）</strong><small>若雙方協議收金需回禮請打勾，系統將自動顯示對應說明並同步至籌備清單</small></span></label>`;
         if(isRet){
           if(isNoPinNow){
             const noPinGoldTalk='現在金價真高，既然兩家講好免聘金輕鬆辦，咱就以雙方攏無壓力為主！若長輩歡喜照古禮有收有回，實務上常會搭個小聘方便籌備；抑是兩邊金飾一起用租的、或攏免買改換婚戒，兩家攏體面又省心喔！';
@@ -2596,6 +2607,17 @@ function renderGiftOpts(){
             </div>`;
           }
         }
+      }
+      if(k==='set'&&wearTipOpen){
+        extra+=`<div class="tea-tip" style="border-color:#a3e0c5;background:#f7fef9">
+          <div style="font-weight:800;color:#047857">👔 男女雙方「頭尾禮」常態內容 ＆ 紅包袋代替作法（雙方同金額不吃虧）</div>
+          <ul>
+            <li><b>🤵 男方準備給新娘的頭尾禮（常態 6 樣，從頭到腳圓滿）</b>：頭飾／髮飾、洋裝（或上衣外套）、裙子／褲子、包包、皮帶／絲巾、高跟鞋／新鞋（現代可換保養品、手錶等實用物）。</li>
+            <li><b>👰 女方準備給新郎的頭尾禮（常態 6 樣，有頭有尾）</b>：帽子（或領帶／領結）、西裝／襯衫、西裝褲、皮帶、皮夾、皮鞋（現代可換襪子、手錶、刮鬍刀等）。</li>
+            <li><b>🧧 最推薦現代做法：紅包袋寫「頭尾禮」代替</b>：免挑到不合身或不喜歡的款式，雙方各備一個紅包袋，封面寫「頭尾禮」擺在聘禮盤上走儀式即可。</li>
+            <li><b>⚖️ 金額怎麼包最公平</b>：<b>雙方約定包一樣的雙數金額</b>（常見各 6,000、12,000、16,000、20,000 或 36,000 元），互贈過場後新人各自留用或存成家基金，有禮數、金額一樣誰都不吃虧！（即使不收聘金，也常保留六禮並以此法處理頭尾禮。）</li>
+          </ul>
+        </div>`;
       }
       if(k==='banquet'&&g.banquet==='yes'&&g.dayMode!=='sameDay'){
         const cur=Number(g.tableGift)||0;
@@ -2708,7 +2730,11 @@ function renderGiftOpts(){
         }
       }
       const warnHtml=renderLiveWarns(prompts[k],ack);
-      const headHtml=(k==='tea')
+      const headHtml=(k==='gold')
+        ?`<b>${o.label}<span style="font-weight:500;font-size:.82rem;color:var(--muted);margin-left:6px">（可依雙方習俗討論，隨時調整）</span></b>`
+        :(k==='set')
+        ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${wearTipOpen?'on':''}" style="--oc:#047857" data-wear-tip="1">👔 頭尾禮內容＆紅包代替 ${wearTipOpen?'▴':'▾'}</button></div>`
+        :(k==='tea')
         ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${teaTipOpen?'on':''}" data-tea-tip="1">📖 典故：媒人說明奉茶 ${teaTipOpen?'▴':'▾'}</button></div>`
         :(k==='wedMeal'
           ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${wedTipOpen?'on':''}" data-wed-tip="1">📖 典故：習俗意義＆臨時婚房 ${wedTipOpen?'▴':'▾'}</button></div>`
@@ -2787,7 +2813,7 @@ function renderGiftOut(){
   // 依勾選金額與婚戒狀態自動判斷建議
   const budgetJudges=[];
   const pinSummary=isEq?'0 元（免聘金）':ps.detail;
-  const goldSummary=isRent?'約 3,000～8,000 元（租借歸還）':(g.gold==='0'?'0 元（免金飾）':`${goldName}約 ${gInfo.l}`);
+  const goldSummary=isRent?'約 3,000～8,000 元（租借歸還）':(g.gold==='0'?'0 元（不準備金飾）':((g.gold==='tbd'||!g.gold)?'0 元（尚未決定，暫當作不準備）':`${goldName}約 ${gInfo.l}`));
   const cakeSummary=`約 ${cInfo.l}（男方出）`;
   const tblSummary=tblAmt?`${fmtNtd(tblAmt)}`:'請自填壓桌禮金額';
   const estTail=isSameDayMode
@@ -2840,7 +2866,7 @@ function renderGiftOut(){
   if(!isEq){
     rows+=`<tr><td><b>聘金（${esc(ps.detail)}）</b><div class="mean">${esc(P.prep)}</div></td><td>${pill(P.h,P.ht)}</td></tr>`;
   }else{
-    rows+=`<tr><td><b>聘金與嫁妝</b><div class="mean">雙方講好免聘金（聘嫁兩免）</div></td><td>${pill('custom','男女平等・免點交聘金，也不備傳統嫁妝，兩家平起平坐')}</td></tr>`;
+    rows+=`<tr><td><b>聘金與嫁妝</b><div class="mean">雙方講好免聘金${sp.noDowry?'（聘嫁兩免）':''}</div></td><td>${pill('custom',sp.noDowry?'男女平等・免點交聘金，也不備傳統嫁妝，兩家平起平坐':'免點交聘金；傳統嫁妝依雙方協議保留')}</td></tr>`;
   }
   if(hasRing){
     rows+=`<tr><td><b>婚戒／對戒</b><div class="mean">訂婚交換戒指程序用（不列價）</div></td><td>${pill('keep','儀式安排互相戴戒，新人留戴紀念、不退回')}</td></tr>`;
@@ -2848,7 +2874,7 @@ function renderGiftOut(){
   if(isRent){
     rows+=`<tr><td><b>金飾（租借套組）</b><div class="mean">${esc(gold[0])}</div></td><td>${pill('rent',isEq?'租金由男方或新人共同出，戴完拍照清點歸還銀樓；雙方互不買金飾':'戴完拍照後統一收好歸還銀樓／出租方；不列入贈與，女方免回買男方金項鍊')}</td></tr>`;
   }else if(gold.length){
-    rows+=`<tr><td><b>金飾（${goldName}・約 ${esc(gInfo.l)}）</b><div class="mean">${gold.map(esc).join('、')}</div></td><td>${pill('keep',isEq?'視為長輩祝福心意，女方無須對等破費回買男方金項鍊':'收下，金飾是給新娘的，不退回')}</td></tr>`;
+    rows+=`<tr><td><b>金飾（${goldName}・約 ${esc(gInfo.l)}）</b><div class="mean">${gold.map(esc).join('、')}</div></td><td>${pill('keep',g.goldReturn?'已勾選收金需要回禮，依雙方協議對等安排':(isEq?'視為長輩祝福心意，雙方免回金飾':'收下，金飾是給新娘的，不退回'))}</td></tr>`;
   }
   const retItems=[];
   items.forEach(x=>{
@@ -2912,14 +2938,14 @@ function renderGiftOut(){
         ?'<b>省略奉茶儀式</b>：兩家原本就熟識且講求男女平等，可省略單向奉茶，改以雙方長輩見面祝福與合影取代'
         :'<b>保留傳統奉茶（長輩見面互動）</b>：事先溝通將奉茶視為長輩開心發見面紅包（壓茶甌）的吉祥橋段，不代表高低地位'));
     if(sp.simpleWear){
-      back.push('<b>頭尾禮／衣物（已省略互免）</b>：雙方互免互買全套行頭，改由新人各自買日常實穿衣物、用共同基金採買，或互包同額紅包走個儀式（結束後各自收回）');
+      back.push('<b>🧧 頭尾禮改「紅包袋寫頭尾禮」代替（雙方同金額不吃虧）或互免</b>：雙方紅包袋寫「頭尾禮」包相同雙數金額（如各 6,000／12,000／16,000 元）互贈過場，兩家都不吃虧；或互免各自買');
     }else{
-      back.push('<b>頭尾禮／衣物（已取消省略・保留準備）</b>：依雙方協議之項目與相近預算準備（可雙方互贈或由新人共同基金採買）');
+      back.push('<b>👔 頭尾禮（保留實體準備）</b>：男方備新娘常態 6 樣（頭飾、洋裝外套、裙褲、包包、絲巾／皮帶、新鞋）、女方備新郎常態 6 樣（帽／領帶、西裝襯衫、褲、皮帶、皮夾、皮鞋），亦可改同金額紅包代替');
     }
     if(isRent){
       back.push(`<b>金飾租借・雙方免互買</b>：租借金飾（約 3,000～8,000 元）僅供儀式與拍照，結束清點歸還銀樓；${hasRing?'當天以交換婚戒程序為主，':''}雙方都不必花大錢互買金項鍊，省下的錢留給新人成家最實在`);
-    }else if(g.gold==='0'){
-      back.push(hasRing?'<b>交換婚戒為主</b>：雙方皆免金飾，新人互戴婚戒＋雙方長輩合影留念，大方又實用':'<b>免金飾、免交換戒指</b>：雙方長輩見面祝福與合影留念，大方省心');
+    }else if(g.gold==='0'||g.gold==='tbd'||!g.gold){
+      back.push(hasRing?'<b>交換婚戒為主</b>：未準備金飾，新人互戴婚戒＋雙方長輩合影留念，大方又實用':'<b>免金飾、免交換戒指</b>：雙方長輩見面祝福與合影留念，大方省心');
     }else if(g.goldReturn){
       back.push(`<b>金飾互贈對等安排（已勾選收金回禮）</b>：雙方事前講明相近預算上限或輕量金重（亦可改等值手錶／西裝、一起改租借，或評估搭配收小聘維持雙方進出平衡）`);
     }else{
@@ -2946,18 +2972,18 @@ function renderGiftOut(){
     }
   }else{
     if(sp.simpleWear){
-      back.push('<b>頭尾禮（已簡化／互免）</b>：免女方家長另外買全套新郎行頭；可改由新人各自買實穿衣物、用共同基金採買，或互包同額「頭尾禮紅包」走儀式（結束後各自收回或存進新人帳戶）');
+      back.push('<b>🧧 頭尾禮改「紅包袋寫頭尾禮」代替（雙方同金額不吃虧）或互免</b>：雙方紅包袋寫「頭尾禮」包一樣雙數金額（如各 6,000／12,000／16,000 元）擺盤互贈過場，兩家都不吃虧；之後新人再各自採買喜歡的服飾');
     }else if(noPin){
-      back.push('<b>頭尾（新郎行頭）</b>：聘金退回時不必硬買全套，常見做法為<b>雙方各自負擔／新人共同基金購買／改包紅包</b>；若女方家長想疼女婿則量力表心意即可');
+      back.push('<b>頭尾禮（新郎行頭）</b>：常態 6 樣為帽子／領帶、西裝襯衫、西裝褲、皮帶、皮夾、皮鞋；亦可用紅包袋寫「頭尾禮」雙方包同金額代替');
     }else{
       const wearTip=highPin?'（預算可抓約 3～6 萬元或搭手錶）':(ps.lowPin?'（精簡小聘預算抓約 1～3 萬元即可）':'（一般預算抓約 2～5 萬元）');
-      back.push(`<b>頭尾（新郎全身行頭，「從頭到尾」）</b>：帽子、西裝或襯衫、領帶、皮帶、皮夾、皮鞋${wearTip}`);
+      back.push(`<b>👔 頭尾禮（新郎全身行頭常態 6 樣）</b>：帽子／領帶、西裝襯衫、西裝褲、皮帶、皮夾、皮鞋${wearTip}；男方給新娘常態 6 樣為頭飾、洋裝外套、裙褲、包包、絲巾／皮帶、新鞋（雙方皆可改紅包袋寫「頭尾禮」包同金額代替）`);
     }
 
     if(isRent){
       back.push('<b>新郎金飾免回買（金飾已改租借）</b>：三金為儀式租借用、會歸還出租方，女方<b>不用買男方金項鍊</b>；新人可單純交換對戒（或連男方金飾也一併租借拍照）');
-    }else if(g.gold==='0'){
-      back.push('<b>新郎戒指（雙方皆不送金飾）</b>：若有交換戒指，只需準備交換對戒即可');
+    }else if(g.gold==='0'||g.gold==='tbd'||!g.gold){
+      back.push('<b>新郎戒指（未準備金飾）</b>：若有交換戒指，只需準備交換對戒即可');
     }else if(g.goldReturn){
       back.push('<b>新郎金飾回禮（已勾選收金回禮）</b>：雙方事前講明相近預算或輕量金重互贈（如金項鍊＋金戒，或改手錶等實用品），禮尚往來最圓滿');
     }else{
@@ -3054,9 +3080,9 @@ function renderGiftOut(){
     ?(isEq
       ?'兩家講好不收聘金、男女平等輕鬆辦，金飾用租的來拍照留念就好，儀式結束統一收好歸還；雙方都不用破費互買金項鍊，省下來的錢留給新人成家最實在喔！'
       :'這套金飾是特別租來添喜氣、留紀念的，儀式結束統一清點歸還銀樓；女方也不用另外破費回買男方金項鍊，兩家都輕鬆圓滿喔！')
-    :(g.gold==='0'
+    :((g.gold==='0'||g.gold==='tbd'||!g.gold)
       ?`兩家早就講好免聘金也不另外買金飾，${hasRing?'新人交換婚戒、':''}把省下來的錢留給新人成家最實在喔！`
-      :'女方這邊已經體諒不收聘金了，三金就當作長輩疼惜新人的心意；雙方對等簡化、不另外買男方金項鍊，兩家都輕鬆圓滿喔！');
+      :'兩家講好輕鬆辦，金飾依雙方共識量力而為，把省下來的錢留給新人成家最實在喔！');
 
   const col1Title=isEq?'準備項目':'男方準備';
   const col2Title=isEq?'雙方對等安排':((isRent||noBanquet)?'收退／處理':'女方處理');
@@ -3072,7 +3098,7 @@ function renderGiftOut(){
   const chipList=[
     isSameDayMode?'📅 訂結同天（合請喜宴）':'📅 訂結分開辦',
     ps.chip,
-    isRent?'💍 金飾用租的':(g.gold==='0'?'💍 免金飾':`💍 ${goldName}（約 ${gInfo.l}）`),
+    isRent?'💍 租借金飾':(g.gold==='0'?'💍 不準備金飾':((g.gold==='tbd'||!g.gold)?'💍 金飾尚未決定':`💍 ${goldName}（約 ${gInfo.l}）`)),
     hasRing?'💎 有婚戒':'💎 無婚戒',
     `🥮 喜餅男方出（約 ${cInfo.l}）`,
     tMode==='both'?'🍵 雙向奉茶':(tMode==='none'?'🍵 不奉茶':'🍵 傳統奉茶'),
@@ -3179,6 +3205,10 @@ function renderGiftOut(){
   renderCL();
 }
 document.getElementById('giftOpts').addEventListener('click',e=>{
+  if(e.target.closest('button[data-wear-tip]')){
+    wearTipOpen=!wearTipOpen;
+    renderGiftOpts();return;
+  }
   if(e.target.closest('button[data-tea-tip]')){
     teaTipOpen=!teaTipOpen;
     renderGiftOpts();return;
@@ -3266,7 +3296,8 @@ document.getElementById('giftOpts').addEventListener('click',e=>{
   const b=e.target.closest('button[data-gk]');
   if(b){
     const g=giftState();
-    g[b.dataset.gk]=b.dataset.gv;
+    if(b.dataset.gk==='gold'&&g.gold===b.dataset.gv&&b.dataset.gv!=='tbd') g.gold='tbd';
+    else g[b.dataset.gk]=b.dataset.gv;
     if(b.dataset.gk==='dayMode'){
       S.wedMode=(b.dataset.gv==='sameDay')?'sameDay':'split';
       g.plan=(b.dataset.gv==='sameDay')?'sameDay':'';
@@ -3688,6 +3719,132 @@ document.getElementById('pmAudience').onclick=e=>{
 document.getElementById('pmScope').onclick=e=>{
   const b=e.target.closest('button[data-sc]'); if(!b) return;
   printCfg.scope=b.dataset.sc; renderPrintPreview();
+};
+function buildFullExportHtml(audience){
+  const isMM=(audience==='matchmaker');
+  const c=curCase(), g=giftState(), isSame=(g.dayMode==='sameDay');
+  const audLabel=isMM?'媒人完整說明版':'給新人與雙方家長版';
+  const badgeHtml=isMM
+    ?'<span class="ps-badge mm">🏮 媒人完整說明版（含話術・台語・典故・媒人備忘）</span>'
+    :'<span class="ps-badge">👰🤵 新人與雙方家長確認版（重點精簡・留重要說明）</span>';
+  const d=new Date();
+  const ds=`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+  const caseLbl=caseDisplayTitle(c);
+  const docTitle=`婚禮籌備整份｜${caseLbl}｜${audLabel}`;
+  const giftHtml=renderPrintGiftSections(isMM,true);
+  const engHtml=isSame
+    ?renderPrintFlowDetail('wed_sameday','💍 訂結同天完整詳細流程（上午文定＋迎娶喜宴）',isMM)
+    :renderPrintFlowDetail(engKey(),'💍 訂婚日詳細流程',isMM);
+  const wedHtml=isSame
+    ?renderPrintWedSpecialNotes(isMM)
+    :(renderPrintWedSpecialNotes(isMM)+renderPrintFlowDetail(wedKey(),'🎎 結婚日詳細流程',isMM));
+  const prepRaw=renderPrintChecklists(['cl-eng','cl-wed','cl-groom-eng','cl-bride-eng','cl-groom-wed','cl-bride-wed','cl-ask'],'🧧 雙方準備清單與事前確認（可直接打勾）',isMM);
+  let ckIdx=0;
+  const prepHtml=prepRaw.replace(/<li><span class="sq">☐<\/span><span>([\s\S]*?)<\/span><\/li>/g,(_,txt)=>{
+    const id='ck_'+(ckIdx++);
+    return `<li><label class="ex-chk"><input type="checkbox" data-k="${id}"><span>${txt}</span></label></li>`;
+  });
+  const navLinks=[
+    `<a href="#sec-gift">🎁 禮清單與預算</a>`,
+    isSame?`<a href="#sec-eng">💍 訂結同天流程</a>`:`<a href="#sec-eng">💍 訂婚詳細</a>`,
+    isSame?`<a href="#sec-wed">📌 婚禮重要說明</a>`:`<a href="#sec-wed">🎎 結婚詳細</a>`,
+    `<a href="#sec-prep">🧧 準備清單</a>`
+  ].join('');
+  const css=`
+    *{box-sizing:border-box}
+    body{margin:0;background:#f7f2ea;color:#1f1a17;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.58;font-size:15px}
+    .ex-bar{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#8a0d22,#b3122b);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+    .ex-bar .et{font-weight:800;font-size:.95rem;margin-right:auto}
+    .ex-bar a{background:rgba(255,255,255,.16);color:#fff;text-decoration:none;border-radius:999px;padding:5px 11px;font-size:.82rem;font-weight:700;white-space:nowrap}
+    .ex-bar button{background:#f3c669;color:#2b1b18;border:none;border-radius:999px;padding:6px 13px;font-size:.84rem;font-weight:800;cursor:pointer;white-space:nowrap}
+    .ex-wrap{max-width:860px;margin:16px auto;padding:24px 26px;background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(43,27,24,.09)}
+    .ps-hd{border-bottom:2.5px solid #9b1c2c;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+    .ps-hd h2{margin:0;font-size:1.38rem;color:#9b1c2c}
+    .ps-badge{display:inline-block;padding:3px 11px;border-radius:99px;font-size:.8rem;font-weight:800;background:#eef7f5;color:#0f766e;border:1px solid #99d5cc}
+    .ps-badge.mm{background:#fff1f2;color:#9b1c2c;border-color:#f5b7c0}
+    .ps-meta{background:#fffaf2;border:1.2px solid #e5cfa8;border-radius:9px;padding:10px 13px;margin-bottom:14px;font-size:.9rem;line-height:1.65}
+    .ps-meta b{color:#7c2d12}
+    .ex-sec{scroll-margin-top:68px;margin-top:18px;padding-top:12px;border-top:2px dashed #ead8c0}
+    .ex-sec:first-of-type{margin-top:0;padding-top:0;border-top:none}
+    .ex-sec-ttl{margin:0 0 10px;font-size:1.14rem;color:#9b1c2c;font-weight:900}
+    .ps-sec{margin:0 0 14px}
+    .ps-sec h3{margin:0 0 8px;padding:5px 10px;background:#fdf3e1;border-left:4px solid #b3122b;font-size:1rem;color:#8a1022;border-radius:0 6px 6px 0}
+    .ps-chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+    .ps-chips span{border:1px solid #d9bf94;background:#fffcf6;border-radius:99px;padding:2px 9px;font-size:.8rem;font-weight:700;color:#5c3409}
+    .ps-tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:8px}
+    .ps-tbl th,.ps-tbl td{border:1px solid #d8c8b4;padding:6px 8px;text-align:left;vertical-align:top}
+    .ps-tbl th{background:#f9efe0;color:#6e3f05;font-weight:800}
+    .ps-tbl .mean{color:#6e5a4d;font-size:.8rem;margin-top:2px}
+    .pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:.76rem;font-weight:700;white-space:nowrap}
+    .pill.keep{background:#e6f4ea;color:#1e6b35}.pill.back{background:#fde8e8;color:#a01a2f}.pill.half{background:#fff1d6;color:#8a5a00}.pill.rent{background:#ede7f6;color:#4a2b82}.pill.custom{background:#e3f2fd;color:#155a8a}
+    .ps-ul{margin:4px 0 8px;padding-left:20px;font-size:.9rem}
+    .ps-ul li{margin:4px 0}
+    .ps-warn{background:#fff8eb;border:1px solid #e6be78;border-left:3.5px solid #d97706;border-radius:6px;padding:7px 10px;margin:6px 0;font-size:.88rem;break-inside:avoid}
+    .ps-step{border:1px solid #dfd2c2;border-radius:9px;padding:8px 11px;margin-bottom:9px;break-inside:avoid}
+    .ps-step-hd{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.95rem;color:#2b1b18;margin-bottom:5px;border-bottom:1px dashed #e7dccd;padding-bottom:4px;flex-wrap:wrap}
+    .ps-step-hd .ptm{color:#b3122b;min-width:54px}
+    .ps-step-hd .ptag{margin-left:auto;font-size:.75rem;background:#f7efe2;color:#7a4e10;padding:1px 8px;border-radius:99px}
+    .ps-say{background:#fff9ee;border-left:3px solid #b3122b;padding:5px 9px;margin:5px 0;font-size:.86rem}
+    .ps-say .pph{display:block;color:#9a3412;font-size:.8rem;margin-top:1px}
+    .ps-origin{background:#f6f3ff;border-left:3px solid #6d28d9;padding:5px 9px;margin:5px 0;font-size:.83rem;color:#3b2366}
+    .ps-chk-grid{display:grid;grid-template-columns:1fr;gap:10px}
+    @media (min-width:720px){.ps-chk-grid{grid-template-columns:1fr 1fr}}
+    .ps-chk-box{border:1px solid #dfd2c2;border-radius:9px;padding:9px 11px;break-inside:avoid}
+    .ps-chk-box h4{margin:0 0 6px;font-size:.92rem;color:#8a1022;border-bottom:1px dashed #e6d7c4;padding-bottom:4px}
+    .ps-chk-list{list-style:none;margin:0;padding:0;font-size:.87rem}
+    .ps-chk-list li{padding:3px 0}
+    .ex-chk{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+    .ex-chk input{width:17px;height:17px;accent-color:#b3122b;margin-top:3px;flex-shrink:0}
+    .ex-chk input:checked+span{text-decoration:line-through;color:#888}
+    .ps-ft{margin-top:16px;padding-top:8px;border-top:1px solid #ddd;font-size:.78rem;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+    @media (max-width:640px){.ex-wrap{margin:0;border-radius:0;padding:16px 14px}}
+    @page{margin:12mm}
+    @media print{.ex-bar{display:none!important}body{background:#fff;font-size:12.5px}.ex-wrap{margin:0;padding:0;box-shadow:none;max-width:none}.ps-chk-grid{grid-template-columns:1fr 1fr}.ps-step,.ps-chk-box,.ps-warn{break-inside:avoid}.ps-sec h3{break-after:avoid}.ex-sec{page-break-before:auto}}
+  `;
+  const saveKey='wedding_export_'+encodeURIComponent(caseLbl+'_'+audience);
+  const inlineJs=`(function(){var K=${JSON.stringify(saveKey)},st={};try{st=JSON.parse(localStorage.getItem(K)||'{}');}catch(_){}document.querySelectorAll('input[data-k]').forEach(function(el){var k=el.getAttribute('data-k');if(st[k])el.checked=true;el.addEventListener('change',function(){st[k]=el.checked;try{localStorage.setItem(K,JSON.stringify(st));}catch(_){}});});})();`;
+  return `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(docTitle)}</title>
+<style>${css}</style>
+</head>
+<body>
+<div class="ex-bar"><span class="et">囍 ${esc(caseLbl)}｜${esc(audLabel)}</span>${navLinks}<button type="button" onclick="window.print()">🖨️ 列印／存 PDF</button></div>
+<main class="ex-wrap">
+  <div class="ps-hd">
+    <div><h2>婚禮籌備整份總覽（${esc(audLabel)}）</h2><div style="font-size:.85rem;color:#666;margin-top:3px">喜事：${esc(caseLbl)}｜${isSame?'訂結同天（合請喜宴）':'訂結分開辦'}</div></div>
+    ${badgeHtml}
+  </div>
+  ${renderPrintCaseMeta(c,isMM)}
+  <section class="ex-sec" id="sec-gift"><div class="ex-sec-ttl">一、提親共識・金額試算・禮清單與回禮</div>${giftHtml}</section>
+  <section class="ex-sec" id="sec-eng"><div class="ex-sec-ttl">${isSame?'二、訂結同天完整詳細流程（上午文定＋迎娶喜宴）':'二、訂婚日詳細流程'}</div>${engHtml}</section>
+  <section class="ex-sec" id="sec-wed"><div class="ex-sec-ttl">${isSame?'三、婚禮重要說明':'三、結婚日重要說明與詳細流程'}</div>${wedHtml}</section>
+  <section class="ex-sec" id="sec-prep"><div class="ex-sec-ttl">四、雙方準備清單核對表（可直接勾選儲存）</div>${prepHtml}</section>
+  <div class="ps-ft"><span>台灣最常見的閩南主流通版＋現代平權簡化版（實際流程以雙方家長協議為準）</span><span>匯出日期：${ds}</span></div>
+</main>
+<script>${inlineJs}<\/script>
+</body>
+</html>`;
+}
+document.getElementById('btnExportHtml').onclick=()=>{
+  const aud=printCfg.audience||'couple';
+  const isMM=(aud==='matchmaker');
+  const c=curCase();
+  const safeName=caseDisplayTitle(c).replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,40)||'婚禮';
+  const d=new Date();
+  const ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  const html=buildFullExportHtml(aud);
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`婚禮籌備整份_${safeName}_${isMM?'媒人版':'給新人版'}_${ds}.html`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  setVoiceStatus(`已匯出整份 HTML（${isMM?'媒人版':'給新人版'}）`);
+  setTimeout(()=>setVoiceStatus(''),3200);
 };
 document.getElementById('btnDoPrint').onclick=()=>{
   const sheet=document.getElementById('printSheet');
