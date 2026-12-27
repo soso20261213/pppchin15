@@ -22,11 +22,12 @@
   header .sub{margin:6px 0 0;font-size:.94rem;line-height:1.45;color:#ffefd6;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px}
   .xi{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));font-size:1.6rem;color:var(--gold);opacity:.9;line-height:1}
   .xi.l{left:14px}.xi.r{right:14px}
-  nav{background:#fffdf9;position:sticky;top:0;z-index:5;border-bottom:2px solid var(--line);box-shadow:0 2px 8px rgba(58,29,18,.06);padding:8px 10px}
-  .nav-in{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  nav{background:#fffdf9;position:sticky;top:0;z-index:5;border-bottom:2px solid var(--line);box-shadow:0 2px 8px rgba(58,29,18,.06);padding:8px 20px}
+  .nav-in{width:100%;max-width:none;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
   nav button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:2px solid #e6c99f;background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font-size:.98rem;font-weight:800;line-height:1.2;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
   nav button .ico{font-size:1.05em;line-height:1;flex-shrink:0}
   nav button.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 2px 8px rgba(179,18,43,.25)}
+  main{width:100%;max-width:none;margin:0 auto;padding:16px 24px 90px}
   @media (max-width:640px){
     header{padding:calc(12px + env(safe-area-inset-top,0px)) 14px 11px}
     header h1{font-size:1.35rem;letter-spacing:1.5px;padding:0 32px}
@@ -37,8 +38,8 @@
     nav{padding:8px}
     .nav-in{gap:6px}
     nav button{flex:1 0 auto;padding:8px 13px;min-height:42px;font-size:.95rem;gap:4px}
+    main{padding:14px 12px 90px}
   }
-  main{max-width:860px;margin:0 auto;padding:14px 12px 90px}
   .panel{display:none}.panel.on{display:block}
   .bar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .bar label{font-weight:700;font-size:.9rem}
@@ -87,6 +88,7 @@
   .pic-card .pcap b{color:var(--red);display:block;margin-bottom:2px;font-size:.84rem}
   .pic-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
   @media (min-width:640px){.pic-grid{grid-template-columns:1fr 1fr}}
+  @media (min-width:1100px){.pic-grid{grid-template-columns:repeat(3,1fr)}}
   #imgModal{position:fixed;inset:0;background:rgba(0,0,0,.84);z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px}
   #imgModal.on{display:flex}
   #imgModal img{max-width:100%;max-height:76vh;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
@@ -141,7 +143,7 @@
   .sim-top button{background:rgba(255,255,255,.18);border:none;color:#fff;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer}
   .sim-prog{height:6px;background:rgba(255,255,255,.2);margin:0 14px;border-radius:9px;overflow:hidden}
   .sim-prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
-  .sim-body{flex:1;overflow:auto;padding:16px 18px;max-width:760px;width:100%;margin:0 auto}
+  .sim-body{flex:1;overflow:auto;padding:16px 24px;max-width:1100px;width:100%;margin:0 auto}
   .sim-body .time{color:var(--gold);font-weight:800;font-size:1.05rem}
   .sim-body h2{margin:4px 0 12px;font-size:1.7rem}
   .sim-body .box{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;margin-bottom:12px}
@@ -211,6 +213,7 @@
   .mode-bar button{flex:1 0 auto;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:7px 10px;font-size:.9rem;font-weight:800;cursor:pointer}
   .mode-bar button.on{background:var(--red);border-color:var(--red);color:#fff}
   .plan-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0 10px}
+  @media (min-width:900px){.plan-grid{grid-template-columns:1fr 1fr}.cnt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cnt-grid .cnt-row{margin-top:0}}
   .plan-opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink);transition:border-color .15s,background-color .15s}
   .plan-opt.on{border-color:var(--red);background:#fff7e6;box-shadow:0 2px 8px rgba(179,18,43,.12)}
   .plan-opt .pt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:800;font-size:.96rem}
@@ -260,7 +263,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v4.3</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v4.4</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -2326,12 +2329,14 @@ function renderGiftOpts(){
   const cntHtml=`<div class="opt oc-cnt">
     <b>⑬ 🔢 提親人數與禮車台數調查（不吉利即時顯示媒人解決辦法）</b>
     <div style="font-size:.82rem;color:var(--muted);margin-bottom:4px">填寫訂婚男女方到場人數、奉茶人數與結婚禮車台數，遇單數或 4 等不吉利數字會立刻跳出化解方法，並同步更新準備清單。</div>
+    <div class="cnt-grid">
     ${cntRow('engGroomInp','engGroomCnt','🤵 訂婚日・男方到場人數','人',ec.groom,[2,4,6,8,10,12])}
     ${cntRow('engBrideInp','engBrideCnt','👰 訂婚日・女方到場人數','人',ec.bride,[2,4,6,8,10,12])}
     ${tModeCnt==='none'
       ?`<div class="cnt-row"><div class="cnt-top"><label>🍵 訂婚日・奉茶人數</label><span class="cnt-badge info">已省略不奉茶</span></div></div>`
       :cntRow('teaCntInp','teaCnt',tModeCnt==='both'?'🍵 訂婚日・雙向奉茶人數（雙方父母）':'🍵 訂婚日・奉茶人數（男方喝茶人數）','人',ec.tea,tModeCnt==='both'?[4,6,8]:[2,4,6,8,10,12])}
     ${cntRow('wedCarInp','wedCarCnt','🚗 結婚日・禮車總台數','台',ec.car,[2,3,4,6,8,12])}
+    </div>
     <div id="cntFeedback">${renderCntFeedbackHtml(ec)}</div>
   </div>`;
   const spHtml=`<div class="opt oc-sp"><b>☑️ 其他簡化情境勾選（可複選，自動避開制式回禮衝突）</b><div class="chk-grid">${GSPECIAL.map(o=>`<label class="chk-item ${sp[o.k]?'on':''}"><input type="checkbox" data-sp="${o.k}" ${sp[o.k]?'checked':''}><span><strong>${esc(o.t)}</strong><small>${esc(o.d)}</small></span></label>`).join('')}</div>${renderLiveWarns(prompts.sp,ack)}</div>`;
