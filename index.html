@@ -123,6 +123,7 @@
   .oc-tea{--oc:#0f766e;--obg:#f0fdfa;--obd:#9ee0d9}
   .oc-worship{--oc:#6d28d9;--obg:#f5f3ff;--obd:#d3c3fa}
   .oc-banquet{--oc:#3730a3;--obg:#eef2ff;--obd:#c0cbf9}
+  .oc-wed{--oc:#86198f;--obg:#fdf4ff;--obd:#e8c2f0}
   .oc-sp{--oc:#475569;--obg:#f8fafc;--obd:#cbd5e1}
   table.g{width:100%;border-collapse:collapse;font-size:.92rem}
   table.g th,table.g td{border-bottom:1px dashed var(--line);padding:7px 6px;text-align:left;vertical-align:top}
@@ -192,7 +193,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v2.8</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v2.9</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -513,10 +514,11 @@ function engKey(){
   if(!S.engMode||S.engMode==='custom') return 'eng_custom';
   return S.engMode==='eq'?'eng_eq':'eng';
 }
-function wedKey(){return S.wedMode==='sameDay'?'wed_sameday':'wed';}
+function wedKey(){return S.wedMode==='sameDay'?'wed_sameday':'wed_custom';}
 function getFlow(fk){
   if(fk==='eng_custom') return buildCustomEngFlow();
   if(fk==='wed_sameday') return buildSameDayWedFlow();
+  if(fk==='wed_custom') return buildCustomWedFlow();
   return FLOWS[fk];
 }
 function renderEngSetupHtml(){
@@ -580,18 +582,20 @@ function renderFlow(k){
        <button data-em="eq" class="${S.engMode==='eq'?'on':''}">⚖️ 男女平等範本（7步）</button>
      </div>`;
   }else if(k==='wed'){
-    const sFlow=buildSameDayWedFlow();
+    const wFlow=buildCustomWedFlow(), sFlow=buildSameDayWedFlow();
     modeHtml=`
      <div class="mode-bar">
-       <button data-wm="split" class="${S.wedMode!=='sameDay'?'on':''}">🎎 一般結婚日（分開辦・13步）</button>
+       <button data-wm="split" class="${S.wedMode!=='sameDay'?'on':''}">🎎 一般結婚日（依提親客製・${wFlow.steps.length}步）</button>
        <button data-wm="sameDay" class="${S.wedMode==='sameDay'?'on':''}">💍 訂結同天（上午文定＋迎娶喜宴・${sFlow.steps.length}步）</button>
      </div>`;
   }
-  const subNote=(fk==='eng_custom'||fk==='wed_sameday')
+  const subNote=(fk==='eng_custom'||fk==='wed_sameday'||fk==='wed_custom')
     ?`${F.desc}`
     :(fk==='eng_eq'?'男女平等現代簡化版，免聘金免繁禮':'時間依吉時自動推算，僅供參考');
+  const wedGuideCard=(k==='wed')?renderWedGuideHtml():'';
   el.innerHTML=`
    ${k==='eng'?renderEngSetupHtml():''}
+   ${wedGuideCard}
    <div class="bar">
      ${modeHtml}
      <label>${F.icon} ${(fk==='eng_eq'||fk==='eng_custom'||fk==='wed_sameday')?'會合／開場時間':'出發吉時'}</label><input type="time" value="${start}" data-k="${fk}" class="st">
@@ -648,6 +652,7 @@ function bindFlow(k){
     if(t.dataset.goGift){
       document.querySelector('nav button[data-tab="gift"]').click();return;
     }
+    if(t.dataset.toggleWedGuide){wedGuideOpen=!wedGuideOpen;renderFlow('wed');return;}
     if(t.dataset.em){S.engMode=t.dataset.em;save();renderFlow('eng');return;}
     if(t.dataset.wm){S.wedMode=t.dataset.wm;save();renderFlow('wed');return;}
     if(t.classList.contains('chk')){S.done[t.dataset.d]=t.checked;save();renderFlow(k);return;}
@@ -671,7 +676,7 @@ function closeSim(){
   document.getElementById('sim').classList.remove('on');
   document.body.style.overflow='';
   speechSynthesis&&speechSynthesis.cancel();
-  const tab=(sim.k==='eng_eq'||sim.k==='eng_custom')?'eng':(sim.k==='wed_sameday'?'wed':sim.k);
+  const tab=(sim.k==='eng_eq'||sim.k==='eng_custom')?'eng':((sim.k==='wed_sameday'||sim.k==='wed_custom')?'wed':sim.k);
   renderFlow(tab);
 }
 function quizCount(k){return getFlow(k).steps.filter(s=>s.q).length;}
@@ -776,8 +781,49 @@ const GOPT={
   worship:{label:'⑧ 🕯️ 祭拜祖先（影響喜餅退禮與香炮燭）',items:[
     ['both','雙方都有祭拜'],['one','僅單一方有祭拜（需喜餅退禮）'],['none','雙方都不祭拜（免祭祖）']]},
   banquet:{label:'⑨ 🍽️ 訂婚宴（勾選「有」可自填壓桌禮併入成本評估）',show:g=>g.dayMode!=='sameDay',items:[
-    ['yes','有訂婚宴（含壓桌禮）'],['no','沒有訂婚宴（純儀式／茶點）']]}
+    ['yes','有訂婚宴（含壓桌禮）'],['no','沒有訂婚宴（純儀式／茶點）']]},
+  wedMeal:{label:'⑩ 🎎 結婚日細節與喜宴時段（連動結婚日流程）',items:[
+    ['noon','午宴（約 12:00 開席）'],['eve','晚宴（約 18:00 開席，含下午空檔安排）'],['none','不辦喜宴（純迎娶／家宴）']]}
 };
+const WED_OPTS=[
+  {k:'games',t:'🎉 迎娶闖關（伴娘團討喜）',m:'考驗新郎誠意與決心的趣味互動；若怕趕時間或怕尷尬可直接省略，改直接獻捧花見新娘'},
+  {k:'sieve',t:'☂️ 出門遮米篩／黑傘',m:'傳統認為新娘當天最大、不可頂天，以米篩避邪（懷孕改黑傘防沖胎神）；飯店純室內迎娶可省略'},
+  {k:'fan',t:'🪭 上禮車丟扇（潑水可省）',m:'丟扇象徵「放下娘家壞脾氣、好脾氣帶去夫家」；現代多省去潑水（避免「嫁出去像潑出去的水」聯想），或兩者皆省'},
+  {k:'fire',t:'🔥 過火爐・踩瓦片',m:'跨火爐象徵除晦氣越過越旺、踩瓦片象徵破除厄運「瓦破人圓」；住大樓、飯店或顧及安全可直接省略'},
+  {k:'room',t:'🛏️ 入洞房・坐床吃湯圓',m:'並坐套新郎長褲的長凳／床沿象徵夫妻同心，吃甜湯圓象徵圓滿甜蜜；儀式約 15～30 分鐘即可完成'}
+];
+const WED_MEANING_TALK='這些迎娶小儀式都各有好彩頭，但現代以安全和兩家舒服為主，不需要全做！如果喜宴辦在晚上，上午迎娶坐床吃湯圓完不需要一直關在婚房，下午趁全妝去拍類婚紗、休息一下，四點再到飯店補妝彩排最輕鬆喔！';
+let wedTipOpen=false, wedGuideOpen=false;
+function wedMeaningHtml(){
+  return `<div class="tea-tip" style="border-color:#e8c2f0">
+    <div style="font-weight:800;color:#86198f">🗣️ 媒人現場說明：結婚迎娶習俗背後意義（可依需求勾選省略）</div>
+    <ul>
+      ${WED_OPTS.map(o=>`<li><b>${esc(o.t.replace(/^[^\s]+\s/,''))}</b>：${esc(o.m)}</li>`).join('')}
+      <li><b>🍊 摸橘子（或蘋果）</b>：台語「橘」音近「吉」，男童捧兩顆橘子請新人摸並給紅包，象徵大吉大利、雙雙對對。</li>
+    </ul>
+    <div style="font-weight:800;color:#86198f;margin-top:6px">🌙 若喜宴辦在晚上（晚宴空檔通用安排・免一直關婚房！）</div>
+    <ul>
+      <li><b>不用一直待在婚房嗎？</b>傳統僅要求入洞房坐床、吃湯圓與探房拍照（約 15～30 分鐘，忌穿婚紗直接躺床或外人亂坐新床）；完成後<b>不需要關在婚房乾等整個下午</b>，長輩不介意即可換輕便服休息或外出！</li>
+      <li><b>12:00～13:30 午餐小憩</b>：先吃好入口不沾口紅的小點心／吸管飲料補體力（早起最容易低血糖），小睡 30～60 分鐘。</li>
+      <li><b>13:30～15:30 拍類婚紗／外拍</b>：趁全妝、禮服、婚攝與伴郎伴娘都在，去飯店大廳、花園、咖啡廳或公園拍類婚紗與全家福，CP 值最高！</li>
+      <li><b>15:30～16:30 進宴會廳彩排補妝</b>：回新娘房補妝換造型、與主持人彩排進場與音樂，17:30 迎賓開席。</li>
+    </ul>
+    <div class="say" style="margin-top:4px;font-size:.9rem"><div class="txt">「${esc(WED_MEANING_TALK)}」<small>點擊右側喇叭可由系統朗讀給兩家聽</small></div><button type="button" class="spk" data-t="${esc(WED_MEANING_TALK)}">🔊</button></div>
+  </div>`;
+}
+function renderWedGuideHtml(){
+  const g=giftState(), wo=g.wedOpts||{}, meal=g.wedMeal||'noon';
+  const activeLabels=WED_OPTS.filter(o=>wo[o.k]!==false).map(o=>o.t.replace(/^[^\s]+\s/,''));
+  const mealLbl={noon:'午宴',eve:'晚宴（含下午空檔安排）',none:'不辦喜宴'}[meal]||'午宴';
+  return `<div class="setup-card" style="border-color:#e8c2f0;background:#fdf4ff">
+    <div class="setup-hd" style="margin-bottom:${wedGuideOpen?'6px':'2px'}">
+      <h3 style="color:#86198f">🎎 結婚日設定（同步自提親）</h3>
+      <button type="button" class="info-pill ${wedGuideOpen?'on':''}" style="--oc:#86198f" data-toggle-wed-guide="1">🗣️ 習俗意義＆晚宴空檔 ${wedGuideOpen?'▴':'▾'}</button>
+    </div>
+    <div style="font-size:.83rem;color:var(--muted)">喜宴：<b>${esc(mealLbl)}</b>｜保留項目：${activeLabels.length?esc(activeLabels.join('、')):'全部簡化省略'}（可至「🤝 提親」第 ⑩ 題勾選調整）</div>
+    ${wedGuideOpen?wedMeaningHtml():''}
+  </div>`;
+}
 const GSPECIAL=[
   {k:'simpleWear',t:'👔 頭尾禮互免／各自買／改紅包',d:'免女方家長硬買男方全套行頭，可改新人各自出、共同基金或紅包過場'},
   {k:'noDowry',t:'🏠 免準備傳統嫁妝（聘嫁兩免）',d:'不收聘金時女方也不另外準備傳統壓箱與嫁妝'}
@@ -975,8 +1021,110 @@ function buildCustomEngFlow(){
   return {name:'訂婚日（傳統微調客製）',icon:'🏮',defStart:'09:00',desc:`傳統流程微調版｜${tMode==='none'?'不奉茶':(tMode==='both'?'雙向奉茶':'傳統奉茶')}｜${hasRing?'有婚戒':'無婚戒'}｜${noBanquet?'無訂婚宴':'含訂婚宴'}`,steps};
 }
 
+function appendWedSteps(steps,g,isSameDay,baseOff){
+  const wo=g.wedOpts||{}, meal=g.wedMeal||'noon', wNone=(g.worship==='none');
+  const hasGames=(wo.games!==false), hasSieve=(wo.sieve!==false), hasFan=(wo.fan!==false), hasFire=(wo.fire!==false), hasRoom=(wo.room!==false);
+
+  steps.push({off:baseOff,title:hasGames?'迎娶闖關・拜別父母':'捧花迎新娘・拜別父母（免闖關）',tag:'迎娶',
+    todo:[
+      hasGames?'伴娘團溫馨闖關（控制在 15 分鐘內，別誤吉時），過關後新郎捧花見新娘':'已講好省略闖關，新郎直接持捧花迎接新娘，氣氛溫馨不趕場',
+      '新人向女方父母拜別致謝，父親為新娘蓋頭紗，媒人準備面紙並溫柔引導'
+    ],
+    say:[
+      ...(hasGames?[{t:'新郎誠心誠意，伴娘手下留情喔！',r:'闖關打圓場'}]:[]),
+      {t:'拜別爸母，感謝養育恩情；今日成家，夫妻和好一世人！',r:'拜別父母時'}
+    ],
+    note:hasGames?'闖關最多 15～20 分鐘，媒人盯緊吉時。':'現代許多新人省略闖關，直接捧花見面與拜別更從容。'});
+
+  const outParts=[];
+  if(hasSieve) outParts.push('遮米篩');
+  outParts.push('上禮車');
+  if(hasFan) outParts.push('丟扇');
+  const outTodo=[];
+  if(hasSieve) outTodo.push('新娘由父兄牽出門，媒人或好命婆撐米篩（懷孕改黑傘）遮頭護送上禮車');
+  else outTodo.push('已講好省略米篩／黑傘，新人牽手從容上禮車');
+  if(hasFan) outTodo.push('車開動後新娘丟扇子（放下娘家壞脾氣；潑水依家庭習慣多已省略），帶路雞上車出發');
+  else outTodo.push('已講好省略丟扇與潑水，帶路雞與行李上車後鳴炮出發');
+  steps.push({off:baseOff+20,title:`出門${outParts.join('・')}`,tag:'迎娶',todo:outTodo,
+    say:[{t:hasSieve?'米篩遮頭頂，新娘好命一世人！':'禮車行出去，牽手幸福一世人！',r:'出門上車時'}],
+    note:'迎娶與回程路線建議不同（不走回頭路）；若省略丟扇潑水事前告知長輩即可。'});
+
+  const arrTodo=['男方鳴炮迎接，男童端兩顆橘子（或蘋果）請新娘摸橘子並回贈紅包（大吉大利）'];
+  if(hasFire) arrTodo.push('門口跨過火爐、踩破瓦片、跨過門檻（不可踩門檻），旁人攙扶注意婚紗與高跟鞋安全');
+  else arrTodo.push('已講好省略過火爐與踩瓦片（大樓／飯店或考量安全最常見），提醒新娘跨過門檻進門即可');
+  steps.push({off:baseOff+55,title:hasFire?'抵達男方・摸橘子・過火爐踩瓦片':'抵達男方・摸橘子進門（免火爐瓦片）',tag:'男方家',todo:arrTodo,
+    say:[
+      {t:'摸橘子，雙雙對對大吉利！',r:'摸橘子時'},
+      ...(hasFire?[{t:'跨火爐年年好運到，踏破瓦無災無禍！',r:'過火爐踩瓦片時'}]:[])
+    ],
+    note:hasFire?'穿婚紗跨火爐與踩瓦片務必有人攙扶，小心衣襬安全。':'現代大樓與飯店迎娶多已省略火爐與瓦片，安全第一。'});
+
+  if(!wNone||hasRoom){
+    const roomParts=[];
+    if(!wNone) roomParts.push('拜堂祭祖');
+    if(hasRoom) roomParts.push('入洞房坐床吃湯圓');
+    const roomTodo=[];
+    if(!wNone) roomTodo.push('新人一起拜男方祖先，稟告新娘進門');
+    else roomTodo.push('免祭祖時改向男方父母致意合照');
+    if(hasRoom) roomTodo.push('進新房同坐長凳／床沿（象徵夫妻同心），吃甜湯圓（圓滿甜蜜），探房合照約 15～30 分鐘');
+    steps.push({off:baseOff+70,title:roomParts.join('・'),tag:'儀式',todo:roomTodo,
+      say:[{t:hasRoom?'食湯圓，夫妻和好團團圓圓！':'祖先長輩保庇，新人百年好合！',r:'儀式進行時'}],
+      note:hasRoom?'坐床吃湯圓完成後不必整天關在婚房，僅提醒外人別亂坐新床即可。':'依雙方信仰簡化溫馨完成。'});
+  }
+
+  if(meal==='eve'){
+    steps.push({off:baseOff+160,title:'午休補給・下午空檔類婚紗外拍（晚宴專屬）',tag:'空檔建議',
+      todo:[
+        '【婚房須知】入洞房坐床吃湯圓（約 15～30 分鐘）完即可自然走出婚房，不用關整個下午！忌穿白紗直接躺床與外人亂坐新床即可',
+        '12:00～13:30 輕鬆用午餐＋小憩補眠：幫新娘備好入口不沾口紅的小點心與吸管飲料防低血糖',
+        '13:30～15:30 拍類婚紗與親友外拍：趁全妝、禮服、婚攝與伴郎伴娘都在，去飯店大廳、花園、咖啡廳或公園外拍 1～1.5 小時最超值',
+        '15:30～16:30 進宴會廳補妝換造型＋與主持人彩排進場動線、音樂與敬酒流程'
+      ],
+      say:[{t:'上午迎娶圓滿成功，下午先歇一下、趁妝媠媠拍類婚紗，暗時喜宴閣較精彩喔！',r:'午間空檔媒人提醒'}],
+      note:'晚宴中間通常有 4～6 小時空檔，安排「午餐小休 → 類婚紗外拍 → 16:00 彩排補妝」最輕鬆又充實！',
+      q:{q:'上午迎娶完、喜宴辦在晚上時，新娘一定要一直關在婚房裡不能出來嗎？',o:['一定要關到晚上六點不能出門','坐床吃湯圓完成（約 15～30 分鐘）後即可出來休息、用餐或外出拍類婚紗','立刻卸妝睡覺到明天'],a:1,e:'現代通用做法是完成坐床吃湯圓後即可自由休息或趁全妝拍類婚紗，只要提醒外人別亂坐新床即可！'}});
+  }
+
+  if(meal==='none'){
+    steps.push({off:baseOff+130,title:'全家福合照・溫馨家宴與謝媒（無喜宴）',tag:'收尾',
+      todo:['拍攝雙方全家福大合照，改簡單家宴或茶點歡聚','雙方家長私下致贈媒人禮，媒人道喜告辭圓滿收工'],
+      say:[{t:'多謝！祝恁兩家親情好、新人幸福美滿！',r:'收媒人禮時'}],
+      note:'恭喜！輕鬆溫馨的結婚儀式圓滿完成 🎉'});
+  }else{
+    const mealOff=(meal==='eve')?570:220;
+    const mealTitle=isSameDay
+      ?(meal==='eve'?'男女合請晚宴・送客謝媒':'男女合請午宴・送客謝媒')
+      :(meal==='eve'?'結婚晚宴・送客謝媒':'結婚午宴・送客謝媒');
+    steps.push({off:mealOff,title:mealTitle,tag:'喜宴',
+      todo:[
+        isSameDay?'訂結同天一次辦男女合請喜宴，賓客只需來一次、新娘妝髮禮服最超值':'喜宴款待雙方親友，媒人坐主桌協助介紹雙方長輩並陪新人敬酒',
+        '送客前後由雙方家長致贈媒人禮，媒人向雙方道喜告辭圓滿收工'
+      ],
+      say:[{t:isSameDay?'恭喜恭喜！訂結同天雙喜臨門，祝新人百年好合、幸福美滿！':'恭喜恭喜！祝新人百年好合、幸福美滿！',r:'敬酒與收尾時'}],
+      note:'喜宴若被請上台致詞，準備約 1 分鐘簡短溫馨的祝福最得體 🎉'});
+  }
+}
+
+function buildCustomWedFlow(){
+  const g=giftState(), wo=g.wedOpts||{}, meal=g.wedMeal||'noon';
+  const steps=[];
+  steps.push({off:-60,title:'男方祭祖・出發前最後確認',tag:'男方家',
+    todo:[
+      g.worship==='none'?'確認禮車布置與雙數車隊（免祭祖時略過上香）':'男方祭祖稟告今日迎娶，確認雙數禮車布置',
+      '清點上車物品：'+(wo.sieve!==false?'米篩／黑傘、':'')+(wo.fan!==false?'扇子、':'')+(wo.fire!==false?'火爐瓦片（留男方家門口）、':'')+'捧花、喜糖、各項紅包'
+    ],
+    say:[{t:'新郎今仔日去娶某，萬事順利好彩頭！',r:'出發前'}],
+    note:'媒人出發前再核對一次紅包與當天保留的習俗道具最安心。'});
+  steps.push({off:0,title:'迎娶車隊出發・抵達女方家',tag:'車隊',
+    todo:['吉時鳴炮出發（媒人坐前導車，提前 10 分鐘聯繫女方）','女方男童捧橘子／茶請新郎下車，新郎摸橘子給開門紅包；媒人先下車道喜'],
+    say:[{t:'新郎來娶新娘囉，好事成雙對！',r:'抵達女方家時'}]});
+  appendWedSteps(steps,g,false,45);
+  const mealLbl={noon:'午宴',eve:'晚宴(含下午空檔)',none:'無喜宴'}[meal]||'午宴';
+  return {name:'結婚日（依提親客製）',icon:'🎎',defStart:'08:00',desc:`結婚日客製｜${mealLbl}｜${wo.games!==false?'含闖關':'免闖關'}｜${wo.fire!==false?'含火爐瓦片':'免火爐瓦片'}`,steps};
+}
+
 function buildSameDayWedFlow(){
-  const g=giftState();
+  const g=giftState(), wo=g.wedOpts||{}, meal=g.wedMeal||'noon';
   const isEq=(g.pin==='none'), isRent=(g.gold==='rent'), hasGold=['3','4','5'].includes(g.gold);
   const hasRing=(g.ring!=='no'), wMode=g.worship||'both';
   const wOne=(wMode==='one'), wBoth=(wMode==='both'), wNone=(wMode==='none');
@@ -987,7 +1135,7 @@ function buildSameDayWedFlow(){
   const steps=[];
 
   steps.push({off:-30,title:'新娘完妝・雙方早上會合（訂結同天）',tag:'文定準備',
-    todo:['禮服、新秘全妝與婚攝一次到位，省去另找一天花錢早起','清點上午文定與迎娶物品：男方喜餅（約 '+cInfo.l+'）'+(hasRing?'、婚戒':'')+(isRent?'、租借金飾盒':(hasGold?'、'+goldName:''))+(wNone?'':'、祭祖香燭')+'、米篩／黑傘、扇子、紅包','提醒雙方控制上午文定約 40～45 分鐘，避免耽誤迎娶吉時'],
+    todo:['禮服、新秘全妝與婚攝一次到位，省去另找一天花錢早起','清點上午文定與迎娶物品：男方喜餅（約 '+cInfo.l+'）'+(hasRing?'、婚戒':'')+(isRent?'、租借金飾盒':(hasGold?'、'+goldName:''))+(wNone?'':'、祭祖香燭')+(wo.sieve!==false?'、米篩／黑傘':'')+(wo.fan!==false?'、扇子':'')+'、紅包','提醒雙方控制上午文定約 40～45 分鐘，避免耽誤迎娶吉時'],
     say:[{t:'今仔日訂結雙喜臨門，妝媠媠、兩家歡喜！',r:'早上會合時'}],
     note:'訂結同天最省時間與禮服妝髮費，媒人要幫忙盯緊上午節奏。'});
 
@@ -1031,34 +1179,15 @@ function buildSameDayWedFlow(){
   const transTodo=['拍下訂婚全家福合照，收妥退禮喜餅'+(isRent?'與租借金飾盒':'')+'與相關物品'];
   if(g.pin==='small') transTodo.push('大聘當場打開確認後，原封退回男方家長收好');
   else if(g.pin==='token') transTodo.push('象徵性收一點聘金後，其餘聘金當場退回男方收好');
-  transTodo.push('新娘換白紗／補妝（約 20～30 分鐘），男方整理迎娶禮車與闖關紅包');
+  transTodo.push('新娘換白紗／補妝（約 20～30 分鐘），男方整理迎娶禮車'+(wo.games!==false?'與闖關紅包':'與捧花'));
   steps.push({off:45,title:'文定禮成合照・準備換白紗迎娶',tag:'轉場',
     todo:transTodo,
     say:[{t:'文定禮成真圓滿，接著喜氣迎接迎娶好時辰！',r:'文定結束轉場時'}],
     note:'上午訂婚順利收尾，接著原班人馬直接進入結婚迎娶流程。'});
 
-  steps.push({off:75,title:'迎娶闖關・拜別父母',tag:'迎娶',
-    todo:['伴娘團溫馨闖關（控制在 15 分鐘內，別誤吉時），新郎捧花見新娘','新人向女方父母拜別致謝，父親為新娘蓋頭紗，媒人準備面紙並溫柔引導'],
-    say:[{t:'拜別爸母，感謝養育恩情；今日成家，夫妻和好一世人！',r:'拜別父母時'}]});
-
-  steps.push({off:95,title:'出門遮米篩・上禮車丟扇',tag:'迎娶',
-    todo:['媒人或好命婆在新娘頭上撐米篩（或黑傘）護送上禮車','車開動後丟扇子、帶路雞上車，出發前往男方家或飯店'],
-    say:[{t:'米篩遮頭頂，新娘好命一世人！',r:'撐米篩出門時'}]});
-
-  steps.push({off:130,title:'抵達男方・摸橘子・過火爐踩瓦片',tag:'男方家',
-    todo:['男童端橘子請新娘摸橘子並收紅包','門口跨過火爐、踩破瓦片、跨過門檻（不可踩門檻），旁人攙扶注意婚紗安全'],
-    say:[{t:'跨火爐年年好運到，踏破瓦無災無禍！',r:'進門儀式時'}]});
-
-  steps.push({off:145,title:'拜堂祭祖・入洞房坐床吃湯圓',tag:'儀式',
-    todo:[wNone?'免祭祖時改向男方父母奉茶致謝':'新人拜男方祖先，稟告新娘進門','入新房並坐床沿、吃甜湯圓象徵圓滿甜蜜'],
-    say:[{t:'食湯圓，夫妻和好團團圓圓！',r:'入洞房吃湯圓時'}]});
-
-  steps.push({off:240,title:'男女合請喜宴・送客謝媒',tag:'喜宴',
-    todo:['訂結同天一次辦合請喜宴，賓客只需來一次、新娘妝髮禮服最超值','媒人坐主桌協助介紹長輩與陪敬酒；送客前後收下媒人禮、向雙方道喜告辭'],
-    say:[{t:'恭喜恭喜！訂結同天雙喜臨門，祝新人百年好合、幸福美滿！',r:'敬酒與收尾時'}],
-    note:'恭喜！訂結同天從早到宴客一次圓滿完成 🎉'});
-
-  return {name:'結婚日（訂結同天完整）',icon:'💍',defStart:'08:30',desc:`訂結同天全流程｜${tMode==='none'?'不奉茶':(tMode==='both'?'雙向奉茶':'傳統奉茶')}｜${hasRing?'有婚戒':'無婚戒'}｜${wOne?'單方祭拜退餅':(wNone?'免祭拜':'雙方祭拜')}`,steps};
+  appendWedSteps(steps,g,true,75);
+  const mealLbl={noon:'午宴',eve:'晚宴(含下午空檔)',none:'無喜宴'}[meal]||'午宴';
+  return {name:'結婚日（訂結同天完整）',icon:'💍',defStart:'08:30',desc:`訂結同天全流程｜${mealLbl}｜${tMode==='none'?'不奉茶':(tMode==='both'?'雙向奉茶':'傳統奉茶')}｜${hasRing?'有婚戒':'無婚戒'}`,steps};
 }
 const GOLD={
   '3':['金戒指','金項鍊','金耳環（或金手鍊）'],
@@ -1095,7 +1224,7 @@ const PIN={
     note:['不準備聘金一定要事先講清楚，最好由媒人當面跟雙方家長確認。','點交時由媒人主動說明「雙方講好免聘金」，避免長輩誤會。']}
 };
 function giftState(){
-  S.gift=S.gift||{dayMode:'split',pin:'small',pinAmt:'p2',gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'yes',tableGift:36000,plan:'',sp:{},ack:{}};
+  S.gift=S.gift||{dayMode:'split',pin:'small',pinAmt:'p2',gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'yes',tableGift:36000,wedMeal:'noon',wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true},plan:'',sp:{},ack:{}};
   S.gift.dayMode=S.gift.dayMode||'split';
   S.gift.pinAmt=S.gift.pinAmt||'p2';
   S.gift.goldAmt=S.gift.goldAmt||'g2';
@@ -1105,6 +1234,8 @@ function giftState(){
   S.gift.worship=S.gift.worship||'both';
   if(!S.gift.banquet){S.gift.banquet=(S.gift.sp&&S.gift.sp.noBanquet)?'no':'yes';}
   if(S.gift.tableGift===undefined||S.gift.tableGift===null) S.gift.tableGift=36000;
+  S.gift.wedMeal=S.gift.wedMeal||'noon';
+  S.gift.wedOpts=Object.assign({games:true,sieve:true,fan:true,fire:true,room:true},S.gift.wedOpts||{});
   S.gift.sp=S.gift.sp||{};
   S.gift.ack=S.gift.ack||{};
   return S.gift;
@@ -1160,7 +1291,7 @@ const GOPT_CLS={
   dayMode:'oc-day', pin:'oc-pin', pinAmt:'oc-pin sub-opt',
   gold:'oc-gold', goldAmt:'oc-gold sub-opt', ring:'oc-ring',
   cakeAmt:'oc-cake', set:'oc-set', tea:'oc-tea',
-  worship:'oc-worship', banquet:'oc-banquet'
+  worship:'oc-worship', banquet:'oc-banquet', wedMeal:'oc-wed'
 };
 let teaTipOpen=false;
 function renderGiftOpts(){
@@ -1194,10 +1325,21 @@ function renderGiftOpts(){
           <div class="say" style="margin-top:4px;font-size:.92rem"><div class="txt">「${esc(talk)}」<small>點擊右側喇叭可由系統朗讀給長輩聽</small></div><button type="button" class="spk" data-t="${esc(talk)}">🔊</button></div>
         </div>`;
       }
+      if(k==='wedMeal'){
+        const wo=g.wedOpts||{};
+        extra+=`<div style="margin-top:8px;font-size:.83rem;font-weight:800;color:var(--oc)">迎娶保留項目（取消勾選即自動從結婚日流程省略）：</div>
+          <div class="chk-grid" style="margin-top:4px">${WED_OPTS.map(o=>`<label class="chk-item ${wo[o.k]!==false?'on':''}" style="padding:6px 9px"><input type="checkbox" data-wo="${o.k}" ${wo[o.k]!==false?'checked':''}><span><strong>${esc(o.t)}</strong></span></label>`).join('')}</div>`;
+        if(g.wedMeal==='eve'){
+          extra+=`<div style="margin-top:6px;font-size:.82rem;color:#6b1473">🌙 已選晚宴：系統已在「🎎 結婚日」自動加入<b>下午空檔拍照與婚房須知</b>（免關婚房、可午休與拍類婚紗）。</div>`;
+        }
+        if(wedTipOpen) extra+=wedMeaningHtml();
+      }
       const warnHtml=renderLiveWarns(prompts[k],ack);
       const headHtml=(k==='tea')
         ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${teaTipOpen?'on':''}" data-tea-tip="1">🗣️ 媒人說明：奉茶典故 ${teaTipOpen?'▴':'▾'}</button></div>`
-        :`<b>${o.label}</b>`;
+        :(k==='wedMeal'
+          ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${wedTipOpen?'on':''}" data-wed-tip="1">🗣️ 媒人說明：習俗意義＆晚宴空檔 ${wedTipOpen?'▴':'▾'}</button></div>`
+          :`<b>${o.label}</b>`);
       return `<div class="opt ${GOPT_CLS[k]||''}">${headHtml}<div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div>${extra}${warnHtml}</div>`;
     }).join('');
   const spHtml=`<div class="opt oc-sp"><b>☑️ 其他簡化情境勾選（可複選，自動避開制式回禮衝突）</b><div class="chk-grid">${GSPECIAL.map(o=>`<label class="chk-item ${sp[o.k]?'on':''}"><input type="checkbox" data-sp="${o.k}" ${sp[o.k]?'checked':''}><span><strong>${esc(o.t)}</strong><small>${esc(o.d)}</small></span></label>`).join('')}</div>${renderLiveWarns(prompts.sp,ack)}</div>`;
@@ -1615,6 +1757,10 @@ document.getElementById('giftOpts').addEventListener('click',e=>{
     teaTipOpen=!teaTipOpen;
     renderGiftOpts();return;
   }
+  if(e.target.closest('button[data-wed-tip]')){
+    wedTipOpen=!wedTipOpen;
+    renderGiftOpts();return;
+  }
   const fb=e.target.closest('button[data-fix]');
   if(fb){
     const g=giftState(), [fk,fv]=fb.dataset.fix.split(':');
@@ -1674,6 +1820,12 @@ document.getElementById('giftOpts').addEventListener('input',e=>{
   }
 });
 document.getElementById('giftOpts').addEventListener('change',e=>{
+  const wk=e.target.dataset.wo;
+  if(wk){
+    const g=giftState();
+    g.wedOpts[wk]=e.target.checked;
+    save();renderGift();renderFlow('wed');return;
+  }
   const k=e.target.dataset.sp;
   if(k){
     const g=giftState();
