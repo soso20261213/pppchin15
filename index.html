@@ -139,7 +139,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v1.8</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v1.9</span></h1>
   <p class="sub"><span>訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>流程時間軸・吉祥話・情境練習</span></p>
 </header>
 
@@ -590,9 +590,11 @@ const GOPT={
     ['3','三金'],['4','四金'],['5','五金'],['rent','三金／金飾用租的'],['0','不準備金飾']]},
   goldAmt:{label:'✨ 金飾大約金額',show:g=>['3','4','5'].includes(g.gold),items:[
     ['g1','6 萬以下（輕巧套組）'],['g2','6～15 萬（常見套組）'],['g3','15 萬以上（足重套組）']]},
-  cakeAmt:{label:'🥮 喜餅大約金額（加入分攤與退餅判斷）',items:[
-    ['c0','雙方各自處理／免另出餅錢'],['c1','2 萬以下（精簡少盒）'],['c2','2～5 萬（一般盒數）'],['c3','5～10 萬（中等偏多）'],['c4','10 萬以上（大型親友多）']]},
-  set:{label:'🧺 禮數',items:[['6','六禮'],['12','十二禮'],['s','簡化（喜餅＋香炮燭）'],['min','極簡平等（免六禮，只留喜餅／對戒）']]},
+  ringAmt:{label:'💎 婚戒／對戒（大約金額）',items:[
+    ['r1','有婚戒（3 萬以下）'],['r2','有婚戒（3～8 萬）'],['r3','有婚戒（8～15 萬）'],['r4','有婚戒（15 萬以上）'],['r0','無另外買婚戒']]},
+  cakeAmt:{label:'🥮 喜餅大約金額（男方出）',items:[
+    ['c1','2 萬以下'],['c2','2～5 萬'],['c3','5～10 萬'],['c4','10 萬以上']]},
+  set:{label:'🧺 禮數',items:[['6','六禮'],['12','十二禮'],['s','簡化（喜餅＋香炮燭）'],['min','極簡平等（免六禮，只留喜餅／婚戒）']]},
   worship:{label:'🕯️ 祭拜祖先（影響喜餅退禮與香炮燭）',items:[
     ['both','雙方都有祭拜'],['one','僅單一方有祭拜（需喜餅退禮）'],['none','雙方都不祭拜（免祭祖）']]}
 };
@@ -604,7 +606,8 @@ const GSPECIAL=[
 const AMT_INFO={
   p1:{l:'6～12 萬',min:6,max:12}, p2:{l:'16～26 萬',min:16,max:26}, p3:{l:'36～66 萬',min:36,max:66}, p4:{l:'88 萬以上',min:88,max:120},
   g1:{l:'6 萬以下',min:3,max:6}, g2:{l:'6～15 萬',min:6,max:15}, g3:{l:'15 萬以上',min:15,max:25},
-  c0:{l:'0 元（雙方各自處理）',min:0,max:0}, c1:{l:'2 萬以下',min:1,max:2}, c2:{l:'2～5 萬',min:2,max:5}, c3:{l:'5～10 萬',min:5,max:10}, c4:{l:'10 萬以上',min:10,max:18}
+  r0:{l:'0 元（無另外買）',min:0,max:0}, r1:{l:'3 萬以下',min:1.5,max:3}, r2:{l:'3～8 萬',min:3,max:8}, r3:{l:'8～15 萬',min:8,max:15}, r4:{l:'15 萬以上',min:15,max:25},
+  c1:{l:'2 萬以下',min:1,max:2}, c2:{l:'2～5 萬',min:2,max:5}, c3:{l:'5～10 萬',min:5,max:10}, c4:{l:'10 萬以上',min:10,max:18}
 };
 const GOLD={
   '3':['金戒指','金項鍊','金耳環（或金手鍊）'],
@@ -641,10 +644,11 @@ const PIN={
     note:['不準備聘金一定要事先講清楚，最好由媒人當面跟雙方家長確認。','點交時由媒人主動說明「雙方講好免聘金」，避免長輩誤會。']}
 };
 function giftState(){
-  S.gift=S.gift||{pin:'small',pinAmt:'p2',gold:'3',goldAmt:'g2',cakeAmt:'c2',set:'6',worship:'both',sp:{}};
+  S.gift=S.gift||{pin:'small',pinAmt:'p2',gold:'3',goldAmt:'g2',ringAmt:'r2',cakeAmt:'c2',set:'6',worship:'both',sp:{}};
   S.gift.pinAmt=S.gift.pinAmt||'p2';
   S.gift.goldAmt=S.gift.goldAmt||'g2';
-  S.gift.cakeAmt=S.gift.cakeAmt||'c2';
+  S.gift.ringAmt=S.gift.ringAmt||'r2';
+  if(!['c1','c2','c3','c4'].includes(S.gift.cakeAmt)) S.gift.cakeAmt='c2';
   S.gift.worship=S.gift.worship||'both';
   S.gift.sp=S.gift.sp||{};
   return S.gift;
@@ -668,8 +672,9 @@ function renderGift(){
   const isRent=(g.gold==='rent'), isEq=(g.pin==='none'), noPin=(g.pin==='none'||g.pin==='token');
   const pInfo=AMT_INFO[g.pinAmt]||AMT_INFO.p2;
   const gInfo=AMT_INFO[g.goldAmt]||AMT_INFO.g2;
+  const rInfo=AMT_INFO[g.ringAmt]||AMT_INFO.r2;
   const cInfo=AMT_INFO[g.cakeAmt]||AMT_INFO.c2;
-  const selfCake=(g.cakeAmt==='c0');
+  const hasRing=(g.ringAmt!=='r0');
   const highCake=(g.cakeAmt==='c3'||g.cakeAmt==='c4');
   const wMode=g.worship||'both';
   const wOne=(wMode==='one'), wBoth=(wMode==='both'), wNone=(wMode==='none');
@@ -682,6 +687,7 @@ function renderGift(){
   if(g.pin==='all'||g.pin==='small'){estMin+=pInfo.min;estMax+=pInfo.max;}
   if(['3','4','5'].includes(g.gold)){estMin+=gInfo.min;estMax+=gInfo.max;}
   else if(isRent){estMin+=0.3;estMax+=0.8;}
+  estMin+=rInfo.min; estMax+=rInfo.max;
   estMin+=cInfo.min; estMax+=cInfo.max;
   const fmtWan=v=>v===0?'0':(Number.isInteger(v)?String(v):v.toFixed(1));
 
@@ -689,20 +695,20 @@ function renderGift(){
   const budgetJudges=[];
   const pinSummary=isEq?'0 元（免聘金）':(g.pin==='token'?`象徵性收一點（其餘退回，擺盤約 ${pInfo.l}）`:`${pInfo.l}（${g.pin==='all'?'全收':'收小聘、退大聘'}）`);
   const goldSummary=isRent?'約 3,000～8,000 元（租借歸還）':(g.gold==='0'?'0 元（免金飾）':`${goldName}約 ${gInfo.l}`);
-  const cakeSummary=selfCake?'雙方各自處理（免另出餅錢）':`約 ${cInfo.l}`;
-  budgetJudges.push(`<b>目前勾選金額概估</b>：聘金 ${esc(pinSummary)} ／ 金飾 ${esc(goldSummary)} ／ 喜餅 ${esc(cakeSummary)} → 合計約 <b>${fmtWan(estMin)}～${fmtWan(estMax)} 萬元</b>（不含宴客與婚戒）。`);
+  const ringSummary=hasRing?`婚戒約 ${rInfo.l}`:'無另買婚戒';
+  const cakeSummary=`約 ${cInfo.l}（男方出）`;
+  budgetJudges.push(`<b>目前勾選金額概估</b>：聘金 ${esc(pinSummary)} ／ 金飾 ${esc(goldSummary)} ／ ${esc(ringSummary)} ／ 喜餅 ${esc(cakeSummary)} → 合計約 <b>${fmtWan(estMin)}～${fmtWan(estMax)} 萬元</b>（不含宴客）。`);
 
-  if(isEq&&estMax<=3){
-    budgetJudges.push('<b>判斷：極簡零壓力・男女平等型（約 3 萬元以內）</b>：雙方花費都很輕，最適合採「7 步男女平等簡化流程」；頭尾禮互免、免嫁妝、免退禮箱，零碎茶點或租金由新人共同出或兩家均攤即可！');
+  if(isEq&&!highCake&&!highGold){
+    budgetJudges.push('<b>判斷：免聘金・輕量平等型</b>：男方誠意負擔喜餅（約 '+esc(cInfo.l)+'）'+(hasRing?'＋交換婚戒':'')+'，其餘聘嫁兩免！最適合採「7 步男女平等簡化流程」，頭尾禮互免或各自買、免嫁妝，零碎茶點或金飾租金由新人共同出即可。');
   }else if(isEq){
-    if(highCake) budgetJudges.push(`<b>判斷：免聘金但喜餅金額偏高（約 ${esc(cInfo.l)}）</b>：雖沒收聘金，但喜餅是大筆開銷，建議事前講清楚「男方負擔餅錢」或「依兩家實際發送盒數各自負擔／新人共同出」，避免臨時期待落差。`);
-    if(highGold) budgetJudges.push(`<b>判斷：免聘金但實體金飾預算較高（約 ${esc(gInfo.l)}）</b>：務必由媒人事先講明「金飾是長輩送新人的祝福心意」，另一方不需破費回買同等金飾，改以交換對戒或小額心意對等即可。`);
-    if(!highCake&&!highGold) budgetJudges.push('<b>判斷：免聘金・輕量平等型</b>：費用負擔輕，建議頭尾禮各自準備或改紅包過場，兩家對等互動最沒壓力。');
+    if(highCake) budgetJudges.push(`<b>判斷：免聘金但喜餅預算較高（約 ${esc(cInfo.l)}，男方出）</b>：依習俗喜餅仍由男方全額負擔，代表對女方親友的報喜誠意；金額達 5 萬以上建議事前對好盒數上限與實報實銷，讓男方好抓預算。`);
+    if(highGold) budgetJudges.push(`<b>判斷：免聘金但實體金飾預算較高（約 ${esc(gInfo.l)}）</b>：務必由媒人事先講明「金飾是長輩送新人的祝福心意」，女方不需破費回買同等金飾，以交換婚戒或小額心意即可。`);
   }else if(g.pin==='all'){
     if(highPin){
       budgetJudges.push(`<b>判斷：全收中高聘金（約 ${esc(pInfo.l)}）</b>：實收金額高，傳統上女方多會準備相應比例的<b>嫁妝</b>（家電、家具、現金壓箱等）或較完整回禮（頭尾＋男方金飾／手錶），讓兩家面子與實質平衡。`);
     }else if(g.pinAmt==='p2'){
-      budgetJudges.push(`<b>判斷：全收一般聘金（約 ${esc(pInfo.l)}）</b>：實務上女方回禮抓約 2～5 萬元（頭尾禮＋交換對戒／手錶），或將部分聘金轉作訂婚宴與新家佈置，不必過度壓力。`);
+      budgetJudges.push(`<b>判斷：全收一般聘金（約 ${esc(pInfo.l)}）</b>：實務上女方回禮抓約 2～5 萬元（頭尾禮＋交換婚戒／手錶），或將部分聘金轉作訂婚宴與新家佈置，不必過度壓力。`);
     }else{
       budgetJudges.push(`<b>判斷：全收精簡小聘（約 ${esc(pInfo.l)}）</b>：金額多剛好補貼籌備與紅包開銷，女方回禮以實用頭尾禮（約 1～3 萬元或改紅包）為主即可，不必硬買昂貴嫁妝。`);
     }
@@ -712,58 +718,46 @@ function renderGift(){
     budgetJudges.push(`<b>判斷：聘金僅象徵性收一點（擺盤約 ${esc(pInfo.l)}，幾乎全退）</b>：實質等同免聘金！女方不須硬買高價回禮或嫁妝，頭尾禮改各自負擔／紅包過場最輕鬆。`);
   }
 
-  if(selfCake){
-    budgetJudges.push(wOne
-      ?'<b>喜餅判斷（各自處理＋單一方有祭拜）</b>：費用雖各自處理，但因單一方有祭拜祖先，儀式仍需保留<b>「喜餅退禮」動作</b>（祭祖後退回雙數 2～6 盒給另一方帶回分享福氣）。'
-      :(wBoth
-        ?'<b>喜餅判斷（各自處理＋雙方皆祭拜）</b>：費用各自處理，儀式桌上各留雙數禮盒（2～6 盒）祭祖並交換／帶回拜祖先，其餘各自發送。'
-        :'<b>喜餅判斷（雙方各自處理＋免祭拜）</b>：無祭祖需求，免走「男方買餅、女方退餅」流程，兩家依親友數各自發送最清爽。'));
+  if(wOne){
+    budgetJudges.push(`<b>喜餅判斷（男方出約 ${esc(cInfo.l)}＋單一方有祭拜）</b>：喜餅由男方負擔；因單一方要祭拜祖先稟告婚事，儀式務必保留<b>喜餅退禮動作</b>（擺雙數盒拜完後，退回 <b>2～6 盒雙數</b> 給另一方帶回分享福氣）。`);
   }else if(highCake){
-    budgetJudges.push(`<b>喜餅判斷（約 ${esc(cInfo.l)}，盒數較多）</b>：建議事前確認餅錢上限或實報實銷；${wNone?'雙方免祭拜時不必刻意退餅，依各自親友盒數發送即可':'退回喜餅取雙數 <b>6～12 盒</b>祭祖與分送即可，不必硬退一半以免搬運負擔太大'}。`);
-  }else if(wOne){
-    budgetJudges.push('<b>喜餅判斷（單一方有祭拜）</b>：因單一方要祭拜祖先稟告婚事，儀式務必保留<b>喜餅退禮動作</b>（雙數 2～6 盒交給另一方帶回，象徵有來有往、分享福氣）。');
+    budgetJudges.push(`<b>喜餅判斷（男方出約 ${esc(cInfo.l)}，盒數較多）</b>：依習俗喜餅由男方負擔；建議事前確認盒數上限或實報實銷，${wNone?'雙方免祭拜時免刻意退餅，收下分送親友即可':'退回男方祭祖的喜餅取雙數 <b>6～12 盒</b>即可，不必硬退一半以免搬運負擔太大'}。`);
+  }else{
+    budgetJudges.push(`<b>喜餅判斷（男方出約 ${esc(cInfo.l)}）</b>：依習俗喜餅由男方負擔（就算免聘金也是男方出餅錢）；${wNone?'雙方免祭拜時直接收下分送女方親友即可':'女方收下分送並退回雙數（2～6 盒）讓男方帶回祭祖分享'}。`);
   }
 
-  // 準備與收退表（動態調整，免聘金時採男女平等對等視角）
+  // 準備與收退表（動態調整，免聘金時採男女平等對等視角，喜餅一律男方出）
   let rows='';
   if(!isEq){
     rows+=`<tr><td><b>聘金（約 ${esc(pInfo.l)}）</b><div class="mean">${esc(P.prep)}</div></td><td>${pill(P.h,P.ht)}</td></tr>`;
   }else{
     rows+=`<tr><td><b>聘金與嫁妝</b><div class="mean">雙方講好免聘金（聘嫁兩免）</div></td><td>${pill('custom','男女平等・免點交聘金，也不備傳統嫁妝，兩家平起平坐')}</td></tr>`;
   }
+  if(hasRing){
+    rows+=`<tr><td><b>婚戒／對戒（約 ${esc(rInfo.l)}）</b><div class="mean">訂婚交換戒指儀式用（新人日常配戴留念）</div></td><td>${pill('keep','新人互相配戴留念，不退回')}</td></tr>`;
+  }
   if(isRent){
-    rows+=`<tr><td><b>金飾（租借套組）</b><div class="mean">${esc(gold[0])}</div></td><td>${pill('rent',isEq?'租金雙方均攤或新人共同出，戴完拍照清點歸還銀樓；雙方互不買金飾':'戴完拍照後統一收好歸還銀樓／出租方；不列入贈與，女方免回買男方金項鍊')}</td></tr>`;
+    rows+=`<tr><td><b>金飾（租借套組）</b><div class="mean">${esc(gold[0])}</div></td><td>${pill('rent',isEq?'租金由男方或新人共同出，戴完拍照清點歸還銀樓；雙方互不買金飾':'戴完拍照後統一收好歸還銀樓／出租方；不列入贈與，女方免回買男方金項鍊')}</td></tr>`;
   }else if(gold.length){
-    rows+=`<tr><td><b>金飾（${goldName}・約 ${esc(gInfo.l)}）</b><div class="mean">${gold.map(esc).join('、')}</div></td><td>${pill('keep',isEq?'視為長輩祝福心意，雙方無須對等破費互買':'收下，金飾是給新娘的，不退回')}</td></tr>`;
-  }else if(isEq){
-    rows+=`<tr><td><b>結婚／訂婚對戒</b><div class="mean">免繁複金飾，互戴對戒留念</div></td><td>${pill('custom','新人共同挑選或互送對戒，實用且男女平等')}</td></tr>`;
+    rows+=`<tr><td><b>金飾（${goldName}・約 ${esc(gInfo.l)}）</b><div class="mean">${gold.map(esc).join('、')}</div></td><td>${pill('keep',isEq?'視為長輩祝福心意，女方無須對等破費回買男方金項鍊':'收下，金飾是給新娘的，不退回')}</td></tr>`;
   }
   const retItems=[];
   items.forEach(x=>{
     if(x.k==='cake'){
-      const cakeLabel=selfCake?'喜餅（雙方各自處理）':`${x.n}（約 ${cInfo.l}）`;
-      const cakeSub=selfCake?'兩家各自準備或分攤，不另列單方餅錢':x.m;
+      const cakeLabel=`喜餅（男方出・約 ${cInfo.l}）`;
+      const cakeSub='依習俗由男方負擔，分送女方親友報喜';
       if(wOne){
-        rows+=`<tr><td><b>${esc(cakeLabel)}</b><div class="mean">${esc(cakeSub)}</div></td><td>${pill('half','單一方有祭拜 → 需保留喜餅退禮動作：擺雙數盒祭祖後，退回／回贈 2～6 盒（雙數）給另一方帶回分享福氣，不空盒')}</td></tr>`;
+        rows+=`<tr><td><b>${esc(cakeLabel)}</b><div class="mean">${esc(cakeSub)}</div></td><td>${pill('half','單一方有祭拜 → 需保留喜餅退禮動作：擺雙數盒祭祖後，退回 2～6 盒（雙數）給另一方帶回分享福氣，不空盒')}</td></tr>`;
         retItems.push('喜餅（2～6 盒雙數退禮）');
         return;
       }
-      if(wNone&&(selfCake||isEq)){
-        rows+=`<tr><td><b>${esc(cakeLabel)}</b><div class="mean">${esc(cakeSub)}</div></td><td>${pill('custom','雙方免祭拜，免走喜餅退禮動作；依兩家親友數直接分送即可')}</td></tr>`;
-        return;
-      }
       if(wNone){
-        rows+=`<tr><td><b>${esc(cakeLabel)}</b><div class="mean">${esc(cakeSub)}</div></td><td>${pill('keep','雙方無祭祖需求，收下分送親友即可（是否象徵留少許給男方可自由協議）')}</td></tr>`;
+        rows+=`<tr><td><b>${esc(cakeLabel)}</b><div class="mean">${esc(cakeSub)}</div></td><td>${pill('keep','雙方無祭祖需求，女方收下分送親友即可（免刻意退餅，若男方也需要可另行留盒）')}</td></tr>`;
         return;
       }
-      if(selfCake||isEq){
-        rows+=`<tr><td><b>${esc(cakeLabel)}</b><div class="mean">${esc(cakeSub)}</div></td><td>${pill('half','雙方都有祭拜：桌上擺雙數盒祭祖並互留／退回 2～6 盒（雙數）帶回拜祖先，其餘依親友數直接分送')}</td></tr>`;
-        retItems.push('喜餅（2～6 盒帶回祭祖）');
-        return;
-      }
-      const cNote=highCake?'盒數較多，收下分送並退回 6～12 盒雙數給男方帶回祭祖即可（不必退一半）':'收下分送並退回雙數（如 6 盒）給男方帶回祭祖';
-      rows+=`<tr><td><b>${esc(cakeLabel)}</b><div class="mean">${esc(cakeSub)}</div></td><td>${pill(x.h,cNote)}</td></tr>`;
-      retItems.push('喜餅');
+      const cNote=highCake?'收下分送女方親友，並退回 6～12 盒（雙數）讓男方帶回祭祖分享（不必退一半）':'收下分送女方親友，並退回雙數（如 2～6 盒）讓男方帶回祭祖分享';
+      rows+=`<tr><td><b>${esc(cakeLabel)}</b><div class="mean">${esc(cakeSub)}</div></td><td>${pill('half',cNote)}</td></tr>`;
+      retItems.push('喜餅（雙數帶回祭祖）');
       return;
     }
     if(x.k==='xiang'){
@@ -806,18 +800,18 @@ function renderGift(){
       back.push('<b>頭尾禮／見面心意（雙方對等）</b>：不硬性要求女方單獨買新郎全套頭尾；可雙方互免、各自負擔，或新人共同基金處理，長輩想送則量力互表小額心意即可');
     }
     if(isRent){
-      back.push('<b>金飾租借・雙方免互買</b>：租借金飾（約 3,000～8,000 元）僅供儀式與拍照，結束清點歸還銀樓；雙方都不必花大錢互買金項鍊，省下的錢留給新人成家最實在');
+      back.push(`<b>金飾租借・雙方免互買</b>：租借金飾（約 3,000～8,000 元）僅供儀式與拍照，結束清點歸還銀樓；${hasRing?`當天以交換婚戒（約 ${esc(rInfo.l)}）為主，`:''}雙方都不必花大錢互買金項鍊，省下的錢留給新人成家最實在`);
     }else if(g.gold==='0'){
-      back.push('<b>交換對戒即可</b>：雙方皆免金飾，新人互戴對戒＋雙方長輩合影留念，大方又省心');
+      back.push(hasRing?`<b>交換婚戒為主（約 ${esc(rInfo.l)}）</b>：雙方皆免金飾，新人互戴婚戒＋雙方長輩合影留念，大方又實用`:'<b>免金飾、儀式從簡</b>：雙方長輩見面祝福與合影留念，大方省心');
     }else{
-      back.push(`<b>金飾視為單純祝福（約 ${esc(gInfo.l)}）</b>：若長輩堅持送金飾給新人，事前講明為長輩心意，另一方不需勉強破費回買同價金飾`);
+      back.push(`<b>金飾視為單純祝福（約 ${esc(gInfo.l)}）</b>：若長輩堅持送金飾給新人，事前講明為長輩心意，女方不需勉強破費回買同價男方金項鍊`);
     }
     if(wOne){
-      back.push('<b>🥮 喜餅退禮動作（單一方有祭拜必留）</b>：因單一方有祭拜祖先，即使免聘金或喜餅各自處理，儀式仍需保留<b>喜餅退禮動作</b>——桌上擺雙數盒拜完祖先後，退回／回贈 <b>2～6 盒（雙數）</b> 給另一方帶回分享福氣、有來有往');
+      back.push(`<b>🥮 喜餅男方出（約 ${esc(cInfo.l)}）＋單一方有祭拜必留退禮</b>：依習俗喜餅由男方負擔；因單一方有祭拜祖先，儀式仍需保留<b>喜餅退禮動作</b>——擺雙數盒拜完祖先後，退回 <b>2～6 盒（雙數）</b> 給男方帶回分享福氣、有來有往`);
     }else if(wBoth){
-      back.push('<b>🥮 喜餅留雙數祭祖（雙方皆祭拜）</b>：雙方皆有祭拜祖先，記得保留雙數喜餅（2～6 盒）讓兩家都能擺上神桌祭祖，其餘再分送親友');
-    }else if(selfCake||wNone){
-      back.push('<b>🥮 雙方免祭拜・免喜餅退禮</b>：無祭祖流程，不需做「退喜餅」動作，兩家依各自親友盒數直接分送即可');
+      back.push(`<b>🥮 喜餅男方出（約 ${esc(cInfo.l)}）＋雙數退回祭祖</b>：依習俗喜餅由男方負擔，女方收下分送親友並退回雙數（2～6 盒）讓男方帶回拜祖先`);
+    }else{
+      back.push(`<b>🥮 喜餅男方出（約 ${esc(cInfo.l)}）・免祭祖退餅</b>：依習俗喜餅由男方負擔，因雙方無祭祖流程，女方收下分送親友即可，不必刻意退餅`);
     }
     if(sp.noBanquet){
       back.push('<b>無訂婚宴・免壓桌禮</b>：'+(wNone?'向雙方父母致謝':'祭祖')+'、交換對戒與全家福合照後即圓滿禮成，現場改茶點配喜餅輕鬆聊天，無須任何酒席或壓桌禮');
@@ -846,9 +840,9 @@ function renderGift(){
     }
 
     if(wOne){
-      back.push('<b>🥮 喜餅退禮動作（單一方有祭拜必留）</b>：因單一方有祭拜祖先，即使簡化或各自備餅，仍需保留<b>喜餅退禮動作</b>（擺雙數盒拜完後退回／回贈 2～6 盒雙數給另一方帶回，不可空盒）');
-    }else if(wNone&&selfCake){
-      back.push('<b>喜餅免走「退餅」流程</b>：雙方不祭拜且各自備餅，直接各自發送親友即可，不需刻意退還喜餅');
+      back.push('<b>🥮 喜餅退禮動作（單一方有祭拜必留）</b>：喜餅由男方出，因單一方有祭拜祖先，務必保留<b>喜餅退禮動作</b>（擺雙數盒拜完後退回 2～6 盒雙數給另一方帶回，不可空盒）');
+    }else if(wNone){
+      back.push('<b>喜餅免走「祭祖退餅」流程</b>：喜餅由男方負擔，因雙方不祭拜祖先，女方直接收下分送親友即可');
     }
     if(g.pin==='small') retItems.unshift('大聘');
     if(g.pin==='token') retItems.unshift('聘金');
@@ -880,12 +874,9 @@ function renderGift(){
     conflicts.push('<b>三金用租的（避開「收下不退」衝突）</b>：制式婚冊寫三金「收下不退回」，租借版務必事前跟雙方長輩講明「僅儀式拍照用、結束要清點歸還銀樓」，並指定一位專人（伴娘／家人）保管盒件，避免長輩誤收進房間。');
   }
   if(wOne){
-    conflicts.push('<b>單一方有祭拜 → 務必保留「喜餅退禮」動作！</b>即使其他禮俗全簡化（免聘金、租三金、無訂婚宴或各自備餅），只要有單一方要祭拜祖先稟告婚事，就<b>不能省掉喜餅退禮</b>——請留雙數盒（2 或 6 盒）拜祖先後退回／回贈給另一方帶回，代表分享福氣、有來有往，長輩最安心！');
+    conflicts.push('<b>單一方有祭拜 → 務必保留「喜餅退禮」動作！</b>就算免聘金、租三金、無訂婚宴，只要有單一方要祭拜祖先稟告婚事，就<b>不能省掉喜餅退禮</b>——請留雙數盒（2 或 6 盒）拜祖先後退回給男方帶回，代表分享福氣、有來有往，長輩最安心！');
   }else if(wNone){
     conflicts.push('<b>雙方都不祭拜（簡化提醒）</b>：免準備禮香炮燭與祭祖供品，也不必硬走「喜餅退禮」動作；原本的祭祖步驟可改為向雙方父母鞠躬致謝，溫馨又清爽。');
-  }
-  if(selfCake&&!wOne){
-    conflicts.push('<b>喜餅雙方各自處理（避開「買餅＋退餅」衝突）</b>：不需硬演「男方買餅扛來、女方退回 6 盒」的制式橋段；'+(wBoth?'兩家各自留雙數盒祭祖拍照，其餘依親友名單分送即可！':'儀式當天桌上擺雙數禮盒拍照，其餘依各自親友名單分送最清爽！'));
   }
   if(sp.noBanquet){
     conflicts.push('<b>沒有訂婚宴（避開「壓桌禮／敬酒送客」衝突）</b>：儀式在「奉茶 → 交換對戒 → 祭祖／長輩祝福 → 全家福合照」後即可圓滿結束，免壓桌禮。事前告知長輩當天不辦酒席，現場備簡單茶點配喜餅最溫馨！');
@@ -906,10 +897,10 @@ function renderGift(){
   }
   if(wOne){
     says.push('喜餅拜過祖先添福氣，這幾盒雙雙對對退轉去分享，兩家攏平安順心喔！');
-  }else if(selfCake){
-    says.push('喜餅兩家做伙分享甜蜜，免分你退我收，親情一樣甜甜蜜蜜喔！');
   }else if(!isEq){
     says.push(`${setName}送入來，雙雙對對好事來！`);
+  }else{
+    says.push('喜餅送入來，兩家親情甜甜蜜蜜、好往來！');
   }
   if(sp.noBanquet){
     says.push('今仔日訂婚儀式簡潔隆重、兩家歡喜圓滿，咱先用茶點甜一下，祝新人百年好合！');
@@ -930,9 +921,9 @@ function renderGift(){
     ?'兩家講好不收聘金、男女平等輕鬆辦，金飾用租的來拍照留念就好，儀式結束統一收好歸還；雙方都不用破費互買金項鍊，省下來的錢留給新人成家最實在喔！'
     :'女方這邊已經體諒不收聘金了，三金就當作長輩疼惜新人的心意；雙方對等簡化、不另外買男方金項鍊，兩家都輕鬆圓滿喔！';
 
-  const col1Title=isEq?'準備項目':(selfCake?'準備項目（男方／雙方）':'男方準備');
-  const col2Title=isEq?'雙方對等安排':((selfCake||isRent||sp.noBanquet)?'收退／分配處理':'女方處理');
-  const tags=[isEq?'男女平等簡化':'',setName,goldName,wOne?'單方祭拜(退餅)':(wNone?'免祭拜':''),selfCake?'喜餅各理':'',sp.noBanquet?'無訂婚宴':''].filter(Boolean).join('＋');
+  const col1Title=isEq?'準備項目':'男方準備';
+  const col2Title=isEq?'雙方對等安排':((isRent||sp.noBanquet)?'收退／處理':'女方處理');
+  const tags=[isEq?'男女平等簡化':'',setName,goldName,hasRing?'有婚戒':'',wOne?'單方祭拜(退餅)':(wNone?'免祭拜':''),sp.noBanquet?'無訂婚宴':''].filter(Boolean).join('＋');
   const eqBanner=isEq?`<div class="eq-banner"><b>⚖️ 已切換為「免聘金・男女平等簡化」設計</b><br>不收聘金就不套用「男方下聘、女方回禮」的單向禮俗，下方已全部改為<b>雙方對等、簡化溫馨</b>版本，並提供對應的 7 步男女平等訂婚流程。<br><button class="btn sm" id="goEqFlow">💍 前往看「7 步男女平等訂婚流程」</button></div>`:'';
 
   const ceremonyEval=(sp.noBanquet||(isEq&&g.set==='min'))?`<div class="card"><h3>🤔 媒人真心評估：這麼簡化，還需要單獨走訂婚流程嗎？</h3>
