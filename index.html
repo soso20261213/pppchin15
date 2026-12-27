@@ -70,10 +70,33 @@
   .sec{margin-top:10px}
   .sec h4{margin:0 0 4px;font-size:.88rem;color:var(--muted)}
   .sec ul{margin:0;padding-left:20px}
-  .say{background:linear-gradient(135deg,#fff3f3,#fff8e6);border-left:5px solid var(--red);border-radius:10px;padding:10px 12px;margin-top:6px;font-size:1.08rem;font-weight:700;display:flex;gap:8px;align-items:center}
-  .say .txt{flex:1}
-  .say small{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
+  .say{background:linear-gradient(135deg,#fff3f3,#fff8e6);border-left:5px solid var(--red);border-radius:10px;padding:10px 12px;margin-top:6px;font-size:1.05rem;font-weight:700;display:flex;gap:8px;align-items:center}
+  .say .txt{flex:1;min-width:0}
+  .say .phon{display:block;font-weight:600;font-size:.8rem;color:#9a3412;margin-top:3px;line-height:1.4}
+  .say small{display:block;font-weight:400;font-size:.78rem;color:var(--muted);margin-top:2px}
   .spk{border:none;background:var(--red);color:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer;flex-shrink:0;font-size:1rem}
+  .spk-grp{display:flex;gap:4px;flex-shrink:0}
+  .spk-mini{border:1.5px solid var(--red);background:#fff;color:var(--red);border-radius:999px;padding:5px 9px;font-size:.78rem;font-weight:800;cursor:pointer;white-space:nowrap;line-height:1.1;transition:background-color .15s,color .15s}
+  .spk-mini.pri{background:var(--red);color:#fff}
+  .spk-mini.busy{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+  .voice-bar{background:#fff8eb;border-bottom:1px solid var(--line);padding:6px 10px}
+  .voice-in{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:.82rem}
+  .voice-in .vlbl{font-weight:800;color:var(--red)}
+  .voice-in button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:800;cursor:pointer}
+  .voice-in button.on{background:var(--red);border-color:var(--red);color:#fff}
+  .voice-st{font-size:.78rem;color:#8a5a00;font-weight:700;width:100%;text-align:center}
+  .voice-st:empty{display:none}
+  .pic-card{margin:8px 0;background:#fff;border:1.5px solid var(--line);border-radius:11px;overflow:hidden}
+  .pic-card img{display:block;width:100%;height:auto;cursor:zoom-in;background:#f7efe2}
+  .pic-card .pcap{padding:7px 10px;font-size:.8rem;line-height:1.5;color:var(--ink);background:#fffdf9;border-top:1px dashed var(--line)}
+  .pic-card .pcap b{color:var(--red);display:block;margin-bottom:2px;font-size:.84rem}
+  .pic-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+  @media (min-width:640px){.pic-grid{grid-template-columns:1fr 1fr}}
+  #imgModal{position:fixed;inset:0;background:rgba(0,0,0,.84);z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px}
+  #imgModal.on{display:flex}
+  #imgModal img{max-width:100%;max-height:76vh;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  #imgModal .mcap{color:#fff;font-size:.9rem;line-height:1.5;max-width:680px;text-align:center}
+  #imgModal .mclose{position:absolute;top:14px;right:14px;border:none;background:rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:7px 14px;font-size:.92rem;font-weight:800;cursor:pointer}
   .warn{background:#fff6e0;border:1px solid #f3d38a;border-radius:10px;padding:8px 10px;font-size:.9rem}
   .origin{background:#f7f3ff;border:1px solid #d9c8f7;border-left:4px solid #6d28d9;border-radius:10px;padding:8px 11px;font-size:.88rem;line-height:1.55;color:#2f1d4e}
   .origin h4{margin:0 0 3px;font-size:.84rem;color:#5b21b6}
@@ -117,9 +140,10 @@
   .sim-body .box{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;margin-bottom:12px}
   .sim-body .box h4{margin:0 0 6px;color:var(--gold)}
   .sim-body ul{margin:0;padding-left:20px}
-  .sim-say{background:var(--gold2);color:var(--red);border-radius:16px;padding:16px;font-size:1.45rem;font-weight:900;text-align:center;margin-bottom:12px;position:relative}
-  .sim-say small{display:block;font-size:.85rem;color:var(--muted);font-weight:500;margin-top:4px}
-  .sim-say .spk{position:absolute;right:10px;top:10px}
+  .sim-say{background:var(--gold2);color:var(--red);border-radius:16px;padding:14px 16px;font-size:1.35rem;font-weight:900;text-align:center;margin-bottom:12px}
+  .sim-say .phon{display:block;font-size:.86rem;font-weight:700;color:#8a3b08;margin-top:5px}
+  .sim-say small{display:block;font-size:.82rem;color:var(--muted);font-weight:500;margin-top:4px}
+  .sim-say .spk-grp{justify-content:center;margin-top:8px}
   .sim-quiz button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font-size:1rem;cursor:pointer}
   .sim-quiz button.ok{background:#2e7d32;border-color:#81c784}
   .sim-quiz button.no{background:#6d1b1b;border-color:#e57373}
@@ -212,13 +236,13 @@
   .tea-tip li{margin:3px 0}
   .mean{color:var(--muted);font-size:.82rem}
   footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px}
-  @media print{nav,.bar .btn,#sim,header .xi,.filter{display:none!important}.step-b{display:block!important}.panel:not(.on){display:none!important}.btn,.spk{display:none!important}body{background:#fff}}
+  @media print{nav,.voice-bar,.bar .btn,#sim,#imgModal,header .xi,.filter{display:none!important}.step-b{display:block!important}.panel:not(.on){display:none!important}.btn,.spk,.spk-grp{display:none!important}body{background:#fff}}
 </style>
 </head>
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v3.7</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v3.8</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -233,6 +257,15 @@
   </div>
 </nav>
 
+<div class="voice-bar" aria-label="吉祥話國台語切換">
+  <div class="voice-in">
+    <span class="vlbl">🔊 吉祥話語音：</span>
+    <button type="button" data-vlang="tw" class="on">🗣️ 台語（人聲＋諧音）</button>
+    <button type="button" data-vlang="zh">🇹🇼 國語（順口版）</button>
+    <span class="voice-st" id="voiceStatus"></span>
+  </div>
+</div>
+
 <main>
   <section class="panel on" id="p-prop">
     <div class="card">
@@ -241,7 +274,7 @@
         <li><b>時間與禮數</b>：通常安排在<b>中午前完成</b>（傳統提親不留吃午飯，談完即圓滿告辭）；男方伴手禮帶<b>圓形水果</b>（蘋果、柑橘，象徵圓滿，避開梨子）或圓形蛋糕。</li>
         <li><b>媒人任務</b>：先讓雙方輕鬆認識，再逐項確認下方各題共識——勾選完成後，系統會直接幫您逐項判斷並產出<b>「🎁 禮清單」</b>、<b>「💍 訂婚日／🎎 結婚日」</b>專屬流程與<b>「🧧 準備清單」</b>！</li>
       </ul>
-      <div class="say"><div class="txt">「今仔日兩家坐落來參詳婚事，以新人幸福圓滿為主，咱逐項講清楚、歡喜結親家喔！」<small>提親開場媒人話術</small></div><button class="spk" data-t="今仔日兩家坐落來參詳婚事，以新人幸福圓滿為主，咱逐項講清楚、歡喜結親家喔！">🔊</button></div>
+      <div id="propIntroSay"></div>
     </div>
     <div class="card">
       <h3>📋 提親逐項談妥結果（全系統自動連動）</h3>
@@ -292,6 +325,11 @@
         <li><b>💡 媒人事前提醒</b>：所有紅包袋務必提前貼上小便利貼註明對象並分袋裝好，交給專人（總召或伴郎）保管發放，避免當天手忙腳亂。</li>
       </ul>
     </div>
+    <div class="card" data-role="mm">
+      <h3>🖼️ 新手婚俗物件實拍圖解（點圖片可放大）</h3>
+      <p class="progtxt" style="margin:0 0 6px">沒看過橘子蘋果怎麼裝飾、帶路雞長什麼樣子（含電子版）、日課表／十二版帖或米篩火爐？直接看下方實拍示範照！</p>
+      <div id="prepPicGrid" class="pic-grid"></div>
+    </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn gold" onclick="window.print()">🖨️ 列印準備清單</button>
       <button class="btn ghost" id="resetAll">清除所有勾選紀錄</button>
@@ -317,6 +355,12 @@
     <button class="prev" id="simPrev">◀ 上一步</button>
     <button class="next" id="simNext">下一步 ▶</button>
   </div>
+</div>
+
+<div id="imgModal" role="dialog" aria-label="婚俗圖片放大檢視">
+  <button type="button" class="mclose" id="imgModalClose">✕ 關閉</button>
+  <img id="imgModalImg" src="" alt="">
+  <div class="mcap" id="imgModalCap"></div>
 </div>
 
 <script>
@@ -567,15 +611,214 @@ function fmt(start,off){
   let [h,m]=start.split(':').map(Number); let t=h*60+m+off; t=((t%1440)+1440)%1440;
   return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
 }
-function speak(text){
-  if(!('speechSynthesis' in window)){alert('此瀏覽器不支援語音朗讀');return;}
+
+/* ================= 婚俗實拍圖解 ================= */
+const CUSTOM_PICS={
+  fruit:{src:'img/fruit-tray.jpg',t:'🍊🍎 兩顆橘子／蘋果裝飾紅盤示範（點圖放大）',d:'左：兩顆新鮮橘子貼金「囍」字貼紙＋綁紅緞帶蝴蝶結（大吉大利）｜右：兩顆紅蘋果貼「囍」字＋紅緞帶放紅圓盤，旁備開門紅包（平平安安，非橘子產季常用）'},
+  chicken:{src:'img/chicken-guide.jpg',t:'🐓 帶路雞：傳統紅線布偶版 vs 現代電子發聲花籃版（點圖放大）',d:'左：傳統紅白布偶公母雞＋9 尺紅線綁腳＋小雞與金蛋｜右：現代精緻藤編花籃陶瓷公母雞（附旺來鳳梨、好彩頭菜頭），前方白色小盒即為電子發聲按鈕（進門前按一下「咕咕叫」添喜氣）'},
+  fire:{src:'img/fire-tile.jpg',t:'☂️ 米篩／黑傘 ＆ 🔥 過火爐・踩瓦片實景（點圖放大）',d:'左：竹編八卦米篩（一般新娘遮頭避邪）與黑傘（懷孕改黑傘防沖胎神）｜右：紅磚炭火爐（跨過除晦氣）與門前紅布上紅瓦片（踩破象徵瓦破人圓），跨過門檻不可踩'},
+  cards:{src:'img/cards-date.jpg',t:'📜 紅紙日課表（送日頭）＆ 💌 親家帖（十二版帖）（點圖放大）',d:'左：送日頭用的紅紙日課表（金線綁妥）＋覆課紅包＋圓形橘子蘋果伴手禮｜右：迎娶遞交給女方父母的傳統摺頁「十二版帖（親家帖）」與紅信封'},
+  tea:{src:'img/tea-ring.jpg',t:'🍵 訂婚奉茶甜茶・壓茶甌紅包 ＆ 🪑 高椅矮凳實景（點圖放大）',d:'左前：紅圓茶盤裝雙數杯桂圓紅棗甜茶，喝完將紅包捲入杯中即「壓茶甌」｜右後：傳統戴戒高椅配小矮凳（新娘面朝外坐），旁備戒盒'}
+};
+function picCardHtml(k){
+  const p=CUSTOM_PICS[k]; if(!p) return '';
+  return `<figure class="pic-card"><img src="${p.src}" alt="${esc(p.t)}" loading="lazy" data-zoom="${k}"><figcaption class="pcap"><b>${esc(p.t)}</b>${esc(p.d)}</figcaption></figure>`;
+}
+function inferStepPics(s){
+  const t=s.title||'';
+  const out=[];
+  if(/送日頭|送日子單|送日課|親家帖/.test(t)) out.push('cards');
+  if(/奉茶|奉甜茶|壓茶甌|戴戒|婚戒|金飾/.test(t)) out.push('tea');
+  if(/摸橘子|摸蘋果|抵達女方/.test(t)) out.push('fruit');
+  if(/火爐|瓦片|米篩/.test(t)) out.push('fire');
+  if(/上禮車|帶路雞|洞房|坐床/.test(t)) out.push('chicken');
+  return [...new Set(out)].map(picCardHtml).join('');
+}
+function openImgModal(k){
+  const p=CUSTOM_PICS[k]; if(!p) return;
+  document.getElementById('imgModalImg').src=p.src;
+  document.getElementById('imgModalImg').alt=p.t;
+  document.getElementById('imgModalCap').innerHTML=`<b>${esc(p.t.replace('（點圖放大）',''))}</b><br>${esc(p.d)}`;
+  document.getElementById('imgModal').classList.add('on');
+}
+document.getElementById('imgModalClose').onclick=()=>document.getElementById('imgModal').classList.remove('on');
+document.getElementById('imgModal').onclick=e=>{if(e.target.id==='imgModal') e.currentTarget.classList.remove('on');};
+
+/* ================= 國台雙語吉祥話與語音播放（方案 1+2） ================= */
+const SAY_DICT={
+  '今仔日好日子，兩姓結親成好事！':{zh:'今天是好日子，兩姓結親成好事！',tailo:'kin-á-ji̍t hó-ji̍t-tsí, nn̄g-sìnn kiat-tshin sîng hó-sū!',phon:'金阿哩 豪哩記，兩姓 結親 成豪素！'},
+  '車頭行出去，好運隨後來！':{zh:'禮車開出去，好運緊接著來！',tailo:'tshia-thâu kiânn tshut-khì, hó-ūn suî-āu lâi!',phon:'掐頭 走出去，豪運 隨澳來！'},
+  '恭喜恭喜！男方來囉，好日子好時辰！':{zh:'恭喜恭喜！男方到囉，好日子好時辰！',tailo:'kiong-hí kiong-hí! lâm-hong lâi looh, hó-ji̍t-tsí hó sî-sîn!',phon:'恭喜恭喜！男方來囉，豪哩記 豪西新！'},
+  '這位是新郎的爸爸、媽媽……':{zh:'這位是新郎的爸爸、媽媽……',tailo:'tsit uī sī sin-lông ê pá-pah, má-mah.',phon:'記威 系 新郎欸 爸爸、媽媽……'},
+  '大餅送入來，親情好往來！':{zh:'大餅送進來，親情好往來！',tailo:'tuā-piánn sàng ji̍p-lâi, tshin-tsîng hó óng-lâi!',phon:'大餅 桑哩來，親情 豪往來！'},
+  '聘禮雙雙對對，新人和和美美！':{zh:'聘禮雙雙對對，新人和和美美！',tailo:'phìng-lé siang-siang-tuì-tuì, sin-lâng hô-hô bí-bí!',phon:'聘禮 雙雙對對，新郎（新人）和和美美！'},
+  '大餅送入來，親情好往來；聘禮雙雙對對，新人和和美美！':{zh:'大餅送進來，親情好往來；聘禮雙雙對對，新人和和美美！',tailo:'tuā-piánn sàng ji̍p-lâi, tshin-tsîng hó óng-lâi; phìng-lé siang-siang-tuì-tuì, sin-lâng hô-hô bí-bí!',phon:'大餅 桑哩來，親情 豪往來；聘禮 雙雙對對，新人 和和美美！'},
+  '食甜甜，予恁明年生後生！':{zh:'吃甜甜，祝你們明年添好運、喜獲麟兒！',tailo:'tsia̍h tinn-tinn, hōo lín mê-nî sinn hāu-sinn!',phon:'甲低低，厚恁 咩尼 辛 好辛！'},
+  '新娘真媠，男方好福氣！':{zh:'新娘真漂亮，男方好福氣！',tailo:'sin-niû tsin suí, lâm-hong hó hok-khì!',phon:'新娘 真水，男方 豪福氣！'},
+  '茶甌圓圓，夫妻團圓！':{zh:'茶杯圓圓，夫妻團圓！',tailo:'tê-au înn-înn, hu-tshe thuân-înn!',phon:'爹歐 陰陰，夫妻 團圓！'},
+  '紅包壓落去，新娘好福氣！':{zh:'紅包壓下去，新娘好福氣！',tailo:'âng-pau ah lo̍h-khì, sin-niû hó hok-khì!',phon:'昂包 啊囉去，新娘 豪福氣！'},
+  '食甜甜、茶甌圓圓，夫妻團圓好福氣！':{zh:'吃甜甜、茶杯圓圓，夫妻團圓好福氣！',tailo:'tsia̍h tinn-tinn, tê-au înn-înn, hu-tshe thuân-înn hó hok-khì!',phon:'甲低低、爹歐 陰陰，夫妻團圓 豪福氣！'},
+  '戒指戴落去，兩人做伙一世人！':{zh:'戒指戴下去，兩人攜手一輩子！',tailo:'tshiú-tsí tì lo̍h-khì, nn̄g-lâng tsò-hué tsi̍t-sì-lâng!',phon:'秋記 迪囉去，兩郎 奏灰 記西郎！'},
+  '婚戒戴落去，兩人平起平坐、互相扶持一世人！':{zh:'婚戒戴下去，兩人平起平坐、互相扶持一輩子！',tailo:'hun-kài tì lo̍h-khì, nn̄g-lâng pîng-khí pîng-tsō, hōo-siong hû-tshî tsi̍t-sì-lâng!',phon:'婚戒 迪囉去，兩郎 平起平坐、互相扶持 記西郎！'},
+  '對戒戴落去，兩人平起平坐、互相扶持一世人！':{zh:'對戒戴下去，兩人平起平坐、互相扶持一輩子！',tailo:'tuì-kài tì lo̍h-khì, nn̄g-lâng pîng-khí pîng-tsō, hōo-siong hû-tshî tsi̍t-sì-lâng!',phon:'對戒 迪囉去，兩郎 平起平坐、互相扶持 記西郎！'},
+  '金戴手，富貴代代有！':{zh:'金飾戴手上，富貴代代有！',tailo:'kim tì tshiú, hù-kuì tāi-tāi ū!',phon:'金 迪秋，富貴 代代烏！'},
+  '祖公祖媽保庇，新人百年好合！':{zh:'祖先保佑，新人百年好合！',tailo:'tsóo-kong tsóo-má pó-pì, sin-lâng pah-nî hó-ha̍p!',phon:'周公周媽 保必，新人 百年好合！'},
+  '有來有去，親情才會長長久久！':{zh:'有來有往，親情才會長長久久！',tailo:'ū lâi ū khì, tshin-tsîng tsiah ē tn̂g-tn̂g-kiú-kiú!',phon:'烏來 烏去，親情 甲欸 登登九九！'},
+  '飲一杯，祝新人甜甜蜜蜜、早生貴子！':{zh:'喝一杯，祝新人甜甜蜜蜜、早生貴子！',tailo:'lim tsi̍t-pue, tsiok sin-lâng tinn-tinn bi̍t-bi̍t, tsá sing kuì-tsú!',phon:'林 記杯，祝新人 甜甜密密、早生貴子！'},
+  '飲一杯，祝新人甜甜蜜蜜、百年好合！':{zh:'喝一杯，祝新人甜甜蜜蜜、百年好合！',tailo:'lim tsi̍t-pue, tsiok sin-lâng tinn-tinn bi̍t-bi̍t, pah-nî hó-ha̍p!',phon:'林 記杯，祝新人 甜甜密密、百年好合！'},
+  '今仔日辛苦恁，大家都歡喜！':{zh:'今天辛苦大家了，大家都歡喜！',tailo:'kin-á-ji̍t sin-khóo lín, tāi-ke to huann-hí!',phon:'金阿哩 辛苦恁，大家 都 歡喜！'},
+  '多謝！祝恁兩家親情好、新人幸福美滿！':{zh:'謝謝！祝你們兩家親情好、新人幸福美滿！',tailo:'to-siā! tsiok lín nn̄g-ke tshin-tsîng hó, sin-lâng hīng-hok bí-buán!',phon:'多謝！祝恁 兩家 親情豪、新人 幸福美滿！'},
+  '今仔日兩家結親家，輕鬆歡喜、以和為貴！':{zh:'今天兩家結親家，輕鬆歡喜、以和為貴！',tailo:'kin-á-ji̍t nn̄g-ke kiat tshin-ke, khin-sang huann-hí, í hô uî kuì!',phon:'金阿哩 兩家 結親家，輕鬆歡喜、以和為貴！'},
+  '恭喜兩家結親，今仔日好日子，大家歡喜作伙！':{zh:'恭喜兩家結親，今天好日子，大家歡喜相聚！',tailo:'kiong-hí nn̄g-ke kiat-tshin, kin-á-ji̍t hó-ji̍t-tsí, tāi-ke huann-hí tsò-hué!',phon:'恭喜兩家結親，金阿哩 豪哩記，大家 歡喜 奏灰！'},
+  '免聘金、重真心，兩人同心做伙行，幸福比黃金閣較貴！':{zh:'免聘金、重真心，兩人同心一起走，幸福比黃金更珍貴！',tailo:'bián phìng-kim, tiōng tsin-sim, nn̄g-lâng tâng-sim tsò-hué kiânn, hīng-hok pí n̂g-kim koh-khah kuì!',phon:'免聘金、重真心，兩郎 同心 奏灰走，幸福比黃金 勾卡貴！'},
+  '喝口甜茶謝父母，兩家疼惜新人，日子越過越甜蜜！':{zh:'喝口甜茶感謝父母，兩家疼惜新人，日子越過越甜蜜！',tailo:'lim kháu tinn-tê siā pē-bú, nn̄g-ke thiànn-sioh sin-lâng, ji̍t-tsí jú kuè jú tinn-bi̍t!',phon:'林口 甜爹 謝背母，兩家 疼惜新人，日子越過越甜蜜！'},
+  '祖先長輩來祝福，新人同心打拚、平安順心！':{zh:'祖先長輩來祝福，新人同心打拚、平安順心！',tailo:'tsóo-sian tióng-puè lâi tsiok-hok, sin-lâng tâng-sim phah-piànn, pîng-an sūn-sim!',phon:'祖先長輩來祝福，新人同心 拍拚、平安順心！'},
+  '今仔日簡單隆重閣溫馨，祝兩家親情長久、新人幸福美滿！':{zh:'今天簡單隆重又溫馨，祝兩家親情長久、新人幸福美滿！',tailo:'kin-á-ji̍t kán-tan liông-tiōng koh un-hing, tsiok nn̄g-ke tshin-tsîng tn̂g-kiú, sin-lâng hīng-hok bí-buán!',phon:'金阿哩 簡單隆重 勾溫馨，祝兩家親情長久、新人幸福美滿！'},
+  '新郎今仔日去娶某，萬事順利好彩頭！':{zh:'新郎今天去迎娶新娘，萬事順利好彩頭！',tailo:'sin-lông kin-á-ji̍t khì tshuā-bóo, bān-sū sūn-lī hó tshái-thâu!',phon:'新郎 金阿哩 去 娶某，萬事順利 豪彩頭！'},
+  '車隊行出去，娶個好新娘轉來！':{zh:'禮車開出去，娶個好新娘回來！',tailo:'tshia-tuī kiânn tshut-khì, tshuā tsi̍t-ê hó sin-niû tńg-lâi!',phon:'車隊 走出去，娶欸 豪新娘 燈來！'},
+  '新郎來娶新娘囉，好事成雙對！':{zh:'新郎來迎娶新娘囉，好事成雙對！',tailo:'sin-lông lâi tshuā sin-niû looh, hó-sū sîng siang-tuì!',phon:'新郎 來娶新娘囉，豪素 成雙對！'},
+  '新郎誠心誠意，伴娘手下留情喔！':{zh:'新郎誠心誠意，伴娘手下留情喔！',tailo:'sin-lông sîng-sim sîng-ì, phuānn-niû tshiú-hā liû-tsîng ooh!',phon:'新郎 誠心誠意，伴娘 手下留情喔！'},
+  '拜別爸母，感謝養育恩情；今日出嫁，夫妻和好一世人！':{zh:'拜別父母，感謝養育恩情；今日出嫁，夫妻和睦一輩子！',tailo:'pài-pia̍t pē-bú, kám-siā ióng-io̍k un-tsîng; kim-ji̍t tshut-kè, hu-tshe hô-hó tsi̍t-sì-lâng!',phon:'拜別 背母，感謝養育恩情；今日出嫁，夫妻和豪 記西郎！'},
+  '拜別爸母，感謝養育恩情；今日成家，夫妻和好一世人！':{zh:'拜別父母，感謝養育恩情；今日成家，夫妻和睦一輩子！',tailo:'pài-pia̍t pē-bú, kám-siā ióng-io̍k un-tsîng; kim-ji̍t sîng-ke, hu-tshe hô-hó tsi̍t-sì-lâng!',phon:'拜別 背母，感謝養育恩情；今日成家，夫妻和豪 記西郎！'},
+  '米篩遮頭頂，新娘好命一世人！':{zh:'米篩遮頭頂，新娘好命一輩子！',tailo:'bí-thai jia thâu-tíng, sin-niû hó-miā tsi̍t-sì-lâng!',phon:'米胎 加頭頂，新娘 豪命 記西郎！'},
+  '禮車行出去，牽手幸福一世人！':{zh:'禮車開出去，牽手幸福一輩子！',tailo:'lé-tshia kiânn tshut-khì, khan-tshiú hīng-hok tsi̍t-sì-lâng!',phon:'禮車 走出去，牽手幸福 記西郎！'},
+  '扇放落，壞性留外家，好性帶過去！':{zh:'扇子放下來，壞脾氣留娘家，好脾氣帶去夫家！',tailo:'sìn pàng-lo̍h, pháinn-sìng lâu guā-ke, hó-sìng tuà kuè-khì!',phon:'辛 磅囉，歹性 流 哇家，豪性 帶過去！'},
+  '摸橘子，雙雙對對大吉利！':{zh:'摸橘子，雙雙對對大吉大利！',tailo:'bong kam-á, siang-siang-tuì-tuì tuā kiat-lī!',phon:'摸 柑仔，雙雙對對 大吉立！'},
+  '摸蘋果，雙雙對對平平安安、幸福好結果！':{zh:'摸蘋果，雙雙對對平平安安、幸福好結果！',tailo:'bong phîng-kó, siang-siang-tuì-tuì pîng-pîng-an-an, hīng-hok hó kiat-kó!',phon:'摸 蘋果，雙雙對對 平平安安、幸福 豪結果！'},
+  '跨火爐，年年好運到！':{zh:'跨火爐，年年好運到！',tailo:'khuà hué-lôo, nî-nî hó-ūn kàu!',phon:'跨 灰爐，年年 豪運告！'},
+  '踏破瓦，無災無禍！':{zh:'踏破瓦片，無災無禍！',tailo:'ta̍h phuà hiā, bô tsai bô hō!',phon:'搭 破瓦，某災某禍！'},
+  '跨火爐年年好運到，踏破瓦無災無禍！':{zh:'跨火爐年年好運到，踏破瓦片無災無禍！',tailo:'khuà hué-lôo nî-nî hó-ūn kàu, ta̍h phuà hiā bô tsai bô hō!',phon:'跨 灰爐 年年豪運告，搭 破瓦 某災某禍！'},
+  '祖先保庇，新人百年好合、子孫滿堂！':{zh:'祖先保佑，新人百年好合、子孫滿堂！',tailo:'tsóo-sian pó-pì, sin-lâng pah-nî hó-ha̍p, tsú-sun buán-tông!',phon:'祖先 保必，新人百年好合、子孫滿堂！'},
+  '新娘新婿坐雙雙，明年生一個狀元郎！':{zh:'新娘新郎並肩坐，明年添丁好福氣！',tailo:'sin-niû sin-sài tsē siang-siang, mê-nî sinn tsi̍t-ê tsiōng-guân-lông!',phon:'新娘新婿 坐雙雙，咩尼 辛 記欸 狀元郎！'},
+  '食湯圓，夫妻和好團團圓圓！':{zh:'吃湯圓，夫妻和睦團團圓圓！',tailo:'tsia̍h thng-înn, hu-tshe hô-hó thuân-thuân înn-înn!',phon:'甲 湯圓，夫妻和豪 團團圓圓！'},
+  '恭喜恭喜！祝新人早生貴子、白頭偕老！':{zh:'恭喜恭喜！祝新人早生貴子、白頭偕老！',tailo:'kiong-hí kiong-hí! tsiok sin-lâng tsá sing kuì-tsú, pi̍k-thâu kai-ló!',phon:'恭喜恭喜！祝新人早生貴子、白頭偕老！'},
+  '恭喜恭喜！祝新人百年好合、幸福美滿！':{zh:'恭喜恭喜！祝新人百年好合、幸福美滿！',tailo:'kiong-hí kiong-hí! tsiok sin-lâng pah-nî hó-ha̍p, hīng-hok bí-buán!',phon:'恭喜恭喜！祝新人百年好合、幸福美滿！'},
+  '恭喜恭喜！訂結同天雙喜臨門，祝新人百年好合、幸福美滿！':{zh:'恭喜恭喜！訂結同天雙喜臨門，祝新人百年好合、幸福美滿！',tailo:'kiong-hí kiong-hí! tīng-kiat tâng-thinn siang-hí lîm-mn̂g, tsiok sin-lâng pah-nî hó-ha̍p, hīng-hok bí-buán!',phon:'恭喜恭喜！訂結同天 雙喜臨門，祝新人百年好合、幸福美滿！'},
+  '好日子看準囉！日課表送來請親家過目，兩家作伙看歡喜、萬事攏順利喔！':{zh:'好日子看準囉！日課表送來請親家過目，兩家一起看歡喜、萬事都順利喔！',tailo:'hó-ji̍t-tsí khuànn tsún looh! ji̍t-khò-pió sàng lâi tshiánn tshin-ke kuè-bo̍k, nn̄g-ke tsò-hué khuànn huann-hí, bān-sū lóng sūn-lī ooh!',phon:'豪哩記 看準囉！日課表 桑來 請親家過目，兩家 奏灰看歡喜、萬事 攏順利喔！'},
+  '親家爸母請收親家帖，今仔日喜宴誠心邀請恁坐主桌作大貴賓喔！':{zh:'親家父母請收親家帖，今天喜宴誠心邀請您坐主桌當大貴賓喔！',tailo:'tshin-ke pē-bú tshiánn siu tshin-ke-thiap, kin-á-ji̍t hí-iàn sîng-sim iau-tshiánn lín tsē tsú-toh tsò tuā kuì-pin ooh!',phon:'親家 背母 請收親家帖，金阿哩 喜宴誠心邀請恁 坐主桌 作大貴賓喔！'},
+  '喜餅拜過祖先添福氣，這幾盒雙雙對對退轉去分享，兩家攏平安順心喔！':{zh:'喜餅拜過祖先添福氣，這幾盒雙雙對對退回去分享，兩家都平安順心喔！',tailo:'hí-piánn pài kuè tsóo-sian thiam hok-khì, tsit kuí a̍h siang-siang-tuì-tuì thè tńg-khì hun-hióng, nn̄g-ke lóng pîng-an sūn-sim ooh!',phon:'喜餅 拜過祖先添福氣，記幾盒 雙雙對對 退燈去分享，兩家 攏平安順心喔！'},
+  '金飾添喜氣、留紀念，兩家省下來做新人成家基金上實在！':{zh:'金飾添喜氣、留紀念，兩家省下來當新人成家基金最實在！',tailo:'kim-sik thiam hí-khì, lâu kì-liām, nn̄g-ke síng lo̍h-lâi tsò sin-lâng sîng-ke ki-kim siōng si̍t-tsāi!',phon:'金飾 添喜氣、留紀念，兩家 省下來 作新人成家基金 尚實在！'},
+  '今仔日訂結雙喜臨門，妝媠媠、兩家歡喜！':{zh:'今天訂結雙喜臨門，妝扮美美的、兩家都歡喜！',tailo:'kin-á-ji̍t tīng-kiat siang-hí lîm-mn̂g, tsng suí-suí, nn̄g-ke huann-hí!',phon:'金阿哩 訂結雙喜臨門，裝 水水、兩家歡喜！'},
+  '上午迎娶圓滿成功，下午先歇一下、趁妝媠媠拍類婚紗，暗時喜宴閣較精彩喔！':{zh:'上午迎娶圓滿成功，下午先休息一下、趁妝美美的拍類婚紗，晚上喜宴更精彩喔！',tailo:'tsá-khí ngiâ-tshuā uân-buán sîng-kong, ē-poo sing hioh tsi̍t-ē, thàn tsng suí-suí hip luī-hun-se, àm-sî hí-iàn koh-khah tsing-tshái ooh!',phon:'早起 迎娶圓滿成功，下埔 先休記下、趁裝 水水 拍類婚紗，暗時喜宴 勾卡精彩喔！'},
+  '今仔日兩家坐落來參詳婚事，以新人幸福圓滿為主，咱逐項講清楚、歡喜結親家喔！':{zh:'今天兩家坐下來商量婚事，以新人幸福圓滿為主，我們逐項講清楚、歡喜結親家喔！',tailo:'kin-á-ji̍t nn̄g-ke tsē lo̍h-lâi tsham-siông hun-sū, í sin-lâng hīng-hok uân-buán uî-tsú, lán ta̍k-hāng kóng tshing-tshó, huann-hí kiat tshin-ke ooh!',phon:'金阿哩 兩家 坐落來 參詳婚事，以新人幸福圓滿為主，咱 達項 講清楚、歡喜結親家喔！'},
+  '文定禮成真圓滿，接著喜氣迎接迎娶好時辰！':{zh:'文定禮成真圓滿，接著喜氣迎接迎娶好時辰！',tailo:'bûn-tīng lé-sîng tsin uân-buán, suà--lo̍h-lâi hí-khì gîng-tsiap ngiâ-tshuā hó sî-sîn!',phon:'文定禮成 真圓滿，續落來 喜氣迎接迎娶 豪西新！'},
+  '小聘收心意，大聘退轉去，兩家情意長長久久！':{zh:'小聘收心意，大聘退回去，兩家情意長長久久！',tailo:'sió-phìng siu sim-ì, tuā-phìng thè tńg-khì, nn̄g-ke tsîng-ì tn̂g-tn̂g-kiú-kiú!',phon:'小聘 收心意，大聘 退燈去，兩家情意 登登九九！'},
+  '僅收小聘表心意，簡單大方、兩家歡喜！':{zh:'僅收小聘表心意，簡單大方、兩家歡喜！',tailo:'kán-tan siu sió-phìng piáu sim-ì, tāi-hong, nn̄g-ke huann-hí!',phon:'簡單 收小聘 表心意，大方、兩家歡喜！'},
+  '聘金收落去，親情結落去，女方歡喜收！':{zh:'聘金收下去，親情結下去，女方歡喜收！',tailo:'phìng-kim siu lo̍h-khì, tshin-tsîng kiat lo̍h-khì, lú-hong huann-hí siu!',phon:'聘金 收囉去，親情 結囉去，女方 歡喜收！'},
+  '兩家早就講好免聘金、男女平等輕鬆辦，新人幸福同心比啥物攏重要！':{zh:'兩家早就講好免聘金、男女平等輕鬆辦，新人幸福同心比什麼都重要！',tailo:'nn̄g-ke tsá tō kóng-hó bián phìng-kim, lâm-lú pîng-tíng khin-sang pān, sin-lâng hīng-hok tâng-sim pí siánn-mih lóng tiōng-iàu!',phon:'兩家 早都講好 免聘金、男女平等輕鬆辦，新人幸福同心 比 蝦米 攏重要！'},
+  '免繁禮、重真心，兩家和氣相處比啥物攏重要！':{zh:'免繁禮、重真心，兩家和氣相處比什麼都重要！',tailo:'bián huân-lé, tiōng tsin-sim, nn̄g-ke hô-khì siong-tshú pí siánn-mih lóng tiōng-iàu!',phon:'免繁禮、重真心，兩家和氣相處 比 蝦米 攏重要！'},
+  '今仔日兩家作伙吃飯結親家，輕鬆歡喜上自在！':{zh:'今天兩家一起吃飯結親家，輕鬆歡喜最自在！',tailo:'kin-á-ji̍t nn̄g-ke tsò-hué tsia̍h-pn̄g kiat tshin-ke, khin-sang huann-hí siōng tsū-tsāi!',phon:'金阿哩 兩家 奏灰 甲飯 結親家，輕鬆歡喜 尚自在！'},
+  '今仔日真歡喜、真圓滿，祝兩家平安順心！':{zh:'今天真歡喜、真圓滿，祝兩家平安順心！',tailo:'kin-á-ji̍t tsin huann-hí, tsin uân-buán, tsiok nn̄g-ke pîng-an sūn-sim!',phon:'金阿哩 真歡喜、真圓滿，祝兩家平安順心！'},
+  '今仔日儀式圓滿成功，祝兩家親情好、新人幸福美滿！':{zh:'今天儀式圓滿成功，祝兩家親情好、新人幸福美滿！',tailo:'kin-á-ji̍t gî-sik uân-buán sîng-kong, tsiok nn̄g-ke tshin-tsîng hó, sin-lâng hīng-hok bí-buán!',phon:'金阿哩 儀式圓滿成功，祝兩家親情豪、新人幸福美滿！'}
+};
+function autoToZh(t){
+  return String(t)
+    .replace(/今仔日/g,'今天').replace(/妝媠媠/g,'妝扮美美的').replace(/真媠/g,'真漂亮')
+    .replace(/作伙|做伙/g,'一起').replace(/閣較/g,'更').replace(/閣溫馨/g,'又溫馨')
+    .replace(/攏/g,'都').replace(/啥物/g,'什麼').replace(/予恁/g,'祝你們').replace(/恁/g,'你們')
+    .replace(/轉去/g,'回去').replace(/轉來/g,'回來').replace(/上實在/g,'最實在').replace(/上自在/g,'最自在')
+    .replace(/上要緊/g,'最重要').replace(/上圓滿/g,'最圓滿').replace(/逐項/g,'逐項')
+    .replace(/這馬/g,'現在').replace(/熟似/g,'熟識').replace(/抑是/g,'或是').replace(/爸母/g,'父母')
+    .replace(/咱/g,'我們').replace(/食甜甜/g,'吃甜甜').replace(/食湯圓/g,'吃湯圓').replace(/娶某/g,'娶老婆');
+}
+function getSayInfo(twText){
+  const e=SAY_DICT[twText];
+  if(e) return {tw:twText,zh:e.zh,tailo:e.tailo,phon:e.phon};
+  return {tw:twText,zh:autoToZh(twText),tailo:'',phon:''};
+}
+function voiceLang(){return S.voiceLang==='zh'?'zh':'tw';}
+function sayCardHtml(twText,subLabel,extraStyle){
+  const info=getSayInfo(twText), lang=voiceLang();
+  const mainTxt=(lang==='zh')?info.zh:info.tw;
+  const phonHtml=(lang==='tw'&&info.phon)?`<span class="phon">🗣️ 台語唸法：${esc(info.phon)}</span>`:'';
+  const subHtml=subLabel?`<small>${esc(subLabel)}</small>`:'';
+  const st=extraStyle?` style="${extraStyle}"`:'';
+  return `<div class="say"${st}><div class="txt">「${esc(mainTxt)}」${phonHtml}${subHtml}</div><div class="spk-grp"><button type="button" class="spk-mini ${lang==='zh'?'pri':''}" data-t="${esc(twText)}" data-lang="zh" title="用國語朗讀">國 🔊</button><button type="button" class="spk-mini ${lang==='tw'?'pri':''}" data-t="${esc(twText)}" data-lang="tw" title="用台語播放">台 🔊</button></div></div>`;
+}
+let curAudio=null;
+const twAudioCache={};
+function setVoiceStatus(msg){const el=document.getElementById('voiceStatus'); if(el) el.textContent=msg||'';}
+function speakZh(text){
+  if(!('speechSynthesis' in window)){setVoiceStatus('此瀏覽器不支援國語朗讀');return;}
+  if(curAudio){try{curAudio.pause();curAudio.currentTime=0;}catch(_){}}
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='zh-TW'; u.rate=.9;
+  const u=new SpeechSynthesisUtterance(text); u.lang='zh-TW'; u.rate=.92;
+  setVoiceStatus('🔊 國語朗讀中…');
+  u.onend=()=>setVoiceStatus('');
+  u.onerror=()=>setVoiceStatus('');
   speechSynthesis.speak(u);
 }
+function speak(twText,forceLang,btnEl){
+  const lang=forceLang||voiceLang();
+  const info=getSayInfo(twText);
+  if(lang==='zh'){speakZh(info.zh);return;}
+  if(curAudio){try{curAudio.pause();curAudio.currentTime=0;}catch(_){}}
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+
+  // 若無對應臺羅或離線，先試裝置內建台語，再溫和降級為國語輔助並提醒看諧音
+  if(!info.tailo||(typeof navigator!=='undefined'&&navigator.onLine===false)){
+    setVoiceStatus('📶 離線或長段話術：改用國語輔助播放（可看下方台語唸法）');
+    speakZh(info.zh);
+    return;
+  }
+  const url='https://hapsing.ithuan.tw/bangtsam?taibun='+encodeURIComponent(info.tailo);
+  const playAudio=au=>{
+    curAudio=au;
+    au.currentTime=0;
+    const p=au.play();
+    setVoiceStatus('🔊 台語人聲播放中（意傳媠聲）');
+    if(p&&p.catch) p.catch(()=>{
+      setVoiceStatus('📶 裝置限制自動播放或忙線，改國語輔助（可看下方台語唸法）');
+      speakZh(info.zh);
+    });
+  };
+  if(twAudioCache[url]){playAudio(twAudioCache[url]);return;}
+  if(btnEl){btnEl.classList.add('busy');btnEl.textContent='⏳';}
+  setVoiceStatus('⏳ 正在載入台語人聲（首次約 5～15 秒，可先看下方諧音唸法）…');
+  const au=new Audio(url);
+  let settled=false;
+  const restore=()=>{if(btnEl){btnEl.classList.remove('busy');btnEl.textContent='台 🔊';}};
+  const timer=setTimeout(()=>{
+    if(settled) return;
+    settled=true; restore();
+    try{au.pause();}catch(_){}
+    setVoiceStatus('📶 台語語音伺服器較忙，已改國語輔助播放（可看下方台語唸法）');
+    speakZh(info.zh);
+  },25000);
+  au.oncanplaythrough=()=>{
+    if(settled) return;
+    settled=true; clearTimeout(timer); restore();
+    twAudioCache[url]=au;
+    playAudio(au);
+  };
+  au.onended=()=>setVoiceStatus('');
+  au.onerror=()=>{
+    if(settled) return;
+    settled=true; clearTimeout(timer); restore();
+    setVoiceStatus('📶 台語語音暫時忙線，已改國語輔助播放（可看下方台語唸法）');
+    speakZh(info.zh);
+  };
+  au.load();
+}
 document.addEventListener('click',e=>{
-  const b=e.target.closest('.spk'); if(b){e.stopPropagation();speak(b.dataset.t);}
+  const zm=e.target.closest('img[data-zoom]');
+  if(zm){e.stopPropagation();openImgModal(zm.dataset.zoom);return;}
+  const sb=e.target.closest('.spk-mini,.spk');
+  if(sb){e.stopPropagation();speak(sb.dataset.t,sb.dataset.lang,sb);return;}
+  const vb=e.target.closest('button[data-vlang]');
+  if(vb){
+    S.voiceLang=vb.dataset.vlang; save();
+    updateVoiceBar();
+    renderAll();
+    if(document.getElementById('sim').classList.contains('on')) drawSim();
+  }
 });
+function updateVoiceBar(){
+  const l=voiceLang();
+  document.querySelectorAll('.voice-in button[data-vlang]').forEach(b=>b.classList.toggle('on',b.dataset.vlang===l));
+  const pi=document.getElementById('propIntroSay');
+  if(pi) pi.innerHTML=sayCardHtml('今仔日兩家坐落來參詳婚事，以新人幸福圓滿為主，咱逐項講清楚、歡喜結親家喔！','提親開場媒人話術');
+}
 
 /* ================= 時間軸 ================= */
 function engKey(){
@@ -606,6 +849,7 @@ function engOriginGuideHtml(){
       <li><b>回禮（頭尾／退大聘）</b>：「有來有往、親情長久」，退大聘象徵不貪財，回新郎全身衣物（頭尾）象徵有頭有尾、從頭到腳圓滿。</li>
       <li><b>訂婚宴壓桌禮＆不說再見</b>：訂婚宴是女方大喜慶，男方包壓桌禮補貼男方出席桌錢；離席忌說「再見」（避「再嫁」聯想），改說「多謝、祝幸福」。</li>
     </ul>
+    <div class="pic-grid">${picCardHtml('tea')}${picCardHtml('cards')}</div>
   </div>`;
 }
 function inferStepOrigin(s){
@@ -733,9 +977,9 @@ function renderFlow(k){
        </div>
        <div class="step-b">
          <div class="sec"><h4>📋 媒人要做的事</h4><ul>${s.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
-         <div class="sec"><h4>🗣️ 吉祥話</h4>${s.say.map(w=>`<div class="say"><div class="txt">${esc(w.t)}<small>${esc(w.r)}</small></div><button class="spk" data-t="${esc(w.t)}">🔊</button></div>`).join('')}</div>
+         <div class="sec"><h4>🗣️ 吉祥話</h4>${s.say.map(w=>sayCardHtml(w.t,w.r)).join('')}</div>
          ${s.note?`<div class="sec warn">💡 ${esc(s.note)}</div>`:''}
-         <details class="origin-fold"><summary>📖 習俗典故與由來（點此展開給長輩說明）</summary><p>${esc(inferStepOrigin(s))}</p></details>
+         <details class="origin-fold"><summary>📖 習俗典故與實拍圖解（點此展開給長輩說明）</summary><p>${esc(inferStepOrigin(s))}</p>${inferStepPics(s)}</details>
        </div>
      </div>`).join('')}</div>`;
 }
@@ -824,7 +1068,7 @@ function drawSim(){
   body.innerHTML=`
     <div class="time">第 ${sim.i+1} / ${n} 步　⏰ ${s.timeLabel?esc(s.timeLabel):fmt(start,s.off)}　📍${esc(s.tag)}</div>
     <h2>${esc(s.title)}</h2>
-    ${s.say.map(w=>`<div class="sim-say">「${esc(w.t)}」<small>${esc(w.r)}</small><button class="spk" data-t="${esc(w.t)}">🔊</button></div>`).join('')}
+    ${s.say.map(w=>{const inf=getSayInfo(w.t), lg=voiceLang(); return `<div class="sim-say">「${esc(lg==='zh'?inf.zh:inf.tw)}」${lg==='tw'&&inf.phon?`<span class="phon">🗣️ ${esc(inf.phon)}</span>`:''}<small>${esc(w.r)}</small><div class="spk-grp"><button type="button" class="spk-mini ${lg==='zh'?'pri':''}" data-t="${esc(w.t)}" data-lang="zh">國 🔊</button><button type="button" class="spk-mini ${lg==='tw'?'pri':''}" data-t="${esc(w.t)}" data-lang="tw">台 🔊</button></div></div>`;}).join('')}
     <div class="box"><h4>📋 媒人要做的事</h4><ul>${s.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
     ${s.note?`<div class="box"><h4>💡 小提醒</h4>${esc(s.note)}</div>`:''}
     <details class="sim-origin"><summary>📖 習俗典故（點此展開向長輩說明）</summary><p>${esc(inferStepOrigin(s))}</p></details>
@@ -1117,6 +1361,10 @@ function renderCL(){
   document.querySelectorAll('#p-prep .card[data-role]').forEach(c=>{
     c.style.display=(pf==='all'||c.dataset.role===pf)?'':'none';
   });
+  const pg=document.getElementById('prepPicGrid');
+  if(pg&&!pg.innerHTML){
+    pg.innerHTML=['fruit','chicken','fire','cards','tea'].map(picCardHtml).join('');
+  }
 }
 document.getElementById('pfilter').onclick=e=>{if(e.target.dataset.pf){pf=e.target.dataset.pf;renderCL();}};
 document.getElementById('prepSummary').addEventListener('click',e=>{
@@ -1137,7 +1385,7 @@ function renderWords(){
     if(wf!=='all'&&wf!==k) continue;
     html+=`<div class="card"><h3>${FLOWS[k].icon} ${FLOWS[k].name}</h3>`;
     FLOWS[k].steps.forEach(s=>s.say.forEach(w=>{
-      html+=`<div class="say"><div class="txt">${esc(w.t)}<small>${esc(s.title)}｜${esc(w.r)}</small></div><button class="spk" data-t="${esc(w.t)}">🔊</button></div>`;
+      html+=sayCardHtml(w.t,`${s.title}｜${w.r}`);
     }));
     html+='</div>';
   }
@@ -1199,6 +1447,7 @@ function wedMeaningHtml(){
       <li><b>② 抵達進門按發聲</b>：抵男方家進門前，若為<b>電子發聲款可按開關「咕咕叫」</b>添喜氣，隨新娘一同進屋。</li>
       <li><b>③ 進新房擺放禁忌</b>：放新房<b>床頭櫃、梳妝台或電視櫃</b>，<b>雞頭朝屋內、忌正面朝大門或窗外</b>（避免福氣飛出去）；一般擺滿 4 個月即可當居家擺飾或收納（若是祖宅臨時婚房，儀式拍照後帶回真正住處擺放即可）。</li>
     </ul>
+    <div class="pic-grid">${picCardHtml('fruit')}${picCardHtml('chicken')}${picCardHtml('fire')}</div>
     <div style="font-weight:800;color:#86198f;margin-top:6px">🏠 祖宅／老家設「臨時婚房」不住那邊、不過夜怎麼辦？</div>
     <ul>
       <li><b>娶過去後可以回自己住處嗎？</b><b>可以！</b>現代很多新人老家祖宅只用來祭祖迎娶，真正住外面新家，只要做好以下化解就不怕犯「忌空房」：</li>
@@ -1213,7 +1462,7 @@ function wedMeaningHtml(){
       <li><b>13:30～15:30 拍類婚紗／外拍</b>：趁全妝、禮服、婚攝與伴郎伴娘都在，去飯店大廳、花園、咖啡廳或公園拍類婚紗與全家福，CP 值最高！</li>
       <li><b>15:30～16:30 進宴會廳彩排補妝</b>：回新娘房補妝換造型、與主持人彩排進場與音樂，17:30 迎賓開席。</li>
     </ul>
-    <div class="say" style="margin-top:4px;font-size:.9rem"><div class="txt">「${esc(WED_MEANING_TALK)}」<small>點擊右側喇叭可由系統朗讀給兩家聽</small></div><button type="button" class="spk" data-t="${esc(WED_MEANING_TALK)}">🔊</button></div>
+    ${sayCardHtml(WED_MEANING_TALK,'點右側按鈕可選國語或台語播放','margin-top:4px;font-size:.9rem')}
   </div>`;
 }
 function renderWedGuideHtml(){
@@ -1855,7 +2104,8 @@ function renderGiftOpts(){
             <li><b>免聘金・男女平等觀點</b>：傳統僅新娘單向奉茶給男方長輩，現代容易顯得不對等；現在兩家早就熟識，<b>免聘金時並無強制要單向奉茶</b>。</li>
             <li><b>三種作法任選</b>：<b>雙向奉茶</b>（新人一起敬雙方父母最溫馨）／<b>傳統奉茶</b>（當作長輩發見面紅包的趣味互動）／<b>省略不奉茶</b>（直接寒暄、交換婚戒與合照）。</li>
           </ul>
-          <div class="say" style="margin-top:4px;font-size:.92rem"><div class="txt">「${esc(talk)}」<small>點擊右側喇叭可由系統朗讀給長輩聽</small></div><button type="button" class="spk" data-t="${esc(talk)}">🔊</button></div>
+          ${picCardHtml('tea')}
+          ${sayCardHtml(talk,'點右側按鈕可選國語或台語播放','margin-top:4px;font-size:.92rem')}
         </div>`;
       }
       if(k==='wedMeal'){
@@ -1905,7 +2155,8 @@ function renderGiftOpts(){
                 <br>② <b>委託當地信任親友或由新人親自轉交</b>（趁拜訪女方家吃飯時親手奉上）。
                 <br>③ <b>併入訂婚前見面交付</b>（事前電話跟女方父母說明即可）。</li>
             </ul>
-            <div class="say" style="margin-top:4px;font-size:.9rem"><div class="txt">「${esc(sdTalk)}」<small>點擊右側喇叭可由系統朗讀給長輩聽</small></div><button type="button" class="spk" data-t="${esc(sdTalk)}">🔊</button></div>
+            ${picCardHtml('cards')}
+            ${sayCardHtml(sdTalk,'點右側按鈕可選國語或台語播放','margin-top:4px;font-size:.9rem')}
           </div>`;
         }
       }
@@ -1940,7 +2191,8 @@ function renderGiftOpts(){
                 <br>② <b>改由新娘帶回或掛號郵寄＋新郎親自致電／視訊邀宴</b>（母舅帖亦同）。
                 <br>③ <b>無傳統迎娶／開明家庭</b>：事前告知長輩不介意即可改一般喜帖或口頭正式邀請。</li>
             </ul>
-            <div class="say" style="margin-top:4px;font-size:.9rem"><div class="txt">「${esc(invTalk)}」<small>點擊右側喇叭可由系統朗讀給長輩聽</small></div><button type="button" class="spk" data-t="${esc(invTalk)}">🔊</button></div>
+            ${picCardHtml('cards')}
+            ${sayCardHtml(invTalk,'點右側按鈕可選國語或台語播放','margin-top:4px;font-size:.9rem')}
           </div>`;
         }
       }
@@ -2328,7 +2580,7 @@ function renderGiftOut(){
      <div class="plan-grid">${PLANS.map(p=>`<button type="button" class="plan-opt ${activePlan===p.k?'on':''}" data-plan="${p.k}"><div class="pt">${esc(p.t)}${rec===p.k?'<span class="rec-tag">👍 依條件推薦</span>':''}</div><div class="pd">${esc(p.d)}</div></button>`).join('')}</div>
      <div class="plan-prev"><b>📋 即將套用到「${isSameDay?'🎎 結婚日（訂結同天）':'💍 訂婚日'}」（共 ${previewFlow.steps.length} 步）</b>：${previewFlow.steps.map((s,i)=>`${i+1}. ${esc(s.title)}`).join(' → ')}</div>
      <button class="btn" id="applyPlanBtn">${isSameDay?'✨ 依此方案開啟「🎎 結婚日（訂結同天）」完整流程':'✨ 依此方案產生並開啟「💍 訂婚日」流程'}</button>
-     ${(!isSameDayMode&&(noBanquet||(isEq&&g.set==='min')))?'<div class="say" style="margin-top:10px"><div class="txt">「既然咱不收聘金也沒有訂婚宴，如果另外一天再租禮服、請新秘化全妝，女生最辛苦又多花一筆；不如改成訂結同天省一次妝髮，或是辦一兩桌溫馨小家宴、禮服妝髮新人共同出，這樣女生美美的、兩家也上圓滿喔！」<small>媒人幫女方考量妝髮成本的貼心建議話術</small></div><button class="spk" data-t="既然咱不收聘金也沒有訂婚宴，如果另外一天再租禮服、請新秘化全妝，女生最辛苦又多花一筆；不如改成訂結同天省一次妝髮，或是辦一兩桌溫馨小家宴、禮服妝髮新人共同出，這樣女生美美的、兩家也上圓滿喔！">🔊</button></div>':''}
+     ${(!isSameDayMode&&(noBanquet||(isEq&&g.set==='min')))?sayCardHtml('既然咱不收聘金也沒有訂婚宴，如果另外一天再租禮服、請新秘化全妝，女生最辛苦又多花一筆；不如改成訂結同天省一次妝髮，或是辦一兩桌溫馨小家宴、禮服妝髮新人共同出，這樣女生美美的、兩家也上圓滿喔！','媒人幫女方考量妝髮成本的貼心建議話術','margin-top:10px'):''}
    </div>`;
 
   const teaOriginCard=`<div class="card"><h3>🍵 奉茶典故｜男女平等、沒收聘金，還要不要奉茶？</h3>
@@ -2340,7 +2592,8 @@ function renderGiftOut(){
          <br>② <b>省略不奉茶</b>：現代情侶交往多年、兩家早就熟識，開明家庭可直接省略奉茶，改為見面寒暄＋交換婚戒＋合照，完全沒問題。
          <br>③ <b>保留傳統奉茶</b>：若長輩很在意「沒奉茶不像訂婚」，事前講明這只是讓長輩開心發見面紅包（壓茶甌）的吉祥趣味互動，不代表高低地位。</li>
      </ul>
-     <div class="say"><div class="txt">「古早奉茶是因為以前媒妁之言、訂婚才頭一擺見面認親；這馬兩家攏熟似閣講好男女平等，咱改做新人做伙向雙方爸母奉甜茶表感謝，兩邊長輩攏歡喜喔！」<small>媒人說明奉茶典故與平權調整的話術</small></div><button class="spk" data-t="古早奉茶是因為以前媒妁之言、訂婚才頭一擺見面認親；這馬兩家攏熟似閣講好男女平等，咱改做新人做伙向雙方爸母奉甜茶表感謝，兩邊長輩攏歡喜喔！">🔊</button></div>
+     ${picCardHtml('tea')}
+     ${sayCardHtml('古早奉茶是因為以前媒妁之言、訂婚才頭一擺見面認親；這馬兩家攏熟似閣講好男女平等，咱改做新人做伙向雙方爸母奉甜茶表感謝，兩邊長輩攏歡喜喔！','媒人說明奉茶典故與平權調整的話術')}
    </div>`;
 
   document.getElementById('giftOut').innerHTML=`
@@ -2360,9 +2613,9 @@ function renderGiftOut(){
        <li><b>別忘記新娘禮服與新秘全妝費用</b>：若沒辦訂婚宴又另走單獨儀式，建議改<b>訂結同天</b>省一次妝髮；若保留單獨訂婚日且租禮服化全妝，費用應由<b>新人共同出或男方分攤</b>，避免女生單方吃虧。</li>
        <li><b>費用怎麼分攤最公平？</b>不收聘金時不硬性規定女方家長出錢，常見由<b>新人共同基金／兩家對等分攤／各自負擔</b>，長輩想多表心意則量力即可。</li>
      </ul>
-     <div class="say"><div class="txt">${esc(goldTalk)}<small>事前由媒人替兩家講開的溝通話術</small></div><button class="spk" data-t="${esc(goldTalk)}">🔊</button></div>
+     ${sayCardHtml(goldTalk,'事前由媒人替兩家講開的溝通話術')}
    </div>
-   <div class="card"><h3>🗣️ 媒人現場怎麼說</h3>${says.map(t=>`<div class="say"><div class="txt">${esc(t)}</div><button class="spk" data-t="${esc(t)}">🔊</button></div>`).join('')}</div>
+   <div class="card"><h3>🗣️ 媒人現場怎麼說</h3>${says.map(t=>sayCardHtml(t)).join('')}</div>
    <div class="card"><h3>⚠️ 禮儀提醒</h3><ul>${notes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
      <button class="btn gold sm" onclick="window.print()">🖨️ 列印這份清單</button></div>`;
   renderCL();
@@ -2534,7 +2787,7 @@ document.querySelector('nav').onclick=e=>{
   window.scrollTo(0,0);
 };
 
-function renderAll(){renderFlow('eng');renderFlow('wed');renderCL();renderWords();renderGift();}
+function renderAll(){updateVoiceBar();renderFlow('eng');renderFlow('wed');renderCL();renderWords();renderGift();}
 bindFlow('eng');bindFlow('wed');renderAll();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

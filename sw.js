@@ -1,6 +1,6 @@
 ﻿const PREFIX="pppchin15-";
-const CACHE="pppchin15-v3.7";
-const ASSETS=["./","./index.html","./manifest.webmanifest?v=2","./icon-192-v2.png","./icon-512-v2.png","./apple-touch-icon-v2.png"];
+const CACHE="pppchin15-v3.8";
+const ASSETS=["./","./index.html","./manifest.webmanifest?v=2","./icon-192-v2.png","./icon-512-v2.png","./apple-touch-icon-v2.png","./img/fruit-tray.jpg","./img/chicken-guide.jpg","./img/fire-tile.jpg","./img/cards-date.jpg","./img/tea-ring.jpg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
 self.addEventListener("fetch",e=>{
