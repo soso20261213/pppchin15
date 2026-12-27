@@ -331,6 +331,31 @@
   .pm-pills button.on{background:var(--red);border-color:var(--red);color:#fff}
   .pm-pills button.aud-on{background:#0f766e;border-color:#0f766e;color:#fff}
   .pm-hint{font-size:.8rem;color:var(--muted);line-height:1.45}
+  .pm-lint{border-radius:10px;padding:7px 11px;font-size:.81rem;line-height:1.5;border:1.5px solid #a7f3d0;background:#ecfdf5;color:#065f46}
+  .pm-lint.warn{border-color:#fcd34d;background:#fffbeb;color:#92400e}
+  .pm-lint.err{border-color:#fca5a5;background:#fef2f2;color:#991b1b}
+  .pm-lint summary{cursor:pointer;font-weight:800;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .pm-lint summary::-webkit-details-marker{display:none}
+  .pm-lint ul{margin:6px 0 0;padding-left:18px}
+  .pm-lint li{margin:2px 0}
+  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+  @media (min-width:680px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+  .kpi-card{border:1px solid #e5d5bc;background:#fffaf2;border-radius:9px;padding:8px 10px;break-inside:avoid}
+  .kpi-card .kl{font-size:.74rem;color:#7c5b3e;font-weight:700}
+  .kpi-card .kv{font-size:.94rem;color:#9b1c2c;font-weight:900;margin-top:2px;line-height:1.3}
+  .kpi-card .ks{font-size:.75rem;color:#6e5a4d;margin-top:2px}
+  .ps-buf{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:.72rem;font-weight:800;background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+  .ps-buf.err{background:#fee2e2;color:#991b1b;border-color:#ef4444}
+  .ps-fold{border:1px solid #e5d5bc;border-radius:8px;padding:6px 10px;margin-bottom:10px;background:#fffdf9}
+  .ps-fold summary{cursor:pointer;font-weight:800;font-size:.9rem;color:#8a1022;list-style:none;display:flex;align-items:center;justify-content:space-between}
+  .ps-fold summary::-webkit-details-marker{display:none}
+  .ps-fold summary::after{content:"▾";font-size:.85rem}
+  .ps-fold[open] summary::after{content:"▴"}
+  .ps-fold[open] summary{margin-bottom:6px;padding-bottom:4px;border-bottom:1px dashed #e7d6be}
+  .ps-empty{display:none}
+  .ws-box{margin-top:8px;padding:9px 10px;background:#f5f3ff;border:1.5px solid #d3c3fa;border-radius:10px;font-size:.86rem}
+  .ws-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px}
+  .ws-row input[type=number]{width:66px;padding:4px 7px;border:1.5px solid #c4b5fd;border-radius:8px;text-align:center;font-weight:800;background:#fff;color:var(--ink)}
   .pm-prev{flex:1;overflow:auto;padding:14px;background:#ece6dc}
   .pm-paper{background:#fff;max-width:794px;margin:0 auto;padding:22px 26px;border-radius:8px;box-shadow:0 3px 14px rgba(0,0,0,.14);color:#1f1a17;font-size:14px;line-height:1.55}
   #printSheet{display:none}
@@ -380,7 +405,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v6.0</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v6.1</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -544,10 +569,10 @@
     </div>
     <div class="pm-ctrl">
       <div class="pm-row">
-        <span class="pm-lbl">👥 列印對象：</span>
+        <span class="pm-lbl">👥 匯出視角：</span>
         <div class="pm-pills" id="pmAudience">
-          <button type="button" data-aud="couple" class="aud-on">👰🤵 給新人＆雙方家長版（精簡留重要說明）</button>
-          <button type="button" data-aud="matchmaker">🏮 媒人完整說明版（含話術・台語・典故・媒人備忘）</button>
+          <button type="button" data-aud="couple" class="aud-on">👰🤵 給新人與家長版（精簡・去草稿字眼）</button>
+          <button type="button" data-aud="matchmaker">🏮 籌備主控版／媒人說明版（含判斷・備註・待確認）</button>
         </div>
       </div>
       <div class="pm-row">
@@ -559,6 +584,7 @@
           <button type="button" data-sc="prep_only">🧧 雙方準備清單專頁</button>
         </div>
       </div>
+      <div id="pmLintBanner"></div>
       <div class="pm-hint" id="pmHint"></div>
     </div>
     <div class="pm-prev"><div class="pm-paper" id="printPreviewPaper"></div></div>
@@ -1393,6 +1419,8 @@ function buildDynamicChecklists(){
   const setMode=g.set||'6';
   const tMode=g.tea||(isEq?'both':'trad');
   const wMode=g.worship||'both', wNone=(wMode==='none'), wOne=(wMode==='one'), wBoth=(wMode==='both');
+  const wSideTxt=wOne?(g.worshipSide==='groom'?'男方祭祖':(g.worshipSide==='bride'?'女方祭祖':'待指定祭拜方')):'';
+  const retRange=`${g.cakeRetMin||2}～${g.cakeRetMax||6} 盒`;
   const noBanquet=(isSameDay||g.banquet==='no');
   const tblAmt=Math.max(0,Math.round(Number(g.tableGift)||0));
   const wedMeal=g.wedMeal||'noon';
@@ -1416,7 +1444,7 @@ function buildDynamicChecklists(){
   eng.push(['sched', isSameDay?'訂結同天流程表＋吉時表（上午文定控制在 45 分鐘內銜接迎娶）':'訂婚日流程表＋吉時表']);
   eng.push(['envelopes', '備用空白紅包袋（多備數個以防臨時加包）']);
   if(isRent) eng.push(['rent_chk', '租借金飾件數清點單（提醒拍完照立刻核對裝盒、避免誤收）']);
-  if(!wNone) eng.push(['cake_ret', wOne?'喜餅退禮提醒紙條（單方祭拜必留：拜完退回 2～6 盒雙數喜餅）':'祭祖退餅提醒紙條（拜完退回雙數喜餅與部分香炮燭）']);
+  if(!wNone) eng.push(['cake_ret', wOne?`喜餅退禮提醒紙條（單方祭拜：${wSideTxt}，拜完退回 ${retRange}雙數喜餅）`:'祭祖退餅提醒紙條（拜完退回雙數喜餅與部分香炮燭）']);
   eng.push(['kit', '手機充飽電＋行動電源、筆、面紙、雙方聯絡電話']);
 
   // 2. 結婚日：媒人準備
@@ -1452,7 +1480,7 @@ function buildDynamicChecklists(){
     gEng.push(['gold_rent', '租借金飾組（向銀樓租借並備妥點交清冊，僅儀式拍照用、拍完歸還）']);
   }
   if(hasRing) gEng.push(['ring', '給女方的交換婚戒／對戒（含戒盒，新人留戴不退回）']);
-  gEng.push(['cake', `喜餅（男方負擔，約 ${cInfo.l}，盒數取雙數${!wNone?'，並預留 2～6 盒配合祭祖退禮':''}）`]);
+  gEng.push(['cake', `喜餅（男方負擔，約 ${cInfo.l}，盒數取雙數${!wNone?`，並預留 ${retRange}配合祭祖退禮`:''}）`]);
   if(setMode==='6') gEng.push(['set6', '傳統六禮（禮香炮燭、四色糖、喜餅、金飾、頭尾禮等，備妥雙份禮單）']);
   else if(setMode==='12') gEng.push(['set12', '傳統十二禮（六禮再加紅酒、麵線、糯米、罐頭等，備妥雙份禮單）']);
   else if(setMode==='s'&&!wNone) gEng.push(['sets', '簡化禮香炮燭（配合祭祖使用，免備其餘繁複六禮）']);
@@ -1475,7 +1503,7 @@ function buildDynamicChecklists(){
   if(hasRing) bEng.push(['ring', '給男方的交換婚戒／對戒（含戒盒）']);
   if(!isEq&&(hasRing||hasGold||isRent)) bEng.push(['chair', '客廳中央高椅與小矮凳（戴戒指／戴金飾時新娘面朝外坐用）']);
   if(isRent) bEng.push(['rent_keep', '指定專人（伴娘或家人）保管租借金飾盒，拍完照立刻清點件數歸還銀樓']);
-  if(!wNone) bEng.push(['worship', '祭祖供品與香燭（向祖先稟告婚事）'+(wOne?'，並備妥 2～6 盒雙數喜餅做「喜餅退禮」':'，並預留雙數喜餅與部分香炮燭退回男方祭祖')]);
+  if(!wNone) bEng.push(['worship', '祭祖供品與香燭（向祖先稟告婚事）'+(wOne?`，並備妥 ${retRange}雙數喜餅做「喜餅退禮」（${wSideTxt}）`:'，並預留雙數喜餅與部分香炮燭退回男方祭祖')]);
   if(!isEq){
     if(!sp.simpleWear) bEng.push(['wear', '回禮新郎「頭尾禮」（常態 6 樣：帽子／領帶、西裝襯衫、西裝褲、皮帶、皮夾、皮鞋，依協議增減）']);
     else bEng.push(['wear_s', '頭尾禮紅包（紅包袋封面寫「頭尾禮」，與男方包相同雙數金額互贈最公平；或雙方互免各自買）']);
@@ -1551,7 +1579,7 @@ function buildDynamicChecklists(){
   ask.push(['pin_gold', isEq
     ?`確認「免聘金・男女平等」共識（喜餅男方出約 ${cInfo.l}${isRent?'、租借金飾清點歸還專人':(hasGold?(g.goldReturn?`、${goldName}與金飾回禮對等作法`:`、送${goldName}免回金飾`):'、雙方免金飾')}${sp.simpleWear?'、頭尾禮互免':'、頭尾禮保留協議'}${sp.noDowry?'、免傳統嫁妝':''}）`
     :`聘金（${ps.detail}）、${isRent?'租借金飾歸還專人':(hasGold?`${goldName}${g.goldReturn?'與回禮二金預算':'（免回金飾）'}與頭尾內容`:'交換婚戒與頭尾內容')}`]);
-  ask.push(['tea_w', `訂婚細節：${tMode==='both'?'雙向奉茶對象':(tMode==='trad'?'傳統奉茶喝茶人數與壓茶甌':'確認省略奉茶')}、${wOne?'單方祭祖喜餅退禮盒數（2～6 盒雙數）':(wBoth?'雙方祭祖與退餅盒數':'確認免祭祖改長輩祝福')}`]);
+  ask.push(['tea_w', `訂婚細節：${tMode==='both'?'雙向奉茶對象':(tMode==='trad'?'傳統奉茶喝茶人數與壓茶甌':'確認省略奉茶')}、${wOne?`單方祭祖（${wSideTxt}）喜餅退禮盒數（${retRange}雙數）`:(wBoth?'雙方祭祖與退餅盒數':'確認免祭祖改長輩祝福')}`]);
   ask.push(['cars', `人數與禮車確認：訂婚到場男方 ${ec.groom.val} 人、女方 ${ec.bride.val} 人${tMode==='none'?'':`、奉茶 ${ec.tea.val} 人`}；結婚禮車 ${ec.car.val} 台（${ec.carPlan}，確認不結彩工作車與座位安排）`]);
   ask.push(['helpers', '伴郎、伴娘與花童人數，以及各份紅包由男方、女方或新人統一準備（事前貼標籤分裝）']);
   const activeWedNames=WED_OPTS.filter(o=>o.k==='tempRoom'?!!wo.tempRoom:wo[o.k]!==false).map(o=>o.t.replace(/^[^\s]+\s/,''));
@@ -2443,6 +2471,9 @@ function giftState(){
   if(!['c1','c2','c3','c4'].includes(S.gift.cakeAmt)) S.gift.cakeAmt='c2';
   if(!S.gift.tea) S.gift.tea=(S.gift.pin==='none')?'both':'trad';
   S.gift.worship=S.gift.worship||'both';
+  if(!['','groom','bride'].includes(S.gift.worshipSide)) S.gift.worshipSide='';
+  if(S.gift.cakeRetMin===undefined||S.gift.cakeRetMin===null) S.gift.cakeRetMin=2;
+  if(S.gift.cakeRetMax===undefined||S.gift.cakeRetMax===null) S.gift.cakeRetMax=6;
   if(!S.gift.banquet){S.gift.banquet=(S.gift.sp&&S.gift.sp.noBanquet)?'no':'yes';}
   if(S.gift.tableGift===undefined||S.gift.tableGift===null) S.gift.tableGift=36000;
   S.gift.wedMeal=S.gift.wedMeal||'noon';
@@ -2619,6 +2650,30 @@ function renderGiftOpts(){
           </ul>
         </div>`;
       }
+      if(k==='worship'&&g.worship==='one'){
+        const ws=g.worshipSide||'';
+        const cMin=(g.cakeRetMin===undefined||g.cakeRetMin===null)?2:Number(g.cakeRetMin);
+        const cMax=(g.cakeRetMax===undefined||g.cakeRetMax===null)?6:Number(g.cakeRetMax);
+        const wsOk=(ws==='groom'||ws==='bride');
+        const rangeOk=(cMin>=2&&cMax>=cMin&&cMin%2===0&&cMax%2===0);
+        extra=`<div class="ws-box">
+          <div style="font-weight:800;color:#5b21b6">🕯️ 單方祭祖必填（匯出一致性檢查項目）</div>
+          <div class="ws-row">
+            <span>祭拜方：</span>
+            <button type="button" class="btn sm ${ws==='groom'?'':'ghost'}" data-wside="groom">🤵 男方祭祖</button>
+            <button type="button" class="btn sm ${ws==='bride'?'':'ghost'}" data-wside="bride">👰 女方祭祖</button>
+            ${!wsOk?'<span style="color:#b91c1c;font-weight:800;font-size:.8rem">⚠ 待指定祭拜方</span>':''}
+          </div>
+          <div class="ws-row">
+            <span>退餅盒數區間（雙數）：</span>
+            <input type="number" id="cakeRetMinInp" min="2" max="24" step="2" value="${cMin}">
+            <span>～</span>
+            <input type="number" id="cakeRetMaxInp" min="2" max="24" step="2" value="${cMax}">
+            <span>盒</span>
+            ${!rangeOk?'<span style="color:#b91c1c;font-weight:800;font-size:.8rem">⚠ 請填有效雙數（如 2～6）</span>':''}
+          </div>
+        </div>`;
+      }
       if(k==='banquet'&&g.banquet==='yes'&&g.dayMode!=='sameDay'){
         const cur=Number(g.tableGift)||0;
         const quick=[16000,26000,36000,60000];
@@ -2788,6 +2843,8 @@ function renderGiftOut(){
   const highCake=(g.cakeAmt==='c3'||g.cakeAmt==='c4');
   const wMode=g.worship||'both';
   const wOne=(wMode==='one'), wBoth=(wMode==='both'), wNone=(wMode==='none');
+  const wSideTxt=wOne?(g.worshipSide==='groom'?'男方祭祖':(g.worshipSide==='bride'?'女方祭祖':'待指定祭拜方')):'';
+  const retRange=`${g.cakeRetMin||2}～${g.cakeRetMax||6} 盒`;
   const needCakeReturn=(wOne||wBoth);
   const highPin=ps.highPin;
   const highGold=(['3','4','5'].includes(g.gold)&&(g.goldAmt==='g2'||g.goldAmt==='g3'));
@@ -2854,7 +2911,7 @@ function renderGiftOut(){
   }
 
   if(wOne){
-    budgetJudges.push(`<b>喜餅判斷（男方出約 ${esc(cInfo.l)}＋單一方有祭拜）</b>：喜餅由男方負擔；因單一方要祭拜祖先稟告婚事，儀式務必保留<b>喜餅退禮動作</b>（擺雙數盒拜完後，退回 <b>2～6 盒雙數</b> 給另一方帶回分享福氣）。`);
+    budgetJudges.push(`<b>喜餅判斷（男方出約 ${esc(cInfo.l)}＋單一方有祭拜：${esc(wSideTxt)}）</b>：喜餅由男方負擔；因單一方要祭拜祖先稟告婚事，儀式保留<b>喜餅退禮動作</b>（擺雙數盒拜完後，退回 <b>${esc(retRange)}雙數</b> 給另一方帶回分享福氣）。`);
   }else if(highCake){
     budgetJudges.push(`<b>喜餅判斷（男方出約 ${esc(cInfo.l)}，盒數較多）</b>：依習俗喜餅由男方負擔；建議事前確認盒數上限或實報實銷，${wNone?'雙方免祭拜時免刻意退餅，收下分送親友即可':'退回男方祭祖的喜餅取雙數 <b>6～12 盒</b>即可，不必硬退一半以免搬運負擔太大'}。`);
   }else{
@@ -2882,8 +2939,8 @@ function renderGiftOut(){
       const cakeLabel=`喜餅（男方出・約 ${cInfo.l}）`;
       const cakeSub='依習俗由男方負擔，分送女方親友報喜';
       if(wOne){
-        rows+=`<tr><td><b>${esc(cakeLabel)}</b><div class="mean">${esc(cakeSub)}</div></td><td>${pill('half','單一方有祭拜 → 需保留喜餅退禮動作：擺雙數盒祭祖後，退回 2～6 盒（雙數）給另一方帶回分享福氣，不空盒')}</td></tr>`;
-        retItems.push('喜餅（2～6 盒雙數退禮）');
+        rows+=`<tr><td><b>${esc(cakeLabel)}</b><div class="mean">${esc(cakeSub)}</div></td><td>${pill('half',`單一方有祭拜（${wSideTxt}）→ 保留喜餅退禮：擺雙數盒祭祖後，退回 ${retRange}（雙數）給另一方帶回分享福氣`)}</td></tr>`;
+        retItems.push(`喜餅（${retRange}雙數退禮）`);
         return;
       }
       if(wNone){
@@ -2916,7 +2973,7 @@ function renderGiftOut(){
   if(wNone&&g.set==='min'){
     rows+=`<tr><td><b>祭祖儀式</b><div class="mean">雙方皆不祭拜祖先</div></td><td>${pill('custom','省略祭祖與香炮燭，改向雙方父母致謝合照')}</td></tr>`;
   }else if(wOne&&g.set==='min'){
-    rows+=`<tr><td><b>祭祖儀式（單一方）</b><div class="mean">僅一方需拜祖先稟告婚事</div></td><td>${pill('half','由有祭拜方備簡單香燭，並記得保留「喜餅退禮（2～6 盒雙數）」給另一方')}</td></tr>`;
+    rows+=`<tr><td><b>祭祖儀式（${esc(wSideTxt)}）</b><div class="mean">僅一方需拜祖先稟告婚事</div></td><td>${pill('half',`由有祭拜方備簡單香燭，並保留「喜餅退禮（${retRange}雙數）」給另一方`)}</td></tr>`;
   }else if(wBoth&&g.set==='min'){
     rows+=`<tr><td><b>祭祖儀式（雙方）</b><div class="mean">兩家皆需拜祖先稟告</div></td><td>${pill('half','各自備香燭祭祖，並保留雙數喜餅（2～6 盒）讓雙方皆有喜餅拜祖先')}</td></tr>`;
   }
@@ -3225,6 +3282,11 @@ document.getElementById('giftOpts').addEventListener('click',e=>{
     inviteTipOpen=!inviteTipOpen;
     renderGiftOpts();return;
   }
+  const wsBtn=e.target.closest('button[data-wside]');
+  if(wsBtn){
+    giftState().worshipSide=wsBtn.dataset.wside;
+    save();renderGift();renderFlow('eng');renderFlow('wed');return;
+  }
   const tsp=e.target.closest('button[data-toggle-sp]');
   if(tsp){
     const g=giftState(), sk=tsp.dataset.toggleSp;
@@ -3337,6 +3399,13 @@ document.getElementById('giftOpts').addEventListener('input',e=>{
     const fld=e.target.dataset.cnt, v=Math.max(0,Math.min(99,Math.round(Number(e.target.value)||0))), g=giftState();
     g[fld]=v;
     refreshCntUi(g);
+    save();renderGiftOut();renderFlow('eng');renderFlow('wed');return;
+  }
+  if(e.target.id==='cakeRetMinInp'||e.target.id==='cakeRetMaxInp'){
+    const g=giftState();
+    const v=Math.max(0,Math.min(48,Math.round(Number(e.target.value)||0)));
+    if(e.target.id==='cakeRetMinInp') g.cakeRetMin=v;
+    else g.cakeRetMax=v;
     save();renderGiftOut();renderFlow('eng');renderFlow('wed');return;
   }
   if(e.target.id==='bigPinInp'){
@@ -3494,10 +3563,78 @@ document.getElementById('importDbInp').onchange=e=>{
   rd.readAsText(file);
 };
 
-/* ================= 列印中心（給新人精簡版／媒人完整說明版） ================= */
+/* ================= 匯出架構：單一設定來源・用詞清洗・Lint・分視角渲染 ================= */
 let LAST_GIFT_DATA=null;
+const EXPORT_SCHEMA_VER=2;
 const printCfg={scope:'all_summary',audience:'couple'};
 
+// 集中式匯出用詞替換與去算計化規範表
+const EXPORT_TEXT_REPLACEMENTS=[
+  // 錯別字與標點正規化
+  [/餐聽/g,'餐廳'],
+  [/撥放/g,'播放'],
+  [/，，+/g,'，'],
+  [/；；+/g,'；'],
+  [/。+/g,'。'],
+  [/([^a-zA-Z0-9\s:/]):\s*/g,'$1：'],
+  // 去算計化／中性尊重禮俗表述
+  [/互免／各自買／改紅包/g,'雙方協調從簡或以紅包代替'],
+  [/不比金額大小/g,'依心意自由安排，不設金額壓力'],
+  [/不比金額/g,'依心意安排，無金額壓力'],
+  [/兩家都不吃虧|雙方都不吃虧|誰都不吃虧|都不吃虧/g,'雙方預算對等、輕鬆圓滿'],
+  [/不吃虧/g,'對等圓滿'],
+  [/倒貼/g,'額外負擔'],
+  [/不被吃死死|怕被吃死死|吃得死死的/g,'增添現場趣味互動'],
+  [/低姿態嫁進夫家伺候人|低姿態/g,'傳統單向禮儀'],
+  [/退回才算有來有往|有來有往才安心/g,'保留雙數回禮分享喜氣與祝福'],
+  [/破費/g,'增加預算負擔'],
+  [/傷感情/g,'產生溝通落差'],
+  [/防沖胎神/g,'依習俗照顧孕期安全'],
+  [/硬買/g,'勉強準備'],
+  [/硬走/g,'刻意安排'],
+  [/硬退/g,'額外退回'],
+  [/硬湊/g,'刻意湊足'],
+  [/免另花錢/g,'節省重複籌備成本'],
+  [/省一次妝髮/g,'可合併妝髮安排'],
+  [/不用破費/g,'無須額外負擔']
+];
+function sanitizeExportText(str,audience){
+  let s=String(str==null?'':str);
+  for(const [re,rep] of EXPORT_TEXT_REPLACEMENTS){
+    s=s.replace(re,rep);
+  }
+  if(audience==='couple'){
+    s=s
+      .replace(/（尚未決定，暫不準備）/g,'（目前不準備）')
+      .replace(/（?暫當作不準備）?/g,'（目前不準備）')
+      .replace(/尚未決定，暫不準備/g,'目前不準備')
+      .replace(/（目前不準備）/g,'')
+      .replace(/尚未決定/g,'暫未規劃')
+      .replace(/^判斷：|^系統初步判斷：?/,'')
+      .replace(/（草稿）/g,'')
+      .trim();
+    // 消除「互免」與「不比金額」同句並存的尷尬
+    if(/互免/.test(s)&&/無金額壓力|不設金額壓力/.test(s)){
+      s=s.replace(/，?依心意[^。；）)]*(?:無金額壓力|不設金額壓力)/g,'');
+    }
+  }
+  return s;
+}
+function cleanEventTitle(raw,couple){
+  let t=String(raw||'').trim();
+  // 移除內部預設／後台標籤字眼
+  t=t
+    .replace(/[（(]\s*目前設定\s*[）)]/g,'')
+    .replace(/^預設(喜事|案件)\s*$/g,'')
+    .replace(/^預設(喜事|案件)\s*/g,'')
+    .replace(/^未命名(喜事|案件)\s*$/g,'')
+    .replace(/^新?(喜事|案件)\s*#\d+\s*$/g,'')
+    .replace(/\s+/g,' ')
+    .trim();
+  const hasPair=couple&&(couple.groom||couple.bride);
+  if(!t) return hasPair?`${couple.groom||'新郎'}＆${couple.bride||'新娘'} 婚禮籌備`:'婚禮籌備計畫';
+  return t;
+}
 function isMatchmakerOnlyTodo(t){
   return /^(媒人要記住|媒人在旁|媒人通常坐|媒人提醒大家|媒人記錄|媒人主動說明|媒人協助|媒人先跟|媒人先確認|媒人帶頭向|媒人陪同|確認好命婆與媒人)/.test(t.trim())
     || /媒人稱謂|媒人備忘|說吉祥話/.test(t);
@@ -3519,123 +3656,460 @@ function coupleStepNote(s){
   if(/^(媒人要記住|媒人需|媒人可先|媒人負責|新娘奉茶時媒人要提醒)/.test(n)) return '';
   return n;
 }
-function renderPrintCaseMeta(c,isMM){
-  const parts=[];
-  if(c.groom||c.bride) parts.push(`<b>新人</b>：${esc(c.groom||'—')} ＆ ${esc(c.bride||'—')}`);
-  if(c.groomParents) parts.push(`<b>男方主婚人</b>：${esc(c.groomParents)}`);
-  if(c.brideParents) parts.push(`<b>女方主婚人</b>：${esc(c.brideParents)}`);
-  if(c.engDate) parts.push(`<b>訂婚日</b>：${esc(c.engDate)}`);
-  if(c.wedDate) parts.push(`<b>結婚日</b>：${esc(c.wedDate)}`);
+function isAttireMakeupText(t){
+  return /(妝髮|新秘|全妝|禮服.{0,8}妝|輕洋裝|平底鞋|輕便便服)/.test(String(t||''));
+}
+function buildStructuredFlow(fk,title){
+  const F=getFlow(fk), start=S.start[fk]||F.defStart;
+  const timedOffsets=[];
+  let prevOff=null;
+  const steps=F.steps.map((s,idx)=>{
+    const isNumeric=(!s.timeLabel&&typeof s.off==='number'&&isFinite(s.off));
+    const timeTxt=s.timeLabel?s.timeLabel:fmt(start,s.off);
+    let bufferFlag='';
+    let bufferMsg='';
+    let gapMin=null;
+    if(isNumeric){
+      timedOffsets.push(s.off);
+      if(prevOff!==null){
+        gapMin=s.off-prevOff;
+        if(gapMin<0){
+          bufferFlag='order';
+          bufferMsg=`時段早於前一步（${gapMin} 分），建議確認順序`;
+        }else if(gapMin<10){
+          bufferFlag='tight';
+          bufferMsg=`與前一步僅間隔 ${gapMin} 分，建議預留緩衝`;
+        }
+      }
+      prevOff=s.off;
+    }
+    return {
+      stepId:`${fk}_${idx}_${String(s.title||'').slice(0,8)}`,
+      idx,
+      time:timeTxt,
+      timeLabel:s.timeLabel||'',
+      off:isNumeric?s.off:null,
+      gapMin,
+      bufferFlag,
+      bufferMsg,
+      title:s.title||'',
+      tag:s.tag||'',
+      isPreStep:!!s.isPreStep,
+      todo:Array.isArray(s.todo)?s.todo.slice():[],
+      note:s.note||'',
+      say:Array.isArray(s.say)?s.say.slice():[],
+      origin:inferStepOrigin(s)
+    };
+  });
+  const startTime=timedOffsets.length?fmt(start,Math.min(...timedOffsets)):start;
+  const endTime=timedOffsets.length?fmt(start,Math.max(...timedOffsets)):start;
+  return {
+    key:fk,
+    title,
+    defStart:start,
+    startTime,
+    endTime,
+    stepCount:steps.length,
+    steps
+  };
+}
+
+// 1. 單一設定來源（State -> Structured Export Config）
+function buildExportConfig(){
+  if(!LAST_GIFT_DATA) renderGiftOut();
+  const c=curCase(), g=giftState(), sp=g.sp||{}, wo=g.wedOpts||{};
+  const d=LAST_GIFT_DATA;
+  const isSame=(g.dayMode==='sameDay');
+  const isEq=(g.pin==='none');
+  const isRent=(g.gold==='rent');
+  const hasGold=['3','4','5'].includes(g.gold);
+  const tMode=g.tea||(isEq?'both':'trad');
+  const wMode=g.worship||'both';
+  const wSide=g.worshipSide||'';
+  const cMin=(g.cakeRetMin===undefined||g.cakeRetMin===null)?2:Number(g.cakeRetMin);
+  const cMax=(g.cakeRetMax===undefined||g.cakeRetMax===null)?6:Number(g.cakeRetMax);
+  const ec=evalCounts(g);
+  const cInfo=AMT_INFO[g.cakeAmt]||AMT_INFO.c2;
+  const gInfo=AMT_INFO[g.goldAmt]||AMT_INFO.g2;
+  const couple={
+    groom:(c.groom||'').trim(),
+    bride:(c.bride||'').trim(),
+    groomParents:(c.groomParents||'').trim(),
+    brideParents:(c.brideParents||'').trim(),
+    groomPhone:(c.groomPhone||'').trim(),
+    bridePhone:(c.bridePhone||'').trim(),
+    groomAddr:(c.groomAddr||'').trim(),
+    brideAddr:(c.brideAddr||'').trim(),
+    venueAddr:(c.venueAddr||'').trim(),
+    engDate:(c.engDate||'').trim(),
+    wedDate:(c.wedDate||'').trim(),
+    memo:(c.memo||'').trim()
+  };
+  const rawTitle=caseDisplayTitle(c);
+  const title=cleanEventTitle(rawTitle,couple);
+
+  // 結構化流程（單一來源，含動態步數、起訖時間與間距旗標）
+  const engFlow=isSame
+    ?buildStructuredFlow('wed_sameday','訂結同天流程（上午文定＋迎娶喜宴）')
+    :buildStructuredFlow(engKey(),'訂婚日流程');
+  const wedFlow=isSame?null:buildStructuredFlow(wedKey(),'結婚日流程');
+
+  // 結構化核對清單（每項以穩定 semantic itemId 綁定，不依賴陣列索引）
+  const dyn=buildDynamicChecklists();
+  const engPrefix=isSame?'上午文定':'訂婚日';
+  const roleMeta={
+    'cl-groom-eng':{role:'groom',title:`🤵 ${engPrefix} 男方準備`},
+    'cl-bride-eng':{role:'bride',title:`👰 ${engPrefix} 女方準備`},
+    'cl-groom-wed':{role:'groom',title:'🤵 結婚日 男方準備'},
+    'cl-bride-wed':{role:'bride',title:'👰 結婚日 女方準備'},
+    'cl-ask':{role:'ask',title:'📞 事前雙方確認'},
+    'cl-eng':{role:'mm',title:`💍 ${engPrefix} 媒人攜帶`},
+    'cl-wed':{role:'mm',title:'🎎 結婚日 媒人攜帶'}
+  };
+  const order=['cl-groom-eng','cl-bride-eng','cl-groom-wed','cl-bride-wed','cl-ask','cl-eng','cl-wed'];
+  const checklists=order.map(gid=>{
+    const meta=roleMeta[gid];
+    const items=(dyn.lists[gid]||[]).map(([semKey,text])=>({
+      itemId:`${gid}_${semKey}`,
+      text:String(text||'')
+    }));
+    return {groupId:gid,role:meta.role,title:meta.title,items};
+  }).filter(grp=>grp.items.length>0);
+
+  // 妝髮／服裝提醒收斂至單一總則區塊
+  const attireMakeup=[];
+  if(isSame){
+    attireMakeup.push('訂結同天：禮服、妝髮與攝影集中於同日完成，上午文定建議預留 20～30 分鐘換裝銜接迎娶。');
+  }else if(g.banquet==='no'){
+    attireMakeup.push('訂婚日無宴客：可視舒適度選擇輕便洋裝或簡約禮服；若另安排租禮服與全妝，建議事前確認費用分攤與時程安排。');
+  }else{
+    attireMakeup.push('訂婚日含宴客：請與新秘確認到府開妝時間，預留充裕完妝緩衝以配合吉時開場。');
+  }
+  if((g.wedMeal||'noon')==='eve'){
+    attireMakeup.push('晚宴下午空檔：建議多備一套輕便衣物與平底鞋，儀式後可稍作休息並補妝再進宴會廳彩排。');
+  }
+  if(wo.tempRoom){
+    attireMakeup.push('臨時婚房準備：夫妻各多備一套整潔衣物放置於臨時新床，完成儀式後即可安心返回實際住處。');
+  }
+
+  return {
+    schemaVersion:EXPORT_SCHEMA_VER,
+    eventId:String(c.id||'default_event'),
+    rawTitle,
+    title,
+    couple,
+    conditions:{
+      dayMode:g.dayMode,isSameDay:isSame,
+      pin:g.pin,pinSummary:d.ps.detail,bigPin:d.ps.big,smallPin:d.ps.small,
+      gold:g.gold,goldName:d.goldName,goldReturn:!!g.goldReturn,goldLabel:isRent?'租借金飾':(hasGold?`${d.goldName}（約 ${gInfo.l}）`:(g.gold==='0'?'不準備金飾':'暫未規劃')),
+      isRent,hasGold,ring:g.ring,hasRing:d.hasRing,
+      cakeAmt:g.cakeAmt,cakeLabel:`約 ${cInfo.l}（男方準備）`,
+      set:g.set,setName:d.setName,
+      tea:tMode,teaLabel:tMode==='both'?'雙向奉茶':(tMode==='none'?'省略奉茶':'傳統奉茶'),
+      worship:wMode,worshipSide:wSide,
+      worshipSideLabel:wSide==='groom'?'男方祭祖':(wSide==='bride'?'女方祭祖':''),
+      cakeRetMin:cMin,cakeRetMax:cMax,
+      banquet:g.banquet,hasEngBanquet:!d.noBanquet,tableGift:d.tblAmt,
+      wedMeal:g.wedMeal||'noon',
+      wedMealLabel:({noon:'午宴',eve:'晚宴（含下午空檔）',none:'不辦大喜宴'})[g.wedMeal||'noon']||'午宴',
+      sendDate:g.sendDate||'yes',inviteCard:g.inviteCard||'yes',
+      engGroomCnt:ec.groom.val,engBrideCnt:ec.bride.val,teaCnt:ec.tea.val,wedCarCnt:ec.car.val,
+      carPlan:ec.carPlan,carTone:ec.car.tone,
+      wedOpts:Object.assign({},wo),sp:Object.assign({},sp),
+      estMin:d.estMin,estMax:d.estMax,tags:d.tags
+    },
+    flows:{eng:engFlow,wed:wedFlow},
+    gift:{
+      col1Title:d.col1Title,col2Title:d.col2Title,
+      rowsHtml:d.rows,back:d.back.slice(),
+      budgetJudges:d.budgetJudges.slice(),
+      conflicts:d.conflicts.slice(),
+      notes:d.notes.slice(),
+      says:d.says.slice(),
+      chipList:d.chipList.slice()
+    },
+    checklists,
+    generalRules:{attireMakeup}
+  };
+}
+
+// 2. 匯出一致性檢查（Lint）與衝突模板自動過濾
+function lintExportConfig(cfg){
+  const errors=[], warnings=[], infos=[];
+  let filteredCount=0;
+  const cd=cfg.conditions, sp=cd.sp||{};
+
+  // 強制檢查：單方祭祖必須指定祭拜方與退餅盒數區間
+  if(cd.worship==='one'){
+    if(!cd.worshipSide){
+      errors.push('已選「僅單一方祭祖」，請至「🤝 提親」第 ⑧ 題指定祭拜方（男方或女方）。');
+    }
+    if(cd.cakeRetMin<2||cd.cakeRetMax<cd.cakeRetMin||cd.cakeRetMin%2!==0||cd.cakeRetMax%2!==0){
+      errors.push(`單方祭祖退餅盒數區間（目前 ${cd.cakeRetMin}～${cd.cakeRetMax} 盒）需為有效雙數且最小值 ≤ 最大值（例：2～6 盒）。`);
+    }
+  }
+
+  // 衝突模板自動過濾／收合
+  const shouldDropNote=(txt)=>{
+    const t=String(txt||'');
+    if((!cd.hasGold||cd.isRent)&&/(回禮二金|回買男方金項鍊|金飾互贈)/.test(t)) return true;
+    if(cd.pin==='none'&&sp.noDowry&&/(傳統嫁妝|壓箱行李|大聘退回前)/.test(t)) return true;
+    if(cd.tea==='none'&&/(奉茶|壓茶甌)/.test(t)) return true;
+    if(cd.isSameDay&&/(無訂婚宴時，事前|有訂婚宴時，壓桌禮)/.test(t)) return true;
+    if(isAttireMakeupText(t)) return true; // 收斂至單一妝髮服裝總則
+    return false;
+  };
+  const cleanNotes=cfg.gift.notes.filter(n=>{
+    if(shouldDropNote(n)){filteredCount++;return false;}
+    return true;
+  });
+  const cleanConflicts=cfg.gift.conflicts.filter(c=>{
+    if((!cd.hasGold||cd.isRent)&&/收金回禮/.test(c)){filteredCount++;return false;}
+    if(cd.pin==='none'&&sp.noDowry&&/嫁妝/.test(c)&&!/聘嫁兩免/.test(c)){filteredCount++;return false;}
+    return true;
+  });
+  if(filteredCount>0){
+    infos.push(`已自動過濾／收合 ${filteredCount} 則與目前條件衝突或重複的備註（含妝髮／服裝總則收斂）。`);
+  }
+
+  // 禮車車數檢查
+  if(cd.carTone==='warn'){
+    warnings.push(`結婚禮車設定為 ${cd.wedCarCnt} 台（非吉利雙數或為 4），建議採用「${cd.carPlan}」。`);
+  }
+
+  // 動態流程間距與順序檢查
+  const timingIssues=[];
+  [cfg.flows.eng,cfg.flows.wed].filter(Boolean).forEach(fl=>{
+    fl.steps.forEach(st=>{
+      if(st.bufferFlag==='order'){
+        const m=`「${fl.title}」第 ${st.idx+1} 步（${st.time} ${st.title}）：${st.bufferMsg}`;
+        warnings.push(m); timingIssues.push(m);
+      }else if(st.bufferFlag==='tight'){
+        const m=`「${fl.title}」第 ${st.idx+1} 步（${st.time} ${st.title}）：${st.bufferMsg}`;
+        warnings.push(m); timingIssues.push(m);
+      }
+    });
+  });
+
+  return {
+    errors,warnings,infos,filteredCount,timingIssues,
+    cleanGiftNotes:cleanNotes,cleanGiftConflicts:cleanConflicts,
+    isOk:(errors.length===0&&warnings.length===0)
+  };
+}
+
+// 3. 共用視覺區塊渲染器（KPI 總覽、基本資料、表格、流程、核對表）
+function renderCaseMetaHtml(cfg,isMM){
+  const c=cfg.couple;
+  const row1=[];
+  if(c.groom||c.bride) row1.push(`<b>新人</b>：${esc(c.groom||'—')} ＆ ${esc(c.bride||'—')}`);
+  if(c.groomParents) row1.push(`<b>男方主婚人</b>：${esc(c.groomParents)}`);
+  if(c.brideParents) row1.push(`<b>女方主婚人</b>：${esc(c.brideParents)}`);
+  if(c.engDate) row1.push(`<b>訂婚日</b>：${esc(c.engDate)}`);
+  if(c.wedDate) row1.push(`<b>結婚日</b>：${esc(c.wedDate)}`);
   const lines=[];
-  if(parts.length) lines.push(`<div>${parts.join('　｜　')}</div>`);
+  if(row1.length) lines.push(`<div>${row1.join('　｜　')}</div>`);
   if(c.groomPhone||c.bridePhone){
     lines.push(`<div>${c.groomPhone?`<b>男方聯絡</b>：${esc(c.groomPhone)}`:''}${c.groomPhone&&c.bridePhone?'　｜　':''}${c.bridePhone?`<b>女方聯絡</b>：${esc(c.bridePhone)}`:''}</div>`);
   }
-  if(c.groomAddr) lines.push(`<div><b>男方家地址</b>：${esc(c.groomAddr)}</div>`);
-  if(c.brideAddr) lines.push(`<div><b>女方家地址</b>：${esc(c.brideAddr)}</div>`);
-  if(c.venueAddr) lines.push(`<div><b>喜宴／餐廳地址</b>：${esc(c.venueAddr)}</div>`);
-  if(isMM&&c.memo) lines.push(`<div><b>📝 媒人備忘</b>：${esc(c.memo)}</div>`);
+  if(c.groomAddr) lines.push(`<div><b>男方家地址</b>：${esc(sanitizeExportText(c.groomAddr,'couple'))}</div>`);
+  if(c.brideAddr) lines.push(`<div><b>女方家地址</b>：${esc(sanitizeExportText(c.brideAddr,'couple'))}</div>`);
+  if(c.venueAddr) lines.push(`<div><b>喜宴／餐廳地址</b>：${esc(sanitizeExportText(c.venueAddr,'couple'))}</div>`);
+  if(isMM&&c.memo) lines.push(`<div><b>📝 籌備主控備忘</b>：${esc(c.memo)}</div>`);
   if(!lines.length) return '';
   return `<div class="ps-meta">${lines.join('')}</div>`;
 }
-function renderPrintFlowTable(fk,title,isMM){
-  const F=getFlow(fk), start=S.start[fk]||F.defStart;
-  const rows=F.steps.map(s=>{
-    const tm=s.timeLabel?esc(s.timeLabel):fmt(start,s.off);
-    const items=isMM?(s.todo||[]).slice(0,2):coupleStepTodos(s).slice(0,2);
-    const note=isMM?(s.note||''):coupleStepNote(s);
-    const sayTxt=(isMM&&s.say&&s.say.length)?`<div style="color:#9b1c2c;margin-top:2px">🗣️ 「${esc(getSayInfo(s.say[0].t).zh)}」</div>`:'';
-    return `<tr><td style="white-space:nowrap;font-weight:800;color:#b3122b">${tm}</td><td style="font-weight:800">${esc(s.title)}<div style="font-size:.75rem;color:#777;font-weight:400">${esc(s.tag)}</div></td><td>${items.map(x=>`• ${esc(x)}`).join('<br>')}${note?`<div style="color:#8a4b00;margin-top:2px">※ ${esc(note)}</div>`:''}${sayTxt}</td></tr>`;
-  }).join('');
-  return `<div class="ps-sec"><h3>${esc(title)}（起始時間：${esc(start)}｜共 ${F.steps.length} 步）</h3>
-    <table class="ps-tbl"><tr><th style="width:14%">時間</th><th style="width:28%">步驟</th><th>${isMM?'媒人工作與現場重點':'重點事項與提醒'}</th></tr>${rows}</table></div>`;
+function renderKpiGridHtml(cfg,aud){
+  const cd=cfg.conditions;
+  const flEng=cfg.flows.eng, flWed=cfg.flows.wed;
+  const flowSub=flWed
+    ?`訂婚 ${flEng.stepCount} 步（${flEng.startTime}～${flEng.endTime}）｜結婚 ${flWed.stepCount} 步（${flWed.startTime}～${flWed.endTime}）`
+    :`${flEng.stepCount} 步｜${flEng.startTime}～${flEng.endTime}`;
+  const pinVal=cd.pin==='none'?'免聘金（對等簡化）':sanitizeExportText(cd.pinSummary,aud);
+  const worshipVal=cd.worship==='none'?'免祭祖':(cd.worship==='one'?`單方祭祖（${cd.worshipSideLabel||'待確認'}・退 ${cd.cakeRetMin}～${cd.cakeRetMax} 盒）`:'雙方祭祖（退雙數喜餅）');
+  const cards=[
+    {l:'訂結方式',v:cd.isSameDay?'訂結同天（合請）':'訂結分開辦',s:cd.isSameDay?cd.wedMealLabel:`${cd.hasEngBanquet?'含訂婚宴':'無訂婚宴'}・${cd.wedMealLabel}`},
+    {l:'聘金共識',v:pinVal,s:`預估合計約 ${fmtWan(cd.estMin)}～${fmtWan(cd.estMax)} 萬`},
+    {l:'金飾與婚戒',v:sanitizeExportText(cd.goldLabel,aud),s:cd.hasRing?'安排交換婚戒':'無交換婚戒程序'},
+    {l:'喜餅與祭祖',v:`喜餅 ${cd.cakeLabel}`,s:sanitizeExportText(worshipVal,aud)},
+    {l:'人數與禮車',v:`禮車 ${cd.wedCarCnt} 台`,s:`訂婚男 ${cd.engGroomCnt} 女 ${cd.engBrideCnt} 人（${sanitizeExportText(cd.carPlan,aud)}）`},
+    {l:'動態流程總覽',v:flWed?`共 ${flEng.stepCount+flWed.stepCount} 步`:`共 ${flEng.stepCount} 步`,s:flowSub}
+  ];
+  return `<div class="kpi-grid">${cards.map(k=>`<div class="kpi-card"><div class="kl">${esc(k.l)}</div><div class="kv">${esc(k.v)}</div><div class="ks">${esc(k.s)}</div></div>`).join('')}</div>`;
 }
-function renderPrintFlowDetail(fk,title,isMM){
-  const F=getFlow(fk), start=S.start[fk]||F.defStart;
-  const blocks=F.steps.map(s=>{
-    const tm=s.timeLabel?esc(s.timeLabel):fmt(start,s.off);
-    const todos=isMM?(s.todo||[]):coupleStepTodos(s);
-    const note=isMM?(s.note||''):coupleStepNote(s);
+function renderGeneralRulesHtml(cfg,aud){
+  const list=cfg.generalRules.attireMakeup.map(x=>sanitizeExportText(x,aud));
+  if(!list.length) return '';
+  return `<div class="ps-sec"><h3>👗 服裝・妝髮與籌備總則（統一收斂說明）</h3><ul class="ps-ul">${list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+}
+function renderLintSummaryHtml(lint,collapsible){
+  const cls=lint.errors.length?'err':(lint.warnings.length?'warn':'');
+  const head=lint.errors.length
+    ?`⚠️ 匯出一致性檢查：${lint.errors.length} 項必填／錯誤、${lint.warnings.length} 項提醒`
+    :(lint.warnings.length
+      ?`⚠️ 匯出一致性檢查：${lint.warnings.length} 項緩衝或條件提醒（建議確認）`
+      :`✅ 匯出一致性檢查通過${lint.filteredCount?`（已自動收合 ${lint.filteredCount} 則衝突或重複備註）`:''}`);
+  const items=[
+    ...lint.errors.map(x=>`<li><b>[必填修正]</b> ${esc(x)}</li>`),
+    ...lint.warnings.map(x=>`<li><b>[建議確認]</b> ${esc(x)}</li>`),
+    ...lint.infos.map(x=>`<li><b>[已自動處理]</b> ${esc(x)}</li>`)
+  ];
+  if(!items.length) return `<div class="pm-lint">${head}</div>`;
+  if(collapsible){
+    return `<details class="pm-lint ${cls}" ${lint.errors.length?'open':''}><summary><span>${head}</span><span style="font-size:.76rem;text-decoration:underline">明細 ▾</span></summary><ul>${items.join('')}</ul></details>`;
+  }
+  return `<div class="pm-lint ${cls}"><div style="font-weight:800">${head}</div><ul>${items.join('')}</ul></div>`;
+}
+function renderFlowSectionHtml(fl,isMM,compact){
+  if(!fl) return '';
+  const aud=isMM?'matchmaker':'couple';
+  const hd=`${esc(fl.title)}（${fl.startTime}～${fl.endTime}｜共 ${fl.stepCount} 步）`;
+  if(compact){
+    const rows=fl.steps.map(s=>{
+      const rawItems=isMM?s.todo.slice(0,2):coupleStepTodos(s).slice(0,2);
+      const items=rawItems.map(x=>sanitizeExportText(x,aud));
+      const rawNote=isMM?s.note:coupleStepNote(s);
+      const note=(rawNote&&!isAttireMakeupText(rawNote))?sanitizeExportText(rawNote,aud):'';
+      const sayTxt=(isMM&&s.say&&s.say.length)?`<div style="color:#9b1c2c;margin-top:2px">🗣️ 「${esc(getSayInfo(s.say[0].t).zh)}」</div>`:'';
+      const buf=(isMM&&s.bufferFlag)?`<span class="ps-buf ${s.bufferFlag==='order'?'err':''}">${s.bufferFlag==='order'?'順序待確認':'緩衝偏短'}</span>`:'';
+      return `<tr><td style="white-space:nowrap;font-weight:800;color:#b3122b">${esc(s.time)}</td><td style="font-weight:800">${esc(sanitizeExportText(s.title,aud))}${buf}<div style="font-size:.75rem;color:#777;font-weight:400">${esc(s.tag)}</div></td><td>${items.map(x=>`• ${esc(x)}`).join('<br>')}${note?`<div style="color:#8a4b00;margin-top:2px">※ ${esc(note)}</div>`:''}${sayTxt}</td></tr>`;
+    }).join('');
+    return `<div class="ps-sec"><h3>${hd}</h3><table class="ps-tbl"><tr><th style="width:14%">時間</th><th style="width:28%">步驟</th><th>${isMM?'主控重點與話術':'重點事項與提醒'}</th></tr>${rows}</table></div>`;
+  }
+  const blocks=fl.steps.map(s=>{
+    const rawTodos=isMM?s.todo:coupleStepTodos(s);
+    const todos=rawTodos.map(x=>sanitizeExportText(x,aud));
+    const rawNote=isMM?s.note:coupleStepNote(s);
+    const note=(rawNote&&!isAttireMakeupText(rawNote))?sanitizeExportText(rawNote,aud):'';
     const saysHtml=(isMM&&s.say&&s.say.length)
       ?s.say.map(w=>{const inf=getSayInfo(w.t);return `<div class="ps-say"><b>🗣️ 吉祥話</b>：「${esc(inf.zh)}」${w.r?`（${esc(w.r)}）`:''}${inf.phon?`<span class="pph">台語唸法：${esc(inf.phon)}</span>`:''}</div>`;}).join('')
       :'';
-    const originHtml=isMM?`<div class="ps-origin"><b>📖 習俗典故說明</b>：${esc(inferStepOrigin(s))}</div>`:'';
+    const originHtml=isMM?`<div class="ps-origin"><b>📖 習俗典故說明</b>：${esc(s.origin)}</div>`:'';
+    const buf=(isMM&&s.bufferFlag)?`<span class="ps-buf ${s.bufferFlag==='order'?'err':''}">⚠ ${esc(s.bufferMsg)}</span>`:'';
     return `<div class="ps-step">
-      <div class="ps-step-hd"><span class="ptm">${tm}</span><span>${esc(s.title)}</span><span class="ptag">${esc(s.tag)}</span></div>
+      <div class="ps-step-hd"><span class="ptm">${esc(s.time)}</span><span>${esc(sanitizeExportText(s.title,aud))}</span>${buf}<span class="ptag">${esc(s.tag)}</span></div>
       ${todos.length?`<ul class="ps-ul">${todos.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
       ${note?`<div class="ps-warn"><b>💡 重要提醒：</b>${esc(note)}</div>`:''}
       ${saysHtml}${originHtml}
     </div>`;
   }).join('');
-  return `<div class="ps-sec"><h3>${esc(title)}（起始時間：${esc(start)}｜共 ${F.steps.length} 步）</h3>${blocks}</div>`;
+  return `<div class="ps-sec"><h3>${hd}</h3>${blocks}</div>`;
 }
-function renderPrintChecklists(keys,title,isMM){
-  const dyn=buildDynamicChecklists();
-  const engPrefix=dyn.isSameDay?'上午文定（訂結同天）':'訂婚日';
-  const map={
-    'cl-eng':`💍 ${engPrefix} 媒人要帶的東西`,
-    'cl-wed':'🎎 結婚日 媒人要帶的東西',
-    'cl-groom-eng':`🤵 ${engPrefix} 男方要準備`,
-    'cl-bride-eng':`👰 ${engPrefix} 女方要準備`,
-    'cl-groom-wed':'🤵 結婚日 男方要準備',
-    'cl-bride-wed':'👰 結婚日 女方要準備',
-    'cl-ask':'📞 事前雙方確認事項'
-  };
-  const filtered=keys.filter(k=>isMM||!['cl-eng','cl-wed'].includes(k));
-  const boxes=filtered.map(k=>{
-    const arr=dyn.lists[k]||[];
-    if(!arr.length) return '';
-    return `<div class="ps-chk-box"><h4>${esc(map[k]||k)}（${arr.length} 項）</h4>
-      <ul class="ps-chk-list">${arr.map(([,t])=>`<li><span class="sq">☐</span><span>${esc(t)}</span></li>`).join('')}</ul></div>`;
-  }).filter(Boolean).join('');
+function renderChecklistsSectionHtml(cfg,groupIds,title,isMM,interactive){
+  const aud=isMM?'matchmaker':'couple';
+  const filtered=cfg.checklists.filter(grp=>{
+    if(groupIds&&!groupIds.includes(grp.groupId)) return false;
+    if(!isMM&&grp.role==='mm') return false;
+    return true;
+  });
+  const boxes=filtered.map(grp=>{
+    const lis=grp.items.map(it=>{
+      const txt=esc(sanitizeExportText(it.text,aud));
+      if(interactive){
+        return `<li><label class="ex-chk" data-item-id="${esc(it.itemId)}"><input type="checkbox" data-k="${esc(it.itemId)}"><span class="ex-box" aria-hidden="true"></span><span class="ex-txt">${txt}</span></label></li>`;
+      }
+      return `<li><span class="sq">☐</span><span>${txt}</span></li>`;
+    }).join('');
+    return `<div class="ps-chk-box" data-role="${esc(grp.role)}"><h4>${esc(grp.title)}（${grp.items.length} 項）</h4><ul class="ps-chk-list">${lis}</ul></div>`;
+  }).join('');
   if(!boxes) return '';
   return `<div class="ps-sec"><h3>${esc(title)}</h3><div class="ps-chk-grid">${boxes}</div></div>`;
 }
-function renderPrintWedSpecialNotes(isMM){
-  const g=giftState(), wo=g.wedOpts||{}, meal=g.wedMeal||'noon', ec=evalCounts(g);
+function renderWedNotesHtml(cfg,isMM){
+  const cd=cfg.conditions, wo=cd.wedOpts||{};
+  const aud=isMM?'matchmaker':'couple';
   const items=[];
-  if(wo.tempRoom) items.push('<b>祖宅臨時婚房（不過夜）</b>：迎娶吉時內完成坐床與吃湯圓（約 15～30 分鐘）後即可回自己住處過夜；離開前請於臨時新床上各放一套夫妻衣物（衣如其人）並可留盞安全小夜燈，即可破解忌空房。');
-  if(meal==='eve') items.push('<b>晚宴下午空檔安排</b>：坐床吃湯圓完不須一直待在婚房；12:00～13:30 建議先吃輕食小睡補體力，13:30～15:30 趁全妝拍類婚紗或全家福，15:30 進宴會廳補妝彩排。');
-  if(ec.car.tone!=='ok') items.push(`<b>禮車車數處理</b>：目前設定 ${ec.car.val} 台，建議${esc(ec.carPlan)}（多出車輛不綁車頭彩與門把花改工作車即可）。`);
-  items.push('<b>摸橘子／摸蘋果</b>：由家中晚輩或孩童（男女童皆可，無孩童亦可由未婚親友擔任）端雙果紅盤開門迎新人，新人摸果並回贈開門紅包。');
+  if(wo.tempRoom) items.push('<b>祖宅臨時婚房（不過夜）</b>：迎娶吉時內完成坐床與吃湯圓（約 15～30 分鐘）後即可回實際住處過夜；離開前於臨時新床各放一套夫妻衣物並留安全小夜燈即可。');
+  if(cd.wedMeal==='eve') items.push('<b>晚宴下午空檔安排</b>：坐床吃湯圓後不須一直待在婚房；12:00～13:30 可先享用輕食小憩，13:30～15:30 拍類婚紗或全家福，15:30 進宴會廳彩排。');
+  if(cd.carTone!=='ok') items.push(`<b>禮車車數處理</b>：目前設定 ${cd.wedCarCnt} 台，建議${esc(cd.carPlan)}（多出車輛不綁車頭彩與門把花改作工作車）。`);
+  items.push('<b>摸橘子／摸蘋果</b>：由家中晚輩或孩童（男女童皆可，無孩童亦可由未婚親友擔任）端雙果紅盤迎新人，新人摸果並回贈開門紅包。');
   if(isMM){
     items.push('<b>媒人現場說明重點（帶路雞）</b>：台語「雞」近「家」象徵好起家；由伴娘／陪嫁／媒人捧上車，電子款進門前按發聲添喜氣，進新房擺床頭櫃或梳妝台且<b>雞頭朝屋內、忌朝大門或窗外</b>。');
-    items.push('<b>媒人禮（謝媒）參考</b>：訂結分開辦通常給 2 次（或婚禮一次合包），訂結同天給 1 次；男方紅包金額大於女方，常見男方 2,000～6,000 元、女方 1,200～3,600 元（全包型另議）。');
+    items.push('<b>媒人禮（謝媒）參考</b>：訂結分開辦通常給 2 次（或婚禮一次合包），訂結同天給 1 次；男方紅包金額一般大於女方，常見男方 2,000～6,000 元、女方 1,200～3,600 元（全包型另議）。');
   }
-  return `<div class="ps-sec"><h3>📌 結婚日重要說明${isMM?'（含媒人解說備忘）':''}</h3>${items.map(x=>`<div class="ps-warn">${x}</div>`).join('')}</div>`;
+  return `<div class="ps-sec"><h3>📌 結婚日重要說明${isMM?'（含主控備忘）':''}</h3>${items.map(x=>`<div class="ps-warn">${sanitizeExportText(x,aud)}</div>`).join('')}</div>`;
 }
-function renderPrintGiftSections(isMM,detailed){
-  if(!LAST_GIFT_DATA) renderGiftOut();
-  const d=LAST_GIFT_DATA;
-  const g=giftState();
-  let html='';
-  if(detailed){
-    html+=`<div class="ps-sec"><h3>💵 金額試算與重要判斷</h3>${d.budgetJudges.map(b=>`<div class="ps-warn">${b}</div>`).join('')}</div>`;
-  }else{
-    html+=`<div class="ps-sec"><h3>💵 預算概估與核心共識</h3>
-      <div class="ps-chips">${d.chipList.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
-      <div class="ps-warn"><b>本次合計概估</b>：約 <b>${fmtWan(d.estMin)}～${fmtWan(d.estMax)} 萬元</b>${!d.noBanquet&&d.tblAmt?`（已含訂婚宴壓桌禮 ${fmtNtd(d.tblAmt)}）`:''}｜${esc(d.ps.detail)}</div>
-    </div>`;
-  }
-  html+=`<div class="ps-sec"><h3>📦 ${d.isSameDayMode?'上午文定（訂結同天）':'訂婚'}準備・收退清單（${esc(d.tags)}）</h3>
-    <table class="ps-tbl"><tr><th style="width:48%">${esc(d.col1Title)}</th><th>${esc(d.col2Title)}</th></tr>${d.rows}</table></div>`;
-  html+=`<div class="ps-sec"><h3>${d.isEq?'🤝 雙方對等心意與簡化安排':'🎀 女方回禮給男方'}</h3><ul class="ps-ul">${d.back.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
-  if(d.conflicts.length){
-    html+=`<div class="ps-sec"><h3>🧩 重要提醒與避雷事項</h3>${d.conflicts.map(c=>`<div class="ps-warn">${c}</div>`).join('')}</div>`;
-  }
-  const impNotes=detailed?d.notes:d.notes.slice(0,4);
-  html+=`<div class="ps-sec"><h3>⚠️ 重要禮儀提醒</h3><ul class="ps-ul">${impNotes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`;
-  if(isMM&&detailed){
-    html+=`<div class="ps-sec"><h3>📖 媒人現場說明（奉茶典故＆禮儀話術）</h3>
+function renderGiftDetailsHtml(cfg,lint,isMM,detailed,collapseAdvanced){
+  const aud=isMM?'matchmaker':'couple';
+  const g=cfg.gift, cd=cfg.conditions;
+  const rowsSanitized=sanitizeExportText(g.rowsHtml,aud);
+  const tbl=`<div class="ps-sec"><h3>📦 ${cd.isSameDay?'上午文定（訂結同天）':'訂婚'}準備・收退清單（${esc(sanitizeExportText(cd.tags,aud))}）</h3>
+    <table class="ps-tbl"><tr><th style="width:48%">${esc(g.col1Title)}</th><th>${esc(g.col2Title)}</th></tr>${rowsSanitized}</table></div>`;
+  const back=`<div class="ps-sec"><h3>${cd.pin==='none'?'🤝 雙方對等心意與簡化安排':'🎀 女方回禮給男方'}</h3><ul class="ps-ul">${g.back.map(x=>`<li>${sanitizeExportText(x,aud)}</li>`).join('')}</ul></div>`;
+  const judgesHtml=g.budgetJudges.map(b=>`<div class="ps-warn">${sanitizeExportText(b,aud)}</div>`).join('');
+  const confHtml=lint.cleanGiftConflicts.map(c=>`<div class="ps-warn">${sanitizeExportText(c,aud)}</div>`).join('');
+  const notesList=(detailed?lint.cleanGiftNotes:lint.cleanGiftNotes.slice(0,4)).map(n=>sanitizeExportText(n,aud));
+  const notesHtml=notesList.length?`<div class="ps-sec"><h3>⚠️ 重要禮儀提醒</h3><ul class="ps-ul">${notesList.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`:'';
+  const attireHtml=renderGeneralRulesHtml(cfg,aud);
+  const advBody=(isMM?`<div class="ps-sec"><h3>🧠 判斷邏輯與預算試算明細</h3>${judgesHtml}</div>`:(detailed?`<div class="ps-sec"><h3>💵 金額試算與重要說明</h3>${judgesHtml}</div>`:''))
+    +(confHtml?`<div class="ps-sec"><h3>🧩 協調提醒與注意事項</h3>${confHtml}</div>`:'')
+    +attireHtml+notesHtml;
+  const advBlock=collapseAdvanced
+    ?`<details class="ps-fold" ${isMM?'open':''}><summary><span>📖 ${isMM?'進階說明・判斷邏輯與籌備總則':'進階說明・服裝妝髮總則與重要提醒'}</span></summary>${advBody}</details>`
+    :advBody;
+  const mmSpeech=(isMM&&detailed)?`<div class="ps-sec"><h3>📖 媒人現場說明（奉茶典故＆禮儀話術）</h3>
       <div class="ps-origin"><b>奉茶典故</b>：古俗因媒妁之言、訂婚才首次見準新娘，藉奉甜茶認親改口並由長輩「壓茶甌」給見面紅包；現代免聘金可改雙向奉茶敬雙方父母，或講好省略。</div>
-      ${d.says.map(t=>{const inf=getSayInfo(t);return `<div class="ps-say"><b>🗣️</b>「${esc(inf.zh)}」${inf.phon?`<span class="pph">台語唸法：${esc(inf.phon)}</span>`:''}</div>`;}).join('')}
-    </div>`;
+      ${g.says.map(t=>{const inf=getSayInfo(t);return `<div class="ps-say"><b>🗣️</b>「${esc(inf.zh)}」${inf.phon?`<span class="pph">台語唸法：${esc(inf.phon)}</span>`:''}</div>`;}).join('')}
+    </div>`:'';
+  return tbl+back+advBlock+mmSpeech;
+}
+
+// 4. 拆分視角渲染（給新人與家長版 vs 籌備主控版）
+function renderCoupleExportView(cfg,lint,scope,interactive){
+  let body='';
+  const cd=cfg.conditions;
+  if(scope==='all_summary'){
+    body+=renderKpiGridHtml(cfg,'couple');
+    body+=renderGiftDetailsHtml(cfg,lint,false,false,interactive);
+    body+=renderFlowSectionHtml(cfg.flows.eng,false,true);
+    if(cfg.flows.wed) body+=renderFlowSectionHtml(cfg.flows.wed,false,true);
+    body+=renderWedNotesHtml(cfg,false);
+    body+=renderChecklistsSectionHtml(cfg,null,'🧧 雙方準備清單與事前確認',false,interactive);
+  }else if(scope==='eng_detail'){
+    body+=renderKpiGridHtml(cfg,'couple');
+    body+=renderGiftDetailsHtml(cfg,lint,false,true,interactive);
+    body+=renderFlowSectionHtml(cfg.flows.eng,false,false);
+    body+=renderChecklistsSectionHtml(cfg,['cl-groom-eng','cl-bride-eng','cl-ask'],cd.isSameDay?'🧧 上午文定準備清單與事前確認':'🧧 訂婚日準備清單與事前確認',false,interactive);
+  }else if(scope==='wed_detail'){
+    body+=renderWedNotesHtml(cfg,false);
+    body+=renderFlowSectionHtml(cfg.flows.wed||cfg.flows.eng,false,false);
+    body+=renderChecklistsSectionHtml(cfg,['cl-groom-wed','cl-bride-wed','cl-ask'],'🧧 結婚日準備清單與事前確認',false,interactive);
+  }else{
+    body+=renderKpiGridHtml(cfg,'couple');
+    body+=renderChecklistsSectionHtml(cfg,null,'🧧 雙方準備清單與事前確認（打勾核對用）',false,interactive);
   }
-  return html;
+  return body;
+}
+function renderMasterExportView(cfg,lint,scope,interactive){
+  let body=renderLintSummaryHtml(lint,false);
+  const cd=cfg.conditions;
+  if(scope==='all_summary'){
+    body+=renderKpiGridHtml(cfg,'matchmaker');
+    body+=renderGiftDetailsHtml(cfg,lint,true,false,interactive);
+    body+=renderFlowSectionHtml(cfg.flows.eng,true,true);
+    if(cfg.flows.wed) body+=renderFlowSectionHtml(cfg.flows.wed,true,true);
+    body+=renderWedNotesHtml(cfg,true);
+    body+=renderChecklistsSectionHtml(cfg,null,'🧧 雙方與媒人完整準備清單',true,interactive);
+  }else if(scope==='eng_detail'){
+    body+=renderKpiGridHtml(cfg,'matchmaker');
+    body+=renderGiftDetailsHtml(cfg,lint,true,true,interactive);
+    body+=renderFlowSectionHtml(cfg.flows.eng,true,false);
+    body+=renderChecklistsSectionHtml(cfg,['cl-eng','cl-groom-eng','cl-bride-eng','cl-ask'],cd.isSameDay?'🧧 上午文定與媒人準備清單':'🧧 訂婚日與媒人準備清單',true,interactive);
+  }else if(scope==='wed_detail'){
+    body+=renderWedNotesHtml(cfg,true);
+    body+=renderFlowSectionHtml(cfg.flows.wed||cfg.flows.eng,true,false);
+    body+=renderChecklistsSectionHtml(cfg,['cl-wed','cl-groom-wed','cl-bride-wed','cl-ask'],'🧧 結婚日與媒人準備清單',true,interactive);
+  }else{
+    body+=renderKpiGridHtml(cfg,'matchmaker');
+    body+=renderChecklistsSectionHtml(cfg,null,'🧧 雙方與媒人完整準備清單（打勾核對用）',true,interactive);
+  }
+  return body;
 }
 function buildPrintSheetHtml(scope,audience){
   const isMM=(audience==='matchmaker');
-  const c=curCase(), g=giftState(), isSame=(g.dayMode==='sameDay');
+  const cfg=buildExportConfig();
+  const lint=lintExportConfig(cfg);
+  const isSame=cfg.conditions.isSameDay;
   const titleMap={
     all_summary:'婚禮籌備全部重點總表',
     eng_detail:isSame?'上午文定（訂結同天）禮清單＋流程詳細版':'訂婚禮清單＋訂婚日詳細流程表',
@@ -3643,53 +4117,34 @@ function buildPrintSheetHtml(scope,audience){
     prep_only:'訂結婚雙方準備清單（紙本核對表）'
   };
   const badgeHtml=isMM
-    ?'<span class="ps-badge mm">🏮 媒人完整說明版（含話術・典故・媒人備忘）</span>'
+    ?'<span class="ps-badge mm">🏮 媒人完整說明版・籌備主控版（含判斷・話術・台語・典故）</span>'
     :'<span class="ps-badge">👰🤵 新人與雙方家長確認版（重點精簡）</span>';
-  let body='';
-  if(scope==='all_summary'){
-    body+=renderPrintGiftSections(isMM,false);
-    if(isSame){
-      body+=renderPrintFlowTable('wed_sameday','💍 訂結同天重點時間表（上午文定＋迎娶喜宴）',isMM);
-      body+=renderPrintWedSpecialNotes(isMM);
-      body+=renderPrintChecklists(['cl-eng','cl-wed','cl-groom-eng','cl-bride-eng','cl-groom-wed','cl-bride-wed','cl-ask'],'🧧 雙方準備清單與事前確認',isMM);
-    }else{
-      body+=renderPrintFlowTable(engKey(),'💍 訂婚日重點時間表',isMM);
-      body+=renderPrintFlowTable(wedKey(),'🎎 結婚日重點時間表',isMM);
-      body+=renderPrintWedSpecialNotes(isMM);
-      body+=renderPrintChecklists(['cl-eng','cl-wed','cl-groom-eng','cl-bride-eng','cl-groom-wed','cl-bride-wed','cl-ask'],'🧧 雙方準備清單與事前確認',isMM);
-    }
-  }else if(scope==='eng_detail'){
-    body+=renderPrintGiftSections(isMM,true);
-    body+=renderPrintFlowDetail(isSame?'wed_sameday':engKey(),isSame?'💍 訂結同天詳細流程（含上午文定）':'💍 訂婚日詳細流程',isMM);
-    body+=renderPrintChecklists(['cl-eng','cl-groom-eng','cl-bride-eng','cl-ask'],isSame?'🧧 上午文定準備清單與事前確認':'🧧 訂婚日準備清單與事前確認',isMM);
-  }else if(scope==='wed_detail'){
-    body+=renderPrintWedSpecialNotes(isMM);
-    body+=renderPrintFlowDetail(wedKey(),isSame?'💍 訂結同天（上午文定＋迎娶喜宴）詳細流程':'🎎 結婚日詳細流程',isMM);
-    body+=renderPrintChecklists(['cl-wed','cl-groom-wed','cl-bride-wed','cl-ask'],'🧧 結婚日準備清單與事前確認',isMM);
-  }else{
-    const dyn=buildDynamicChecklists();
-    body+=`<div class="ps-sec"><h3>📋 提親共識重點（以下清單依此條件產生）</h3><div class="ps-chips">${dyn.chips.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`;
-    body+=renderPrintChecklists(['cl-eng','cl-wed','cl-groom-eng','cl-bride-eng','cl-groom-wed','cl-bride-wed','cl-ask'],'🧧 雙方準備清單與事前確認（打勾核對用）',isMM);
-  }
+  const body=isMM
+    ?renderMasterExportView(cfg,lint,scope,false)
+    :renderCoupleExportView(cfg,lint,scope,false);
   const d=new Date();
   const ds=`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
   return `<div class="ps-hd">
-      <div><h2>${esc(titleMap[scope]||titleMap.all_summary)}</h2><div style="font-size:.82rem;color:#666;margin-top:2px">喜事：${esc(caseDisplayTitle(c))}</div></div>
+      <div><h2>${esc(titleMap[scope]||titleMap.all_summary)}</h2><div style="font-size:.82rem;color:#666;margin-top:2px">${esc(cfg.title)}</div></div>
       ${badgeHtml}
     </div>
-    ${renderPrintCaseMeta(c,isMM)}
+    ${renderCaseMetaHtml(cfg,isMM)}
     ${body}
     <div class="ps-ft"><span>台灣最常見的閩南主流通版＋現代平權簡化版（實際流程以雙方家長協議為準）</span><span>列印日期：${ds}</span></div>`;
 }
 function renderPrintPreview(){
   const isMM=(printCfg.audience==='matchmaker');
+  const cfg=buildExportConfig();
+  const lint=lintExportConfig(cfg);
   document.querySelectorAll('#pmAudience button').forEach(b=>b.classList.toggle('aud-on',b.dataset.aud===printCfg.audience));
   document.querySelectorAll('#pmScope button').forEach(b=>b.classList.toggle('on',b.dataset.sc===printCfg.scope));
+  const lb=document.getElementById('pmLintBanner');
+  if(lb) lb.innerHTML=renderLintSummaryHtml(lint,true);
   const hint=document.getElementById('pmHint');
   if(hint){
     hint.textContent=isMM
-      ?'🏮 媒人完整說明版：已包含「媒人要帶的東西、媒人要做的事、每步吉祥話與台語唸法、習俗典故說明與媒人備忘」，適合媒人自己帶在身上使用。'
-      :'👰🤵 給新人＆雙方家長版（預設）：僅保留重要說明、金額收退表、流程重點與雙方準備清單，已自動隱藏媒人話術、吉祥話、習俗典故教學、媒人私密備忘與媒人要帶清單！';
+      ?'🏮 籌備主控版／媒人說明版：含匯出一致性檢查、判斷邏輯、緩衝提醒、媒人攜帶清單、吉祥話與台語唸法、習俗典故與備忘。'
+      :'👰🤵 給新人與家長版：精簡呈現 KPI 總覽、收退表、流程與核對表，已清洗後台字眼並隱藏媒人話術、典故、草稿標籤與私密備忘。';
   }
   const html=buildPrintSheetHtml(printCfg.scope,printCfg.audience);
   const prev=document.getElementById('printPreviewPaper');
@@ -3722,55 +4177,77 @@ document.getElementById('pmScope').onclick=e=>{
 };
 function buildFullExportHtml(audience){
   const isMM=(audience==='matchmaker');
-  const c=curCase(), g=giftState(), isSame=(g.dayMode==='sameDay');
-  const audLabel=isMM?'媒人完整說明版':'給新人與雙方家長版';
+  const cfg=buildExportConfig();
+  const lint=lintExportConfig(cfg);
+  const isSame=cfg.conditions.isSameDay;
+  const audLabel=isMM?'媒人完整說明版・籌備主控版':'給新人與家長版';
   const badgeHtml=isMM
-    ?'<span class="ps-badge mm">🏮 媒人完整說明版（含話術・台語・典故・媒人備忘）</span>'
-    :'<span class="ps-badge">👰🤵 新人與雙方家長確認版（重點精簡・留重要說明）</span>';
+    ?'<span class="ps-badge mm">🏮 媒人完整說明版・籌備主控版（含判斷・話術・台語・典故）</span>'
+    :'<span class="ps-badge">👰🤵 新人與雙方家長確認版（重點精簡）</span>';
   const d=new Date();
   const ds=`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
-  const caseLbl=caseDisplayTitle(c);
-  const docTitle=`婚禮籌備整份｜${caseLbl}｜${audLabel}`;
-  const giftHtml=renderPrintGiftSections(isMM,true);
-  const engHtml=isSame
-    ?renderPrintFlowDetail('wed_sameday','💍 訂結同天完整詳細流程（上午文定＋迎娶喜宴）',isMM)
-    :renderPrintFlowDetail(engKey(),'💍 訂婚日詳細流程',isMM);
+  const docTitle=`${cfg.title}｜${audLabel}`;
+  const overviewHtml=(isMM?renderLintSummaryHtml(lint,false):'')
+    +renderKpiGridHtml(cfg,audience)
+    +renderGiftDetailsHtml(cfg,lint,isMM,true,true);
+  const engHtml=renderFlowSectionHtml(cfg.flows.eng,isMM,false);
   const wedHtml=isSame
-    ?renderPrintWedSpecialNotes(isMM)
-    :(renderPrintWedSpecialNotes(isMM)+renderPrintFlowDetail(wedKey(),'🎎 結婚日詳細流程',isMM));
-  const prepRaw=renderPrintChecklists(['cl-eng','cl-wed','cl-groom-eng','cl-bride-eng','cl-groom-wed','cl-bride-wed','cl-ask'],'🧧 雙方準備清單與事前確認（可直接打勾）',isMM);
-  let ckIdx=0;
-  const prepHtml=prepRaw.replace(/<li><span class="sq">☐<\/span><span>([\s\S]*?)<\/span><\/li>/g,(_,txt)=>{
-    const id='ck_'+(ckIdx++);
-    return `<li><label class="ex-chk"><input type="checkbox" data-k="${id}"><span>${txt}</span></label></li>`;
-  });
+    ?renderWedNotesHtml(cfg,isMM)
+    :(renderWedNotesHtml(cfg,isMM)+renderFlowSectionHtml(cfg.flows.wed,isMM,false));
+  const prepHtml=renderChecklistsSectionHtml(cfg,null,isMM?'雙方與媒人核對表（穩定項目綁定・可直接勾選）':'雙方準備清單核對表（可直接勾選儲存）',isMM,true);
+  const roleBtns=[
+    `<button type="button" data-rf="all" class="on">全部</button>`,
+    `<button type="button" data-rf="groom">男方</button>`,
+    `<button type="button" data-rf="bride">女方</button>`,
+    `<button type="button" data-rf="ask">事前確認</button>`,
+    ...(isMM?[`<button type="button" data-rf="mm">媒人</button>`]:[])
+  ].join('');
   const navLinks=[
-    `<a href="#sec-gift">🎁 禮清單與預算</a>`,
-    isSame?`<a href="#sec-eng">💍 訂結同天流程</a>`:`<a href="#sec-eng">💍 訂婚詳細</a>`,
-    isSame?`<a href="#sec-wed">📌 婚禮重要說明</a>`:`<a href="#sec-wed">🎎 結婚詳細</a>`,
-    `<a href="#sec-prep">🧧 準備清單</a>`
+    `<a href="#sec-gift">總覽</a>`,
+    `<a href="#sec-eng">${isSame?'同天流程':'訂婚流程'}</a>`,
+    `<a href="#sec-wed">${isSame?'重要說明':'結婚流程'}</a>`,
+    `<a href="#sec-prep">核對表</a>`
   ].join('');
   const css=`
     *{box-sizing:border-box}
-    body{margin:0;background:#f7f2ea;color:#1f1a17;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.58;font-size:15px}
-    .ex-bar{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#8a0d22,#b3122b);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
-    .ex-bar .et{font-weight:800;font-size:.95rem;margin-right:auto}
-    .ex-bar a{background:rgba(255,255,255,.16);color:#fff;text-decoration:none;border-radius:999px;padding:5px 11px;font-size:.82rem;font-weight:700;white-space:nowrap}
-    .ex-bar button{background:#f3c669;color:#2b1b18;border:none;border-radius:999px;padding:6px 13px;font-size:.84rem;font-weight:800;cursor:pointer;white-space:nowrap}
-    .ex-wrap{max-width:860px;margin:16px auto;padding:24px 26px;background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(43,27,24,.09)}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#f5efe6;color:#1f1a17;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.58;font-size:15px}
+    .ex-bar{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,#8a0d22,#b3122b);color:#fff;padding:8px 12px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+    .ex-bar-in{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .ex-bar-in::-webkit-scrollbar{display:none}
+    .ex-bar a,.ex-bar button{flex:0 0 auto;border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:800;white-space:nowrap;text-decoration:none;border:none;cursor:pointer}
+    .ex-bar a{background:rgba(255,255,255,.18);color:#fff}
+    .ex-bar .ex-prog{flex:0 0 auto;background:rgba(0,0,0,.22);color:#ffe8a3;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:800;white-space:nowrap;margin-left:auto}
+    .ex-bar .ex-act{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35)}
+    .ex-bar .ex-pri{background:#f3c669;color:#2b1b18}
+    .ex-wrap{max-width:920px;margin:16px auto;padding:24px 26px;background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(43,27,24,.09)}
     .ps-hd{border-bottom:2.5px solid #9b1c2c;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
-    .ps-hd h2{margin:0;font-size:1.38rem;color:#9b1c2c}
-    .ps-badge{display:inline-block;padding:3px 11px;border-radius:99px;font-size:.8rem;font-weight:800;background:#eef7f5;color:#0f766e;border:1px solid #99d5cc}
+    .ps-hd h2{margin:0;font-size:1.34rem;color:#9b1c2c}
+    .ps-badge{display:inline-block;padding:3px 11px;border-radius:99px;font-size:.78rem;font-weight:800;background:#eef7f5;color:#0f766e;border:1px solid #99d5cc}
     .ps-badge.mm{background:#fff1f2;color:#9b1c2c;border-color:#f5b7c0}
-    .ps-meta{background:#fffaf2;border:1.2px solid #e5cfa8;border-radius:9px;padding:10px 13px;margin-bottom:14px;font-size:.9rem;line-height:1.65}
+    .ps-meta{background:#fffaf2;border:1.2px solid #e5cfa8;border-radius:9px;padding:10px 13px;margin-bottom:12px;font-size:.9rem;line-height:1.65}
     .ps-meta b{color:#7c2d12}
-    .ex-sec{scroll-margin-top:68px;margin-top:18px;padding-top:12px;border-top:2px dashed #ead8c0}
+    .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+    @media (min-width:680px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+    .kpi-card{border:1px solid #e5d5bc;background:#fffaf2;border-radius:10px;padding:9px 11px;break-inside:avoid}
+    .kpi-card .kl{font-size:.75rem;color:#7c5b3e;font-weight:700}
+    .kpi-card .kv{font-size:.96rem;color:#9b1c2c;font-weight:900;margin-top:2px;line-height:1.35}
+    .kpi-card .ks{font-size:.77rem;color:#6e5a4d;margin-top:2px}
+    .pm-lint{border-radius:10px;padding:8px 12px;font-size:.84rem;line-height:1.5;border:1.5px solid #a7f3d0;background:#ecfdf5;color:#065f46;margin-bottom:12px}
+    .pm-lint.warn{border-color:#fcd34d;background:#fffbeb;color:#92400e}
+    .pm-lint.err{border-color:#fca5a5;background:#fef2f2;color:#991b1b}
+    .pm-lint ul{margin:5px 0 0;padding-left:18px}
+    .ex-sec{scroll-margin-top:60px;margin-top:20px;padding-top:14px;border-top:2px dashed #ead8c0}
     .ex-sec:first-of-type{margin-top:0;padding-top:0;border-top:none}
-    .ex-sec-ttl{margin:0 0 10px;font-size:1.14rem;color:#9b1c2c;font-weight:900}
+    .ex-sec-ttl{margin:0 0 10px;font-size:1.12rem;color:#9b1c2c;font-weight:900}
     .ps-sec{margin:0 0 14px}
     .ps-sec h3{margin:0 0 8px;padding:5px 10px;background:#fdf3e1;border-left:4px solid #b3122b;font-size:1rem;color:#8a1022;border-radius:0 6px 6px 0}
-    .ps-chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
-    .ps-chips span{border:1px solid #d9bf94;background:#fffcf6;border-radius:99px;padding:2px 9px;font-size:.8rem;font-weight:700;color:#5c3409}
+    .ps-fold{border:1px solid #e5d5bc;border-radius:9px;padding:8px 12px;margin-bottom:12px;background:#fffdf9}
+    .ps-fold summary{cursor:pointer;font-weight:800;font-size:.92rem;color:#8a1022;list-style:none;display:flex;align-items:center;justify-content:space-between}
+    .ps-fold summary::-webkit-details-marker{display:none}
+    .ps-fold summary::after{content:"▾"}
+    .ps-fold[open] summary::after{content:"▴"}
+    .ps-fold[open] summary{margin-bottom:8px;padding-bottom:5px;border-bottom:1px dashed #e5d5bc}
     .ps-tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:8px}
     .ps-tbl th,.ps-tbl td{border:1px solid #d8c8b4;padding:6px 8px;text-align:left;vertical-align:top}
     .ps-tbl th{background:#f9efe0;color:#6e3f05;font-weight:800}
@@ -3784,25 +4261,45 @@ function buildFullExportHtml(audience){
     .ps-step-hd{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.95rem;color:#2b1b18;margin-bottom:5px;border-bottom:1px dashed #e7dccd;padding-bottom:4px;flex-wrap:wrap}
     .ps-step-hd .ptm{color:#b3122b;min-width:54px}
     .ps-step-hd .ptag{margin-left:auto;font-size:.75rem;background:#f7efe2;color:#7a4e10;padding:1px 8px;border-radius:99px}
+    .ps-buf{display:inline-block;padding:1px 7px;border-radius:99px;font-size:.73rem;font-weight:800;background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+    .ps-buf.err{background:#fee2e2;color:#991b1b;border-color:#ef4444}
     .ps-say{background:#fff9ee;border-left:3px solid #b3122b;padding:5px 9px;margin:5px 0;font-size:.86rem}
     .ps-say .pph{display:block;color:#9a3412;font-size:.8rem;margin-top:1px}
     .ps-origin{background:#f6f3ff;border-left:3px solid #6d28d9;padding:5px 9px;margin:5px 0;font-size:.83rem;color:#3b2366}
+    .ex-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+    .ex-filter button{border:1.5px solid #dfd2c2;background:#fff;color:#3d2b24;border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:800;cursor:pointer}
+    .ex-filter button.on{background:#b3122b;border-color:#b3122b;color:#fff}
     .ps-chk-grid{display:grid;grid-template-columns:1fr;gap:10px}
     @media (min-width:720px){.ps-chk-grid{grid-template-columns:1fr 1fr}}
     .ps-chk-box{border:1px solid #dfd2c2;border-radius:9px;padding:9px 11px;break-inside:avoid}
     .ps-chk-box h4{margin:0 0 6px;font-size:.92rem;color:#8a1022;border-bottom:1px dashed #e6d7c4;padding-bottom:4px}
     .ps-chk-list{list-style:none;margin:0;padding:0;font-size:.87rem}
     .ps-chk-list li{padding:3px 0}
-    .ex-chk{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
-    .ex-chk input{width:17px;height:17px;accent-color:#b3122b;margin-top:3px;flex-shrink:0}
-    .ex-chk input:checked+span{text-decoration:line-through;color:#888}
+    .ex-chk{display:flex;gap:8px;align-items:flex-start;cursor:pointer;position:relative}
+    .ex-chk input{position:absolute;opacity:0;width:1px;height:1px}
+    .ex-box{width:16px;height:16px;border:1.8px solid #8a6c56;border-radius:4px;margin-top:3px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    .ex-chk input:checked+.ex-box,.ex-chk.is-done .ex-box{background:#b3122b;border-color:#b3122b}
+    .ex-chk input:checked+.ex-box::after,.ex-chk.is-done .ex-box::after{content:"✓";color:#fff;font-size:11px;font-weight:900;line-height:1}
+    .ex-chk input:checked~.ex-txt,.ex-chk.is-done .ex-txt{text-decoration:line-through;color:#888}
     .ps-ft{margin-top:16px;padding-top:8px;border-top:1px solid #ddd;font-size:.78rem;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
-    @media (max-width:640px){.ex-wrap{margin:0;border-radius:0;padding:16px 14px}}
+    @media (max-width:640px){.ex-wrap{margin:0;border-radius:0;padding:15px 12px}.ps-hd h2{font-size:1.18rem}}
     @page{margin:12mm}
-    @media print{.ex-bar{display:none!important}body{background:#fff;font-size:12.5px}.ex-wrap{margin:0;padding:0;box-shadow:none;max-width:none}.ps-chk-grid{grid-template-columns:1fr 1fr}.ps-step,.ps-chk-box,.ps-warn{break-inside:avoid}.ps-sec h3{break-after:avoid}.ex-sec{page-break-before:auto}}
+    @media print{
+      .ex-bar,.ex-filter,.ex-actions,.ex-empty{display:none!important}
+      body{background:#fff;font-size:12px}
+      .ex-wrap{margin:0;padding:0;box-shadow:none;max-width:none}
+      .kpi-grid{grid-template-columns:repeat(3,1fr)}
+      .ps-chk-grid{grid-template-columns:1fr 1fr}
+      .ps-step,.ps-chk-box,.ps-warn,.kpi-card{break-inside:avoid}
+      .ps-sec h3,.ex-sec-ttl{break-after:avoid}
+      .ex-sec{border-top:1px solid #ddd;page-break-before:auto}
+      .ex-box{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+      .ex-chk.is-done .ex-box{background:#b3122b!important;border-color:#b3122b!important}
+    }
   `;
-  const saveKey='wedding_export_'+encodeURIComponent(caseLbl+'_'+audience);
-  const inlineJs=`(function(){var K=${JSON.stringify(saveKey)},st={};try{st=JSON.parse(localStorage.getItem(K)||'{}');}catch(_){}document.querySelectorAll('input[data-k]').forEach(function(el){var k=el.getAttribute('data-k');if(st[k])el.checked=true;el.addEventListener('change',function(){st[k]=el.checked;try{localStorage.setItem(K,JSON.stringify(st));}catch(_){}});});})();`;
+  // 穩定識別碼（eventId + schemaVersion），改名不遺失勾選紀錄
+  const saveKey=`wedding_plan_${cfg.eventId}_v${cfg.schemaVersion}_${audience}`;
+  const inlineJs=`(function(){var K=${JSON.stringify(saveKey)},st={};try{st=JSON.parse(localStorage.getItem(K)||'{}');}catch(_){}var cbs=[].slice.call(document.querySelectorAll('.ex-chk input[data-k]'));function upd(){var done=0;cbs.forEach(function(el){var lbl=el.parentElement;if(el.checked){done++;lbl.classList.add('is-done');}else{lbl.classList.remove('is-done');}});var p=document.getElementById('exProg');if(p)p.textContent='已完成 '+done+' / '+cbs.length;}cbs.forEach(function(el){var k=el.getAttribute('data-k');if(st[k])el.checked=true;el.addEventListener('change',function(){st[k]=el.checked;try{localStorage.setItem(K,JSON.stringify(st));}catch(_){}upd();});});upd();var clr=document.getElementById('exClear');if(clr)clr.addEventListener('click',function(){if(!confirm('確定清除此份清單的所有勾選紀錄？'))return;st={};cbs.forEach(function(el){el.checked=false;});try{localStorage.removeItem(K);}catch(_){}upd();});var topBtn=document.getElementById('exTop');if(topBtn)topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});var rf=document.getElementById('exRoleFilter');if(rf)rf.addEventListener('click',function(e){var b=e.target.closest('button[data-rf]');if(!b)return;var r=b.getAttribute('data-rf');[].forEach.call(rf.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});[].forEach.call(document.querySelectorAll('.ps-chk-box[data-role]'),function(box){box.style.display=(r==='all'||box.getAttribute('data-role')===r)?'':'none';});});})();`;
   return `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -3811,18 +4308,18 @@ function buildFullExportHtml(audience){
 <title>${esc(docTitle)}</title>
 <style>${css}</style>
 </head>
-<body>
-<div class="ex-bar"><span class="et">囍 ${esc(caseLbl)}｜${esc(audLabel)}</span>${navLinks}<button type="button" onclick="window.print()">🖨️ 列印／存 PDF</button></div>
+<body id="top">
+<div class="ex-bar"><div class="ex-bar-in">${navLinks}<span class="ex-prog" id="exProg">已完成 0 / 0</span><button type="button" class="ex-act" id="exClear">清除勾選</button><button type="button" class="ex-act" id="exTop">↑ 頂部</button><button type="button" class="ex-pri" onclick="window.print()">🖨️ 列印／存 PDF</button></div></div>
 <main class="ex-wrap">
   <div class="ps-hd">
-    <div><h2>婚禮籌備整份總覽（${esc(audLabel)}）</h2><div style="font-size:.85rem;color:#666;margin-top:3px">喜事：${esc(caseLbl)}｜${isSame?'訂結同天（合請喜宴）':'訂結分開辦'}</div></div>
+    <div><h2>${esc(cfg.title)}</h2><div style="font-size:.84rem;color:#666;margin-top:3px">${isSame?'訂結同天（合請喜宴）':'訂結分開辦'}｜${esc(audLabel)}</div></div>
     ${badgeHtml}
   </div>
-  ${renderPrintCaseMeta(c,isMM)}
-  <section class="ex-sec" id="sec-gift"><div class="ex-sec-ttl">一、提親共識・金額試算・禮清單與回禮</div>${giftHtml}</section>
-  <section class="ex-sec" id="sec-eng"><div class="ex-sec-ttl">${isSame?'二、訂結同天完整詳細流程（上午文定＋迎娶喜宴）':'二、訂婚日詳細流程'}</div>${engHtml}</section>
+  ${renderCaseMetaHtml(cfg,isMM)}
+  <section class="ex-sec" id="sec-gift"><div class="ex-sec-ttl">一、總覽、預算與禮清單</div>${overviewHtml}</section>
+  <section class="ex-sec" id="sec-eng"><div class="ex-sec-ttl">${isSame?'二、訂結同天詳細流程（上午文定＋迎娶喜宴）':'二、訂婚日詳細流程'}</div>${engHtml}</section>
   <section class="ex-sec" id="sec-wed"><div class="ex-sec-ttl">${isSame?'三、婚禮重要說明':'三、結婚日重要說明與詳細流程'}</div>${wedHtml}</section>
-  <section class="ex-sec" id="sec-prep"><div class="ex-sec-ttl">四、雙方準備清單核對表（可直接勾選儲存）</div>${prepHtml}</section>
+  <section class="ex-sec" id="sec-prep"><div class="ex-sec-ttl">四、核對清單（依身分類別篩選・穩定綁定勾選）</div><div class="ex-filter" id="exRoleFilter">${roleBtns}</div>${prepHtml}</section>
   <div class="ps-ft"><span>台灣最常見的閩南主流通版＋現代平權簡化版（實際流程以雙方家長協議為準）</span><span>匯出日期：${ds}</span></div>
 </main>
 <script>${inlineJs}<\/script>
@@ -3832,18 +4329,23 @@ function buildFullExportHtml(audience){
 document.getElementById('btnExportHtml').onclick=()=>{
   const aud=printCfg.audience||'couple';
   const isMM=(aud==='matchmaker');
-  const c=curCase();
-  const safeName=caseDisplayTitle(c).replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,40)||'婚禮';
+  const cfg=buildExportConfig();
+  const lint=lintExportConfig(cfg);
+  if(lint.errors.length){
+    const msg='匯出一致性檢查發現以下必填問題：\n• '+lint.errors.join('\n• ')+'\n\n仍要立即匯出嗎？（建議先補齊後再匯出）';
+    if(!confirm(msg)) return;
+  }
+  const safeName=cfg.title.replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,40)||'婚禮';
   const d=new Date();
   const ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
   const html=buildFullExportHtml(aud);
   const blob=new Blob([html],{type:'text/html;charset=utf-8'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download=`婚禮籌備整份_${safeName}_${isMM?'媒人版':'給新人版'}_${ds}.html`;
+  a.download=`${safeName}_${isMM?'主控媒人版':'給新人家長版'}_${ds}.html`;
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1500);
-  setVoiceStatus(`已匯出整份 HTML（${isMM?'媒人版':'給新人版'}）`);
+  setVoiceStatus(`已匯出整份 HTML（${isMM?'主控媒人版':'給新人家長版'}）`);
   setTimeout(()=>setVoiceStatus(''),3200);
 };
 document.getElementById('btnDoPrint').onclick=()=>{
