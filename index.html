@@ -79,12 +79,7 @@
   .spk-mini{border:1.5px solid var(--red);background:#fff;color:var(--red);border-radius:999px;padding:5px 9px;font-size:.78rem;font-weight:800;cursor:pointer;white-space:nowrap;line-height:1.1;transition:background-color .15s,color .15s}
   .spk-mini.pri{background:var(--red);color:#fff}
   .spk-mini.busy{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-  .voice-bar{background:#fff8eb;border-bottom:1px solid var(--line);padding:6px 10px}
-  .voice-in{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:.82rem}
-  .voice-in .vlbl{font-weight:800;color:var(--red)}
-  .voice-in button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:800;cursor:pointer}
-  .voice-in button.on{background:var(--red);border-color:var(--red);color:#fff}
-  .voice-st{font-size:.78rem;color:#8a5a00;font-weight:700;width:100%;text-align:center}
+  .voice-st{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(43,27,24,.92);color:#fff;padding:7px 15px;border-radius:999px;font-size:.82rem;font-weight:700;z-index:70;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
   .voice-st:empty{display:none}
   .pic-card{margin:8px 0;background:#fff;border:1.5px solid var(--line);border-radius:11px;overflow:hidden}
   .pic-card img{display:block;width:100%;height:auto;cursor:zoom-in;background:#f7efe2}
@@ -236,13 +231,13 @@
   .tea-tip li{margin:3px 0}
   .mean{color:var(--muted);font-size:.82rem}
   footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px}
-  @media print{nav,.voice-bar,.bar .btn,#sim,#imgModal,header .xi,.filter{display:none!important}.step-b{display:block!important}.panel:not(.on){display:none!important}.btn,.spk,.spk-grp{display:none!important}body{background:#fff}}
+  @media print{nav,.voice-st,.bar .btn,#sim,#imgModal,header .xi,.filter{display:none!important}.step-b{display:block!important}.panel:not(.on){display:none!important}.btn,.spk,.spk-grp{display:none!important}body{background:#fff}}
 </style>
 </head>
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v3.9</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v4.0</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -256,15 +251,7 @@
     <button data-tab="words"><span class="ico" aria-hidden="true">🗣️</span><span>吉祥話庫</span></button>
   </div>
 </nav>
-
-<div class="voice-bar" aria-label="吉祥話國台語切換">
-  <div class="voice-in">
-    <span class="vlbl">🗣️ 吉祥話切換：</span>
-    <button type="button" data-vlang="tw" class="on">🔊 台語（人聲＋諧音）</button>
-    <button type="button" data-vlang="zh">🇹🇼 國語（純文字）</button>
-    <span class="voice-st" id="voiceStatus"></span>
-  </div>
-</div>
+<div class="voice-st" id="voiceStatus" aria-live="polite"></div>
 
 <main>
   <section class="panel on" id="p-prop">
@@ -726,17 +713,15 @@ function getSayInfo(twText){
   if(e) return {tw:twText,zh:e.zh,tailo:e.tailo,phon:e.phon};
   return {tw:twText,zh:autoToZh(twText),tailo:'',phon:''};
 }
-function voiceLang(){return S.voiceLang==='zh'?'zh':'tw';}
-function sayCardHtml(twText,subLabel,extraStyle){
-  const info=getSayInfo(twText), lang=voiceLang();
-  const mainTxt=(lang==='zh')?info.zh:info.tw;
-  const phonHtml=(lang==='tw'&&info.phon)?`<span class="phon">🗣️ 台語唸法：${esc(info.phon)}</span>`:'';
-  const subHtml=subLabel?`<small>${esc(subLabel)}</small>`:'';
-  const btnHtml=(lang==='tw'&&SAY_AUDIO[twText])?`<div class="spk-grp"><button type="button" class="spk-mini pri" data-t="${esc(twText)}" data-lang="tw" title="台語播放">台 🔊</button></div>`:'';
-  const st=extraStyle?` style="${extraStyle}"`:'';
-  return `<div class="say"${st}><div class="txt">「${esc(mainTxt)}」${phonHtml}${subHtml}</div>${btnHtml}</div>`;
-}
 const SAY_AUDIO=Object.fromEntries(Object.keys(SAY_DICT).map((k,i)=>[k,'audio/s'+String(i+1).padStart(2,'0')+'.mp3']));
+function sayCardHtml(twText,subLabel,extraStyle){
+  const info=getSayInfo(twText);
+  const phonHtml=info.phon?`<span class="phon">🗣️ 台語唸法：${esc(info.phon)}</span>`:'';
+  const subHtml=subLabel?`<small>${esc(subLabel)}</small>`:'';
+  const btnHtml=SAY_AUDIO[twText]?`<div class="spk-grp"><button type="button" class="spk-mini pri" data-t="${esc(twText)}" title="播放台語人聲">台 🔊</button></div>`:'';
+  const st=extraStyle?` style="${extraStyle}"`:'';
+  return `<div class="say"${st}><div class="txt">「${esc(info.zh)}」${phonHtml}${subHtml}</div>${btnHtml}</div>`;
+}
 let twPlayer=null;
 function setVoiceStatus(msg){const el=document.getElementById('voiceStatus'); if(el) el.textContent=msg||'';}
 function speak(twText){
@@ -760,20 +745,9 @@ document.addEventListener('click',e=>{
   const zm=e.target.closest('img[data-zoom]');
   if(zm){e.stopPropagation();openImgModal(zm.dataset.zoom);return;}
   const sb=e.target.closest('.spk-mini,.spk');
-  if(sb){e.stopPropagation();speak(sb.dataset.t,sb.dataset.lang,sb);return;}
-  const vb=e.target.closest('button[data-vlang]');
-  if(vb){
-    if(twPlayer){try{twPlayer.pause();twPlayer.currentTime=0;}catch(_){}}
-    setVoiceStatus('');
-    S.voiceLang=vb.dataset.vlang; save();
-    updateVoiceBar();
-    renderAll();
-    if(document.getElementById('sim').classList.contains('on')) drawSim();
-  }
+  if(sb){e.stopPropagation();speak(sb.dataset.t);return;}
 });
 function updateVoiceBar(){
-  const l=voiceLang();
-  document.querySelectorAll('.voice-in button[data-vlang]').forEach(b=>b.classList.toggle('on',b.dataset.vlang===l));
   const pi=document.getElementById('propIntroSay');
   if(pi) pi.innerHTML=sayCardHtml('今仔日兩家坐落來參詳婚事，以新人幸福圓滿為主，咱逐項講清楚、歡喜結親家喔！','提親開場媒人話術');
 }
@@ -1026,7 +1000,7 @@ function drawSim(){
   body.innerHTML=`
     <div class="time">第 ${sim.i+1} / ${n} 步　⏰ ${s.timeLabel?esc(s.timeLabel):fmt(start,s.off)}　📍${esc(s.tag)}</div>
     <h2>${esc(s.title)}</h2>
-    ${s.say.map(w=>{const inf=getSayInfo(w.t), lg=voiceLang(); return `<div class="sim-say">「${esc(lg==='zh'?inf.zh:inf.tw)}」${lg==='tw'&&inf.phon?`<span class="phon">🗣️ ${esc(inf.phon)}</span>`:''}<small>${esc(w.r)}</small>${lg==='tw'&&SAY_AUDIO[w.t]?`<div class="spk-grp"><button type="button" class="spk-mini pri" data-t="${esc(w.t)}" data-lang="tw">台 🔊</button></div>`:''}</div>`;}).join('')}
+    ${s.say.map(w=>{const inf=getSayInfo(w.t); return `<div class="sim-say">「${esc(inf.zh)}」${inf.phon?`<span class="phon">🗣️ 台語唸法：${esc(inf.phon)}</span>`:''}<small>${esc(w.r)}</small>${SAY_AUDIO[w.t]?`<div class="spk-grp"><button type="button" class="spk-mini pri" data-t="${esc(w.t)}">台 🔊</button></div>`:''}</div>`;}).join('')}
     <div class="box"><h4>📋 媒人要做的事</h4><ul>${s.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
     ${s.note?`<div class="box"><h4>💡 小提醒</h4>${esc(s.note)}</div>`:''}
     <details class="sim-origin"><summary>📖 習俗典故（點此展開向長輩說明）</summary><p>${esc(inferStepOrigin(s))}</p></details>
@@ -1420,7 +1394,7 @@ function wedMeaningHtml(){
       <li><b>13:30～15:30 拍類婚紗／外拍</b>：趁全妝、禮服、婚攝與伴郎伴娘都在，去飯店大廳、花園、咖啡廳或公園拍類婚紗與全家福，CP 值最高！</li>
       <li><b>15:30～16:30 進宴會廳彩排補妝</b>：回新娘房補妝換造型、與主持人彩排進場與音樂，17:30 迎賓開席。</li>
     </ul>
-    ${sayCardHtml(WED_MEANING_TALK,'媒人現場說明話術（可於頂部切換台語／國語文字）','margin-top:4px;font-size:.9rem')}
+    ${sayCardHtml(WED_MEANING_TALK,'媒人現場說明話術','margin-top:4px;font-size:.9rem')}
   </div>`;
 }
 function renderWedGuideHtml(){
@@ -2063,7 +2037,7 @@ function renderGiftOpts(){
             <li><b>三種作法任選</b>：<b>雙向奉茶</b>（新人一起敬雙方父母最溫馨）／<b>傳統奉茶</b>（當作長輩發見面紅包的趣味互動）／<b>省略不奉茶</b>（直接寒暄、交換婚戒與合照）。</li>
           </ul>
           ${picCardHtml('tea')}
-          ${sayCardHtml(talk,'媒人現場說明話術（可於頂部切換台語／國語文字）','margin-top:4px;font-size:.92rem')}
+          ${sayCardHtml(talk,'媒人現場說明話術','margin-top:4px;font-size:.92rem')}
         </div>`;
       }
       if(k==='wedMeal'){
@@ -2114,7 +2088,7 @@ function renderGiftOpts(){
                 <br>③ <b>併入訂婚前見面交付</b>（事前電話跟女方父母說明即可）。</li>
             </ul>
             ${picCardHtml('cards')}
-            ${sayCardHtml(sdTalk,'媒人現場說明話術（可於頂部切換台語／國語文字）','margin-top:4px;font-size:.9rem')}
+            ${sayCardHtml(sdTalk,'媒人現場說明話術','margin-top:4px;font-size:.9rem')}
           </div>`;
         }
       }
@@ -2150,7 +2124,7 @@ function renderGiftOpts(){
                 <br>③ <b>無傳統迎娶／開明家庭</b>：事前告知長輩不介意即可改一般喜帖或口頭正式邀請。</li>
             </ul>
             ${picCardHtml('cards')}
-            ${sayCardHtml(invTalk,'媒人現場說明話術（可於頂部切換台語／國語文字）','margin-top:4px;font-size:.9rem')}
+            ${sayCardHtml(invTalk,'媒人現場說明話術','margin-top:4px;font-size:.9rem')}
           </div>`;
         }
       }
