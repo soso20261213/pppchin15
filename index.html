@@ -242,7 +242,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v3.8</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v3.9</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -259,9 +259,9 @@
 
 <div class="voice-bar" aria-label="吉祥話國台語切換">
   <div class="voice-in">
-    <span class="vlbl">🔊 吉祥話語音：</span>
-    <button type="button" data-vlang="tw" class="on">🗣️ 台語（人聲＋諧音）</button>
-    <button type="button" data-vlang="zh">🇹🇼 國語（順口版）</button>
+    <span class="vlbl">🗣️ 吉祥話切換：</span>
+    <button type="button" data-vlang="tw" class="on">🔊 台語（人聲＋諧音）</button>
+    <button type="button" data-vlang="zh">🇹🇼 國語（純文字）</button>
     <span class="voice-st" id="voiceStatus"></span>
   </div>
 </div>
@@ -732,73 +732,29 @@ function sayCardHtml(twText,subLabel,extraStyle){
   const mainTxt=(lang==='zh')?info.zh:info.tw;
   const phonHtml=(lang==='tw'&&info.phon)?`<span class="phon">🗣️ 台語唸法：${esc(info.phon)}</span>`:'';
   const subHtml=subLabel?`<small>${esc(subLabel)}</small>`:'';
+  const btnHtml=(lang==='tw'&&SAY_AUDIO[twText])?`<div class="spk-grp"><button type="button" class="spk-mini pri" data-t="${esc(twText)}" data-lang="tw" title="台語播放">台 🔊</button></div>`:'';
   const st=extraStyle?` style="${extraStyle}"`:'';
-  return `<div class="say"${st}><div class="txt">「${esc(mainTxt)}」${phonHtml}${subHtml}</div><div class="spk-grp"><button type="button" class="spk-mini ${lang==='zh'?'pri':''}" data-t="${esc(twText)}" data-lang="zh" title="用國語朗讀">國 🔊</button><button type="button" class="spk-mini ${lang==='tw'?'pri':''}" data-t="${esc(twText)}" data-lang="tw" title="用台語播放">台 🔊</button></div></div>`;
+  return `<div class="say"${st}><div class="txt">「${esc(mainTxt)}」${phonHtml}${subHtml}</div>${btnHtml}</div>`;
 }
-let curAudio=null;
-const twAudioCache={};
+const SAY_AUDIO=Object.fromEntries(Object.keys(SAY_DICT).map((k,i)=>[k,'audio/s'+String(i+1).padStart(2,'0')+'.mp3']));
+let twPlayer=null;
 function setVoiceStatus(msg){const el=document.getElementById('voiceStatus'); if(el) el.textContent=msg||'';}
-function speakZh(text){
-  if(!('speechSynthesis' in window)){setVoiceStatus('此瀏覽器不支援國語朗讀');return;}
-  if(curAudio){try{curAudio.pause();curAudio.currentTime=0;}catch(_){}}
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='zh-TW'; u.rate=.92;
-  setVoiceStatus('🔊 國語朗讀中…');
-  u.onend=()=>setVoiceStatus('');
-  u.onerror=()=>setVoiceStatus('');
-  speechSynthesis.speak(u);
-}
-function speak(twText,forceLang,btnEl){
-  const lang=forceLang||voiceLang();
-  const info=getSayInfo(twText);
-  if(lang==='zh'){speakZh(info.zh);return;}
-  if(curAudio){try{curAudio.pause();curAudio.currentTime=0;}catch(_){}}
-  if('speechSynthesis' in window) speechSynthesis.cancel();
-
-  // 若無對應臺羅或離線，先試裝置內建台語，再溫和降級為國語輔助並提醒看諧音
-  if(!info.tailo||(typeof navigator!=='undefined'&&navigator.onLine===false)){
-    setVoiceStatus('📶 離線或長段話術：改用國語輔助播放（可看下方台語唸法）');
-    speakZh(info.zh);
-    return;
+function speak(twText){
+  const localSrc=SAY_AUDIO[twText];
+  if(!localSrc) return;
+  if(!twPlayer){
+    twPlayer=new Audio();
+    twPlayer.preload='auto';
   }
-  const url='https://hapsing.ithuan.tw/bangtsam?taibun='+encodeURIComponent(info.tailo);
-  const playAudio=au=>{
-    curAudio=au;
-    au.currentTime=0;
-    const p=au.play();
-    setVoiceStatus('🔊 台語人聲播放中（意傳媠聲）');
-    if(p&&p.catch) p.catch(()=>{
-      setVoiceStatus('📶 裝置限制自動播放或忙線，改國語輔助（可看下方台語唸法）');
-      speakZh(info.zh);
-    });
-  };
-  if(twAudioCache[url]){playAudio(twAudioCache[url]);return;}
-  if(btnEl){btnEl.classList.add('busy');btnEl.textContent='⏳';}
-  setVoiceStatus('⏳ 正在載入台語人聲（首次約 5～15 秒，可先看下方諧音唸法）…');
-  const au=new Audio(url);
-  let settled=false;
-  const restore=()=>{if(btnEl){btnEl.classList.remove('busy');btnEl.textContent='台 🔊';}};
-  const timer=setTimeout(()=>{
-    if(settled) return;
-    settled=true; restore();
-    try{au.pause();}catch(_){}
-    setVoiceStatus('📶 台語語音伺服器較忙，已改國語輔助播放（可看下方台語唸法）');
-    speakZh(info.zh);
-  },25000);
-  au.oncanplaythrough=()=>{
-    if(settled) return;
-    settled=true; clearTimeout(timer); restore();
-    twAudioCache[url]=au;
-    playAudio(au);
-  };
-  au.onended=()=>setVoiceStatus('');
-  au.onerror=()=>{
-    if(settled) return;
-    settled=true; clearTimeout(timer); restore();
-    setVoiceStatus('📶 台語語音暫時忙線，已改國語輔助播放（可看下方台語唸法）');
-    speakZh(info.zh);
-  };
-  au.load();
+  try{twPlayer.pause();}catch(_){}
+  twPlayer.onended=()=>setVoiceStatus('');
+  twPlayer.onerror=()=>setVoiceStatus('📶 音檔載入失敗，請重新整理後再試');
+  twPlayer.src=localSrc;
+  setVoiceStatus('🔊 台語人聲播放中…');
+  const p=twPlayer.play();
+  if(p&&p.catch){
+    p.catch(()=>setVoiceStatus('📶 請再點一次「台 🔊」開始播放'));
+  }
 }
 document.addEventListener('click',e=>{
   const zm=e.target.closest('img[data-zoom]');
@@ -807,6 +763,8 @@ document.addEventListener('click',e=>{
   if(sb){e.stopPropagation();speak(sb.dataset.t,sb.dataset.lang,sb);return;}
   const vb=e.target.closest('button[data-vlang]');
   if(vb){
+    if(twPlayer){try{twPlayer.pause();twPlayer.currentTime=0;}catch(_){}}
+    setVoiceStatus('');
     S.voiceLang=vb.dataset.vlang; save();
     updateVoiceBar();
     renderAll();
@@ -1043,7 +1001,7 @@ function openSim(k){
 function closeSim(){
   document.getElementById('sim').classList.remove('on');
   document.body.style.overflow='';
-  speechSynthesis&&speechSynthesis.cancel();
+  if(twPlayer){try{twPlayer.pause();twPlayer.currentTime=0;}catch(_){}}
   const tab=(sim.k==='eng_eq'||sim.k==='eng_custom')?'eng':((sim.k==='wed_sameday'||sim.k==='wed_custom')?'wed':sim.k);
   renderFlow(tab);
 }
@@ -1068,7 +1026,7 @@ function drawSim(){
   body.innerHTML=`
     <div class="time">第 ${sim.i+1} / ${n} 步　⏰ ${s.timeLabel?esc(s.timeLabel):fmt(start,s.off)}　📍${esc(s.tag)}</div>
     <h2>${esc(s.title)}</h2>
-    ${s.say.map(w=>{const inf=getSayInfo(w.t), lg=voiceLang(); return `<div class="sim-say">「${esc(lg==='zh'?inf.zh:inf.tw)}」${lg==='tw'&&inf.phon?`<span class="phon">🗣️ ${esc(inf.phon)}</span>`:''}<small>${esc(w.r)}</small><div class="spk-grp"><button type="button" class="spk-mini ${lg==='zh'?'pri':''}" data-t="${esc(w.t)}" data-lang="zh">國 🔊</button><button type="button" class="spk-mini ${lg==='tw'?'pri':''}" data-t="${esc(w.t)}" data-lang="tw">台 🔊</button></div></div>`;}).join('')}
+    ${s.say.map(w=>{const inf=getSayInfo(w.t), lg=voiceLang(); return `<div class="sim-say">「${esc(lg==='zh'?inf.zh:inf.tw)}」${lg==='tw'&&inf.phon?`<span class="phon">🗣️ ${esc(inf.phon)}</span>`:''}<small>${esc(w.r)}</small>${lg==='tw'&&SAY_AUDIO[w.t]?`<div class="spk-grp"><button type="button" class="spk-mini pri" data-t="${esc(w.t)}" data-lang="tw">台 🔊</button></div>`:''}</div>`;}).join('')}
     <div class="box"><h4>📋 媒人要做的事</h4><ul>${s.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
     ${s.note?`<div class="box"><h4>💡 小提醒</h4>${esc(s.note)}</div>`:''}
     <details class="sim-origin"><summary>📖 習俗典故（點此展開向長輩說明）</summary><p>${esc(inferStepOrigin(s))}</p></details>
@@ -1462,7 +1420,7 @@ function wedMeaningHtml(){
       <li><b>13:30～15:30 拍類婚紗／外拍</b>：趁全妝、禮服、婚攝與伴郎伴娘都在，去飯店大廳、花園、咖啡廳或公園拍類婚紗與全家福，CP 值最高！</li>
       <li><b>15:30～16:30 進宴會廳彩排補妝</b>：回新娘房補妝換造型、與主持人彩排進場與音樂，17:30 迎賓開席。</li>
     </ul>
-    ${sayCardHtml(WED_MEANING_TALK,'點右側按鈕可選國語或台語播放','margin-top:4px;font-size:.9rem')}
+    ${sayCardHtml(WED_MEANING_TALK,'媒人現場說明話術（可於頂部切換台語／國語文字）','margin-top:4px;font-size:.9rem')}
   </div>`;
 }
 function renderWedGuideHtml(){
@@ -2105,7 +2063,7 @@ function renderGiftOpts(){
             <li><b>三種作法任選</b>：<b>雙向奉茶</b>（新人一起敬雙方父母最溫馨）／<b>傳統奉茶</b>（當作長輩發見面紅包的趣味互動）／<b>省略不奉茶</b>（直接寒暄、交換婚戒與合照）。</li>
           </ul>
           ${picCardHtml('tea')}
-          ${sayCardHtml(talk,'點右側按鈕可選國語或台語播放','margin-top:4px;font-size:.92rem')}
+          ${sayCardHtml(talk,'媒人現場說明話術（可於頂部切換台語／國語文字）','margin-top:4px;font-size:.92rem')}
         </div>`;
       }
       if(k==='wedMeal'){
@@ -2156,7 +2114,7 @@ function renderGiftOpts(){
                 <br>③ <b>併入訂婚前見面交付</b>（事前電話跟女方父母說明即可）。</li>
             </ul>
             ${picCardHtml('cards')}
-            ${sayCardHtml(sdTalk,'點右側按鈕可選國語或台語播放','margin-top:4px;font-size:.9rem')}
+            ${sayCardHtml(sdTalk,'媒人現場說明話術（可於頂部切換台語／國語文字）','margin-top:4px;font-size:.9rem')}
           </div>`;
         }
       }
@@ -2192,7 +2150,7 @@ function renderGiftOpts(){
                 <br>③ <b>無傳統迎娶／開明家庭</b>：事前告知長輩不介意即可改一般喜帖或口頭正式邀請。</li>
             </ul>
             ${picCardHtml('cards')}
-            ${sayCardHtml(invTalk,'點右側按鈕可選國語或台語播放','margin-top:4px;font-size:.9rem')}
+            ${sayCardHtml(invTalk,'媒人現場說明話術（可於頂部切換台語／國語文字）','margin-top:4px;font-size:.9rem')}
           </div>`;
         }
       }
