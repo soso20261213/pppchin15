@@ -348,7 +348,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v5.2</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v5.3</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -362,11 +362,11 @@
     <button data-tab="words"><span class="ico" aria-hidden="true">🗣️</span><span>吉祥話庫</span></button>
   </div>
 </nav>
-<div class="case-bar" aria-label="案件存檔與快速導航">
+<div class="case-bar" aria-label="喜事存檔與快速導航">
   <div class="case-in">
-    <span class="clbl">📂 案件存檔：</span>
-    <select id="caseSel" aria-label="切換案件或備案"></select>
-    <button type="button" class="btn sm" id="btnToggleCase">📋 案件資料／備案＆導航 ▾</button>
+    <span class="clbl">囍 喜事存檔：</span>
+    <select id="caseSel" aria-label="切換喜事或備案"></select>
+    <button type="button" class="btn sm" id="btnToggleCase">📋 喜事資料／備案＆導航 ▾</button>
     <button type="button" class="btn gold sm" id="btnOpenPrint">🖨️ 列印給新人／媒人版</button>
     <span id="quickNavLinks" style="display:inline-flex;gap:5px;flex-wrap:wrap"></span>
   </div>
@@ -375,9 +375,9 @@
 
 <main>
   <div class="print-case" id="printCaseInfo"></div>
-  <section class="case-drawer" id="caseDrawer" aria-label="案件資料庫與新人地址管理">
+  <section class="case-drawer" id="caseDrawer" aria-label="喜事資料庫與新人地址管理">
     <div class="setup-hd" style="margin-bottom:8px">
-      <h3>📂 媒人案件資料庫（多組新人／雙備案存檔・自動儲存）</h3>
+      <h3>囍 媒人喜事資料庫（多組新人／雙備案存檔・自動儲存）</h3>
       <button type="button" class="btn ghost sm" id="btnCloseCase">收合 ▴</button>
     </div>
     <div class="case-actions">
@@ -389,7 +389,7 @@
       <input type="file" id="importDbInp" accept=".json,application/json" style="display:none">
     </div>
     <div class="case-form" id="caseForm">
-      <div class="cf-fld full"><label for="cf-caseName">📌 案件／備案名稱（例：林小明＆陳小美－備案A古禮）</label><input type="text" id="cf-caseName" data-cf="caseName" placeholder="輸入案件或備案名稱"></div>
+      <div class="cf-fld full"><label for="cf-caseName">📌 喜事／備案名稱（例：林小明＆陳小美－備案A古禮）</label><input type="text" id="cf-caseName" data-cf="caseName" placeholder="輸入喜事或備案名稱"></div>
       <div class="cf-fld"><label for="cf-groom">🤵 新郎姓名</label><input type="text" id="cf-groom" data-cf="groom" placeholder="例：林小明"></div>
       <div class="cf-fld"><label for="cf-bride">👰 新娘姓名</label><input type="text" id="cf-bride" data-cf="bride" placeholder="例：陳小美"></div>
       <div class="cf-fld"><label for="cf-groomParents">👨‍👩‍👦 男方主婚人（父／母）</label><input type="text" id="cf-groomParents" data-cf="groomParents" placeholder="例：林大雄、張淑芬"></div>
@@ -403,7 +403,7 @@
       <div class="cf-fld full"><label for="cf-venueAddr">🍽️ 喜宴／餐廳名稱與地址（選填）</label><div class="cf-row"><input type="text" id="cf-venueAddr" data-cf="venueAddr" placeholder="例：台中林酒店 台中市西屯區朝富路99號"><a id="lk-venueAddr" class="nav-chip dis" target="_blank" rel="noopener" href="#">🧭 導航</a></div></div>
       <div class="cf-fld full"><label for="cf-memo">📝 備案重點／停車與媒人備忘錄</label><textarea id="cf-memo" data-cf="memo" rows="2" placeholder="例：方案A走收小聘退大聘；女方社區大廳可臨停禮車"></textarea></div>
     </div>
-    <div style="font-weight:800;font-size:.86rem;color:var(--red);margin-top:12px">📚 已存檔的所有案件與備案（點選切換，每個案件獨立儲存提親／流程／準備清單）</div>
+    <div style="font-weight:800;font-size:.86rem;color:var(--red);margin-top:12px">📚 已存檔的所有喜事與備案（點選切換，每組喜事獨立儲存提親／流程／準備清單）</div>
     <div class="case-list" id="caseList"></div>
   </section>
   <section class="panel on" id="p-prop">
@@ -769,7 +769,7 @@ const CHECKLISTS = {
   'cl-ask':['訂婚／結婚吉時（含出發、抵達、進門時間）','聘金收多少、退多少，大小聘如何處理','六禮／十二禮要準備哪些','禮車車隊數量（若遇單數或 4 台，哪幾台不結彩當工作車）與座位安排','伴郎、伴娘與花童人數，以及各份紅包由男方、女方或新人統一準備','女方回禮（頭尾）內容','是否有闖關、潑水、丟扇、過火爐踩瓦片等儀式','好命婆、端橘子／蘋果的晚輩或孩童（男女童皆可）是誰','喜宴桌次、午宴或晚宴（晚宴空檔安排）、媒人座位與是否上台致詞']
 };
 
-/* ================= 多案件／雙備案資料庫與狀態 ================= */
+/* ================= 多組喜事／雙備案資料庫與狀態 ================= */
 const KEY='matchmaker_sim_v1';
 const DB_KEY='matchmaker_db_v2';
 function mapUrl(addr){return addr&&addr.trim()?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr.trim()):'';}
@@ -777,7 +777,7 @@ function telUrl(ph){return ph&&ph.trim()?'tel:'+ph.trim().replace(/[^\d+*#]/g,''
 function newCaseObj(name,stateCopy){
   return {
     id:'c_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),
-    caseName:name||'預設案件（方案 A）',
+    caseName:name||'預設喜事（方案 A）',
     groom:'',bride:'',groomParents:'',brideParents:'',
     groomPhone:'',bridePhone:'',groomAddr:'',brideAddr:'',venueAddr:'',
     engDate:'',wedDate:'',memo:'',
@@ -791,9 +791,10 @@ if(!DB||!Array.isArray(DB.cases)||!DB.cases.length){
   let oldS={};
   try{oldS=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(_){oldS={};}
   oldS.done=oldS.done||{}; oldS.cl=oldS.cl||{}; oldS.start=oldS.start||{};
-  const first=newCaseObj('預設案件（目前設定）',oldS);
+  const first=newCaseObj('預設喜事（目前設定）',oldS);
   DB={activeId:first.id,cases:[first]};
 }
+DB.cases.forEach(x=>{if(x.caseName==='預設案件（目前設定）') x.caseName='預設喜事（目前設定）'; else if(x.caseName==='預設案件（方案 A）') x.caseName='預設喜事（方案 A）';});
 function curCase(){
   let c=DB.cases.find(x=>x.id===DB.activeId);
   if(!c){c=DB.cases[0];DB.activeId=c.id;}
@@ -815,7 +816,7 @@ function caseDisplayTitle(c){
   const pair=(c.groom||c.bride)?`${c.groom||'新郎'}＆${c.bride||'新娘'}`:'';
   const nm=(c.caseName||'').trim();
   if(nm&&pair&&!nm.includes(c.groom||'\0')&&!nm.includes(c.bride||'\0')) return `${nm}（${pair}）`;
-  return nm||pair||'未命名案件';
+  return nm||pair||'未命名喜事';
 }
 function renderCaseBannerHtml(){
   const c=curCase();
@@ -888,7 +889,7 @@ function renderCaseUi(syncInputs){
         x.venueAddr?`<a class="nav-chip" target="_blank" rel="noopener" href="${mapUrl(x.venueAddr)}">🧭 宴客</a>`:''
       ].filter(Boolean).join(' ');
       return `<div class="case-item ${on?'on':''}">
-        <div class="ci-top"><span class="ci-ttl">${esc(caseDisplayTitle(x))}</span>${on?'<span class="rec-tag">目前使用中</span>':`<button type="button" class="btn sm" data-switch-case="${esc(x.id)}">切換此案</button>`}</div>
+        <div class="ci-top"><span class="ci-ttl">${esc(caseDisplayTitle(x))}</span>${on?'<span class="rec-tag">目前使用中</span>':`<button type="button" class="btn sm" data-switch-case="${esc(x.id)}">切換這組</button>`}</div>
         <div>${(x.groom||x.bride)?`新人：<b>${esc(x.groom||'—')} ＆ ${esc(x.bride||'—')}</b>｜`:''}${esc(dayLbl)}・${esc(pinLbl)}</div>
         ${(x.groomParents||x.brideParents)?`<div style="color:var(--muted)">主婚人：男方 ${esc(x.groomParents||'—')} ／ 女方 ${esc(x.brideParents||'—')}</div>`:''}
         ${(x.engDate||x.wedDate)?`<div style="color:var(--muted)">${x.engDate?`訂婚 ${esc(x.engDate)} `:''}${x.wedDate?`結婚 ${esc(x.wedDate)}`:''}</div>`:''}
@@ -1627,7 +1628,7 @@ document.getElementById('prepSummary').addEventListener('click',e=>{
   if(e.target.dataset.pgo==='prop'){document.querySelector('nav button[data-tab="prop"]').click();}
 });
 document.getElementById('p-prep').addEventListener('change',e=>{if(e.target.dataset.c){S.cl[e.target.dataset.c]=e.target.checked;save();renderCL();}});
-document.getElementById('resetAll').onclick=()=>{if(confirm('確定清除「目前案件」的所有勾選與完成紀錄？')){S.done={};S.cl={};save();renderAll();}};
+document.getElementById('resetAll').onclick=()=>{if(confirm('確定清除「目前喜事」的所有勾選與完成紀錄？')){S.done={};S.cl={};save();renderAll();}};
 
 /* ================= 吉祥話庫 ================= */
 let wf='all';
@@ -3287,13 +3288,13 @@ document.getElementById('giftOut').addEventListener('click',e=>{
   }
 });
 
-/* ================= 案件資料庫事件 ================= */
+/* ================= 喜事資料庫事件 ================= */
 document.getElementById('caseSel').onchange=e=>switchCaseById(e.target.value);
 const toggleDrawer=(force)=>{
   const dr=document.getElementById('caseDrawer'), btn=document.getElementById('btnToggleCase');
   const open=(force!==undefined)?force:!dr.classList.contains('on');
   dr.classList.toggle('on',open);
-  if(btn) btn.textContent=`📋 案件資料／備案＆導航 ${open?'▴':'▾'}`;
+  if(btn) btn.textContent=`📋 喜事資料／備案＆導航 ${open?'▴':'▾'}`;
   if(open) renderCaseUi(true);
 };
 document.getElementById('btnToggleCase').onclick=()=>toggleDrawer();
@@ -3312,7 +3313,7 @@ document.getElementById('caseList').addEventListener('click',e=>{
 });
 document.getElementById('btnNewCase').onclick=()=>{
   const n=DB.cases.length+1;
-  const nc=newCaseObj(`新案件 #${n}`,{done:{},cl:{},start:{},gift:JSON.parse(JSON.stringify(PRESETS.mainstream))});
+  const nc=newCaseObj(`新喜事 #${n}`,{done:{},cl:{},start:{},gift:JSON.parse(JSON.stringify(PRESETS.mainstream))});
   DB.cases.push(nc);
   DB.activeId=nc.id;
   S=curCase().state;
@@ -3321,7 +3322,7 @@ document.getElementById('btnNewCase').onclick=()=>{
 };
 document.getElementById('btnDupCase').onclick=()=>{
   const src=curCase();
-  const base=(src.caseName||'案件').replace(/（備案\s*\d+）$/,'').trim();
+  const base=(src.caseName||'喜事').replace(/（備案\s*\d+）$/,'').trim();
   const nc=JSON.parse(JSON.stringify(src));
   nc.id='c_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
   nc.caseName=`${base}（備案 ${DB.cases.length+1}）`;
@@ -3333,7 +3334,7 @@ document.getElementById('btnDupCase').onclick=()=>{
   const inp=document.getElementById('cf-caseName'); if(inp){inp.focus();inp.select();}
 };
 document.getElementById('btnDelCase').onclick=()=>{
-  if(DB.cases.length<=1){alert('至少需要保留 1 組案件存檔喔！');return;}
+  if(DB.cases.length<=1){alert('至少需要保留 1 組喜事存檔喔！');return;}
   const c=curCase();
   if(!confirm(`確定刪除存檔「${caseDisplayTitle(c)}」？此動作無法復原。`)) return;
   DB.cases=DB.cases.filter(x=>x.id!==c.id);
@@ -3348,7 +3349,7 @@ document.getElementById('btnExportDb').onclick=()=>{
   const d=new Date();
   const ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
   a.href=URL.createObjectURL(blob);
-  a.download=`媒人案件資料庫_${ds}.json`;
+  a.download=`媒人喜事資料庫_${ds}.json`;
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 };
@@ -3360,13 +3361,13 @@ document.getElementById('importDbInp').onchange=e=>{
     try{
       const parsed=JSON.parse(rd.result);
       if(!parsed||!Array.isArray(parsed.cases)||!parsed.cases.length) throw new Error('格式不符');
-      if(!confirm(`將匯入 ${parsed.cases.length} 組案件存檔（會覆蓋目前本機存檔），確定匯入？`)) return;
+      if(!confirm(`將匯入 ${parsed.cases.length} 組喜事存檔（會覆蓋目前本機存檔），確定匯入？`)) return;
       DB=parsed;
       if(!DB.cases.some(x=>x.id===DB.activeId)) DB.activeId=DB.cases[0].id;
       S=curCase().state;
       save();renderAll();renderCaseUi(true);
-      alert(`已成功匯入 ${DB.cases.length} 組案件存檔！`);
-    }catch(err){alert('匯入失敗：檔案不是有效的媒人案件資料庫 JSON。');}
+      alert(`已成功匯入 ${DB.cases.length} 組喜事存檔！`);
+    }catch(err){alert('匯入失敗：檔案不是有效的媒人喜事資料庫 JSON。');}
     e.target.value='';
   };
   rd.readAsText(file);
@@ -3552,7 +3553,7 @@ function buildPrintSheetHtml(scope,audience){
   const d=new Date();
   const ds=`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
   return `<div class="ps-hd">
-      <div><h2>${esc(titleMap[scope]||titleMap.all_summary)}</h2><div style="font-size:.82rem;color:#666;margin-top:2px">案件：${esc(caseDisplayTitle(c))}</div></div>
+      <div><h2>${esc(titleMap[scope]||titleMap.all_summary)}</h2><div style="font-size:.82rem;color:#666;margin-top:2px">喜事：${esc(caseDisplayTitle(c))}</div></div>
       ${badgeHtml}
     </div>
     ${renderPrintCaseMeta(c,isMM)}
