@@ -196,7 +196,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v3.0</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v3.1</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -259,6 +259,15 @@
         <li>收下時說：「多謝！祝恁兩家親情好、新人幸福美滿。」</li>
       </ul>
     </div>
+    <div class="card" data-role="mm"><h3>🧧 伴郎・伴娘・花童・工作車紅包事前速查</h3>
+      <ul>
+        <li><b>🤵 伴郎紅包</b>：通常由<b>男方（或新人）</b>準備，每人約 <b>1,200～3,600 元</b>（雙數），感謝協助迎娶、搬運與擋酒；多於迎娶完成或喜宴後私下致贈。</li>
+        <li><b>👰 伴娘紅包</b>：通常由<b>女方（或新人）</b>準備，每人約 <b>1,200～3,600 元</b>（雙數），感謝早起陪嫁、幫顧婚紗與保管小物（如租借金飾）；男方亦可另包討喜小紅包（600～1,200 元）更體面。</li>
+        <li><b>👧👦 花童紅包</b>：依花童所屬親友由該方或<b>新人統一準備</b>，每人約 <b>600～1,200 元</b>（雙數），可加贈小玩具或糖果禮盒，進場後交給花童家長。</li>
+        <li><b>🚗 禮車與工作車司機紅包</b>：禮車司機約 <b>1,200～3,600 元</b>；因車數不吉利而<b>「不結彩」改當工作車／攝影車</b>的司機，同樣要預備雙數紅包（約 1,200～2,000 元）致謝！</li>
+        <li><b>💡 媒人事前提醒</b>：所有紅包袋務必提前貼上小便利貼註明對象並分袋裝好，交給專人（總召或伴郎）保管發放，避免當天手忙腳亂。</li>
+      </ul>
+    </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn gold" onclick="window.print()">🖨️ 列印準備清單</button>
       <button class="btn ghost" id="resetAll">清除所有勾選紀錄</button>
@@ -294,11 +303,11 @@ const FLOWS = {
     name:'訂婚日', icon:'💍', defStart:'09:00',
     steps:[
       {off:-60,title:'出發前最後確認',tag:'男方家',
-       origin:'台灣婚俗講究「好事成雙」，不論禮車數量、搬聘禮親友或紅包金額皆取雙數（常用 2、6、12，避開 4），代表成雙成對、圓滿吉利。',
-       todo:['到男方家集合，確認吉時與出發時間','依清單點交聘禮：大小聘金、喜餅、六禮或十二禮','確認車隊數量（雙數，多為 6 或 12 輛）與誰坐哪台車','準備好迎賓紅包、壓茶甌紅包，提醒男方家長'],
+       origin:'台灣婚俗講究「好事成雙」，不論禮車數量、搬聘禮親友或紅包金額皆取雙數（常用 2、6、12，避開 4）。若實際車輛遇到單數或 4 台等不吉利數字，實務解法是把多出的車「不綁車頭彩與門把花（不結彩）」改作工作車／攝影車，不計入正式禮車數。',
+       todo:['到男方家集合，確認吉時與出發時間','依清單點交聘禮：大小聘金、喜餅、六禮或十二禮','確認正式結彩禮車為雙數（2、6 或 12 輛，避開 4）；若遇不吉利車數（如 3、4、5、7 台），將多出車輛「不結彩」改當工作車／攝影車','準備好迎賓紅包、壓茶甌紅包、司機／工作車紅包，提醒男方家長'],
        say:[{t:'今仔日好日子，兩姓結親成好事！',r:'出發前對男方家人打氣'}],
-       note:'聘禮清單最好列印兩份，男女方各一份，點交時才不會漏。',
-       q:{q:'車隊數量一般安排幾台比較吉利？',o:['5 台','6 台','7 台'],a:1,e:'婚禮講究「好事成雙」，車隊多用雙數 6 或 12 台。'}},
+       note:'聘禮清單最好列印兩份，男女方各一份；若總車數為 4 台，可只結彩 2 台當正式禮車，另外 2 台不結彩當工作車。',
+       q:{q:'禮車實際湊出 4 台或 5 台（不吉利數字）時，最常見的解決辦法是？',o:['硬開 4 台全綁車頭彩','將多出來的車「不結彩」改作工作車／攝影車，正式結彩禮車維持雙數 2 或 6 台','臨時把親友趕下車'],a:1,e:'只有綁車頭彩與門把花的才算正式禮車；多出的車不結彩改當工作車，既吉利又不浪費運力！'}},
       {off:0,title:'男方出發',tag:'車隊',
        origin:'出發鳴炮古稱「排炮報喜」，一方面向天地祖先宣告吉時起行、驅邪避煞，另一方面也作為通知女方「車隊已出發」的喜氣信號。',
        todo:['吉時一到，提醒鳴炮出發','媒人通常坐在男方第一或第二台車，負責帶路','途中跟女方聯絡，回報預計抵達時間'],
@@ -406,10 +415,10 @@ const FLOWS = {
     name:'結婚日', icon:'🎎', defStart:'08:00',
     steps:[
       {off:-60,title:'男方祭祖・出發前確認',tag:'男方家',
-       origin:'禮車綁「帶根帶葉青竹」象徵有頭有尾、節節高升與貞潔；竹上綁「生豬肉（三層肉）」則是古俗用來餵食迎娶路上的凶神「白虎煞」，保佑車隊一路平安。',
-       todo:['男方祭祖，稟告今日迎娶','確認禮車布置、車隊數量（雙數）','禮車頭掛「帶根青竹」綁豬肉（防白虎），依家庭習俗準備','確認米篩、黑傘、扇子、喜糖、紅包都在車上'],
+       origin:'禮車取雙數（2、6、12 輛，避開 4），若實際車數遇到單數或 4 台不吉利數字，解法是將多出車輛「不結彩（不綁車頭彩與手把花）」改作工作車／攝影車。主禮車綁「帶根青竹」象徵有頭有尾與貞潔，綁「生豬肉」用來餵食迎娶路上的「白虎煞」，保佑一路平安。',
+       todo:['男方祭祖，稟告今日迎娶','確認正式結彩禮車為雙數（2、6 或 12 輛）；若遇 3、4、5、7 台等不吉利數字，將多出車輛「不結彩」改作工作車／攝影車','禮車頭掛「帶根青竹」綁豬肉（防白虎），依家庭習俗準備','清點上車物品與全部紅包：米篩／黑傘、扇子、喜糖、伴郎／伴娘／花童／禮車與工作車司機紅包'],
        say:[{t:'新郎今仔日去娶某，萬事順利好彩頭！',r:'出發前'}],
-       note:'媒人最好自己再對一次清單，最常漏的是紅包和米篩。',
+       note:'媒人出發前再核對一次紅包（含伴郎、伴娘、花童、禮車與工作車司機紅包）及米篩。',
        q:{q:'禮車上為何掛帶根青竹、綁豬肉？',o:['裝飾好看','有頭有尾、避白虎煞','給司機當午餐'],a:1,e:'帶根帶葉的青竹象徵有頭有尾，豬肉用來餵「白虎」避煞，屬傳統習俗。'}},
       {off:0,title:'迎娶出發',tag:'車隊',
        origin:'迎娶去程與回程規劃不同路線（不走回頭路），象徵婚姻勇往直前、永不回頭；鳴炮出發代表吉時起行、驅邪報喜。',
@@ -486,8 +495,8 @@ const CHECKLISTS = {
     '訂婚金飾組（三金／四金／五金）與交換戒指（金戒、鑽戒）',
     '喜餅（大餅／西式喜餅，盒數取雙數）',
     '六禮或十二禮（禮香、禮炮、禮燭、四色糖、福圓等，備妥雙份禮單）',
-    '禮車車隊（雙數，多為 6 或 12 輛）與搬聘禮親友（雙數）',
-    '紅包：開門禮、壓茶甌紅包（喝茶親友每人一份）、媒人禮、司機／扛禮紅包',
+    '禮車車隊（正式結彩取雙數 2、6 或 12 輛，避開 4；若遇單數或 4 台，將多出車輛「不結彩」改當工作車／攝影車）與搬聘禮親友（雙數）',
+    '紅包：開門禮、壓茶甌紅包（喝茶親友每人一份）、媒人禮、禮車與工作車司機／扛禮紅包',
     '鞭炮或環保禮炮（出發與抵達時使用）'
   ],
   'cl-bride-eng':[
@@ -501,9 +510,9 @@ const CHECKLISTS = {
     '訂婚宴與主桌安排、迎賓鞭炮、橘子或蘋果（男童迎新郎用）'
   ],
   'cl-groom-wed':[
-    '禮車車隊（雙數）、車頭彩與手把花；主禮車掛帶根青竹綁豬肉（依家庭習俗）',
+    '禮車車隊（正式結彩取雙數 2、6 或 12 輛，避開 4；若實際車數為單數或 4 台，將多出車輛「不結彩」改作工作車／攝影車）；主禮車掛帶根青竹綁豬肉（依習俗）',
     '新娘捧花、主婚人／伴郎伴娘胸花、迎娶鞭炮或環保禮炮',
-    '紅包：開門禮、闖關討喜紅包、好命婆紅包、伴郎／司機／工作人員紅包、媒人禮',
+    '紅包（事前貼標籤分裝）：伴郎紅包（每人 1,200～3,600 元）、男方／合請花童紅包（每人 600～1,200 元）、禮車與工作車司機紅包、開門禮、闖關討喜紅包（可含給伴娘小紅包）、好命婆紅包、媒人禮',
     '進門儀式用品：橘子或蘋果 2 顆（男童端盤請新娘摸）、火爐（炭爐）、瓦片',
     '祭祖供品與香燭（拜男方祖先）、甜湯圓或桂圓紅棗茶（入洞房吃甜湯）',
     '新房與安床佈置（新床罩、坐床用長凳或雙椅套新郎長褲）',
@@ -516,10 +525,10 @@ const CHECKLISTS = {
     '迎賓甜茶／點心、兩顆橘子或蘋果（男童端盤請新郎下車用）',
     '祭祖香燭（拜別前拜女方祖先）、面紙（拜別父母備用）',
     '新娘隨身紅包：摸橘子紅包、壓箱／探房紅包（依習俗）',
-    '紅包：媒人禮、伴娘／好命婆／幫忙親友紅包',
+    '紅包（事前貼標籤分裝）：伴娘紅包（每人 1,200～3,600 元）、女方花童紅包（每人 600～1,200 元）、好命婆紅包、幫忙親友紅包、媒人禮',
     '壓箱行李（通常 2 只行李箱，內放新娘衣物與吉利小物）'
   ],
-  'cl-ask':['訂婚／結婚吉時（含出發、抵達、進門時間）','聘金收多少、退多少，大小聘如何處理','六禮／十二禮要準備哪些','車隊數量與座位安排','女方回禮（頭尾）內容','是否有潑水、丟扇、過火爐等儀式','好命婆／男童是誰','喜宴桌次、媒人座位、是否上台致詞']
+  'cl-ask':['訂婚／結婚吉時（含出發、抵達、進門時間）','聘金收多少、退多少，大小聘如何處理','六禮／十二禮要準備哪些','禮車車隊數量（若遇單數或 4 台，哪幾台不結彩當工作車）與座位安排','伴郎、伴娘與花童人數，以及各份紅包由男方、女方或新人統一準備','女方回禮（頭尾）內容','是否有闖關、潑水、丟扇、過火爐踩瓦片等儀式','好命婆／男童是誰','喜宴桌次、午宴或晚宴（晚宴空檔安排）、媒人座位與是否上台致詞']
 };
 
 /* ================= 狀態 ================= */
@@ -574,7 +583,7 @@ function inferStepOrigin(s){
   if(s.origin) return s.origin;
   const t=s.title||'';
   if(/訂結同天|完妝/.test(t)) return '現代最受歡迎的「訂結同天」做法：把古禮文定與親迎合併在同一天完成，讓新娘禮服、新秘全妝與婚攝一次到位，雙方賓客也只需出席一次。';
-  if(/出發前|集合/.test(t)) return '台灣婚俗講究「好事成雙」，車隊、紅包與禮品數量皆取雙數（避開 4），出發前由媒人逐項核對最能避免現場手忙腳亂。';
+  if(/出發前|集合/.test(t)) return '台灣婚俗講究「好事成雙」，禮車、紅包與禮品數量皆取雙數（2、6、12，避開 4）；若實際車數遇到單數或 4 台不吉利數字，實務解法是將多出的車「不結彩（不綁車頭彩與門把花）」改作工作車／攝影車，並事前備妥伴郎、伴娘、花童與司機紅包。';
   if(/抵達女方|車隊出發/.test(t)) return '迎娶鳴炮報喜、不走回頭路（象徵婚姻向前走）；女方男童端橘子（台語近「吉」）迎請新郎並收開門紅包，代表大吉大利。';
   if(/相見歡|介紹|認識/.test(t)) return '古俗「無媒不成婚」，媒人是兩家的橋樑，開場先協助雙方長輩認識稱謂並點明提親共識，最能讓現場融洽歡喜。';
   if(/納采|點交/.test(t)) return '源自古禮六禮「納采、納徵」，男方準備聘禮與喜餅（由男方負擔分送女方親友報喜），向女方家族與祖先正式宣告婚事。';
@@ -871,9 +880,10 @@ const WED_OPTS=[
   {k:'sieve',t:'☂️ 出門遮米篩／黑傘',m:'傳統認為新娘當天最大、不可頂天，以米篩避邪（懷孕改黑傘防沖胎神）；飯店純室內迎娶可省略'},
   {k:'fan',t:'🪭 上禮車丟扇（潑水可省）',m:'丟扇象徵「放下娘家壞脾氣、好脾氣帶去夫家」；現代多省去潑水（避免「嫁出去像潑出去的水」聯想），或兩者皆省'},
   {k:'fire',t:'🔥 過火爐・踩瓦片',m:'跨火爐象徵除晦氣越過越旺、踩瓦片象徵破除厄運「瓦破人圓」；住大樓、飯店或顧及安全可直接省略'},
-  {k:'room',t:'🛏️ 入洞房・坐床吃湯圓',m:'並坐套新郎長褲的長凳／床沿象徵夫妻同心，吃甜湯圓象徵圓滿甜蜜；儀式約 15～30 分鐘即可完成'}
+  {k:'room',t:'🛏️ 入洞房・坐床吃湯圓',m:'並坐套新郎長褲的長凳／床沿象徵夫妻同心，吃甜湯圓象徵圓滿甜蜜；儀式約 15～30 分鐘即可完成'},
+  {k:'tempRoom',t:'🏠 祖宅設臨時婚房（不過夜，儀式後回自己住處）',m:'祖宅僅供迎娶儀式、婚後住外面新家時：完成坐床吃湯圓後可回自己住處過夜，離開前在臨時新床上各放一套新人衣物（衣如其人）即可破解「忌空房」'}
 ];
-const WED_MEANING_TALK='這些迎娶小儀式都各有好彩頭，但現代以安全和兩家舒服為主，不需要全做！如果喜宴辦在晚上，上午迎娶坐床吃湯圓完不需要一直關在婚房，下午趁全妝去拍類婚紗、休息一下，四點再到飯店補妝彩排最輕鬆喔！';
+const WED_MEANING_TALK='這些迎娶小儀式都各有好彩頭，現代以安全和兩家舒服為主！若老家只是臨時婚房、晚上回自己住處睡，只要坐床吃湯圓完在床上各放一套兩人的衣服代表人氣，就能安心回自己家過夜喔！';
 let wedTipOpen=false, wedGuideOpen=false;
 function wedMeaningHtml(){
   return `<div class="tea-tip" style="border-color:#e8c2f0">
@@ -881,6 +891,14 @@ function wedMeaningHtml(){
     <ul>
       ${WED_OPTS.map(o=>`<li><b>${esc(o.t.replace(/^[^\s]+\s/,''))}</b>：${esc(o.m)}</li>`).join('')}
       <li><b>🍊 摸橘子（或蘋果）</b>：台語「橘」音近「吉」，男童捧兩顆橘子請新人摸並給紅包，象徵大吉大利、雙雙對對。</li>
+      <li><b>🚗 禮車遇不吉利車數解法</b>：正式禮車取雙數（2、6、12 輛，避開 4）；若湊出 3、4、5、7 台，將多出車輛<b>「不結彩（不綁車頭彩與門把花）」改作工作車／攝影車</b>即可！</li>
+    </ul>
+    <div style="font-weight:800;color:#86198f;margin-top:6px">🏠 祖宅／老家設「臨時婚房」不住那邊、不過夜怎麼辦？</div>
+    <ul>
+      <li><b>娶過去後可以回自己住處嗎？</b><b>可以！</b>現代很多新人老家祖宅只用來祭祖迎娶，真正住外面新家，只要做好以下化解就不怕犯「忌空房」：</li>
+      <li><b>① 床上放夫妻各一套衣物（最通用解法）</b>：離開前在臨時新床上各放一套新郎與新娘的衣服（疊好或放枕邊），古俗「衣物如其人」，象徵夫妻人氣陪伴，直接破解忌空房（度蜜月不在家也用這招）。</li>
+      <li><b>② 吉時內完成「坐床＋吃湯圓」</b>：迎娶進房坐床、吃甜湯圓、拍合照約 15～30 分鐘，即已完成開床圓滿儀式。</li>
+      <li><b>③ 留盞床頭小燈添生氣</b>：離開前可留一盞安全小夜燈（長明燈），象徵屋內光明有生氣；真正住處則換新床單，晚上喜宴後安心回自己新家過夜。</li>
     </ul>
     <div style="font-weight:800;color:#86198f;margin-top:6px">🌙 若喜宴辦在晚上（晚宴空檔通用安排・免一直關婚房！）</div>
     <ul>
@@ -894,14 +912,14 @@ function wedMeaningHtml(){
 }
 function renderWedGuideHtml(){
   const g=giftState(), wo=g.wedOpts||{}, meal=g.wedMeal||'noon';
-  const activeLabels=WED_OPTS.filter(o=>wo[o.k]!==false).map(o=>o.t.replace(/^[^\s]+\s/,''));
+  const activeLabels=WED_OPTS.filter(o=>o.k==='tempRoom'?!!wo.tempRoom:wo[o.k]!==false).map(o=>o.t.replace(/^[^\s]+\s/,''));
   const mealLbl={noon:'午宴',eve:'晚宴（含下午空檔安排）',none:'不辦喜宴'}[meal]||'午宴';
   return `<div class="setup-card" style="border-color:#e8c2f0;background:#fdf4ff">
     <div class="setup-hd" style="margin-bottom:${wedGuideOpen?'6px':'2px'}">
       <h3 style="color:#86198f">🎎 結婚日設定（同步自提親）</h3>
-      <button type="button" class="info-pill ${wedGuideOpen?'on':''}" style="--oc:#86198f" data-toggle-wed-guide="1">🗣️ 習俗意義＆晚宴空檔 ${wedGuideOpen?'▴':'▾'}</button>
+      <button type="button" class="info-pill ${wedGuideOpen?'on':''}" style="--oc:#86198f" data-toggle-wed-guide="1">🗣️ 習俗意義＆臨時婚房／晚宴 ${wedGuideOpen?'▴':'▾'}</button>
     </div>
-    <div style="font-size:.83rem;color:var(--muted)">喜宴：<b>${esc(mealLbl)}</b>｜保留項目：${activeLabels.length?esc(activeLabels.join('、')):'全部簡化省略'}（可至「🤝 提親」第 ⑩ 題勾選調整）</div>
+    <div style="font-size:.83rem;color:var(--muted)">喜宴：<b>${esc(mealLbl)}</b>｜勾選項目：${activeLabels.length?esc(activeLabels.join('、')):'全部簡化省略'}（可至「🤝 提親」第 ⑩ 題勾選調整）</div>
     ${wedGuideOpen?wedMeaningHtml():''}
   </div>`;
 }
@@ -1072,7 +1090,7 @@ function buildCustomEngFlow(){
 
   // tradFull：傳統完整版依勾選自動微調
   steps.push({off:-60,title:'出發前最後確認',tag:'男方家',
-    todo:['確認吉時、車隊數量（雙數）與紅包清單',`依清單點交聘金（約 ${pInfo.l}）、喜餅（男方出約 ${cInfo.l}）`+(isRent?'、租借金飾盒':(hasGold?'、'+goldName:''))+(hasRing?'、婚戒':'')+(!noBanquet&&tblAmt?`、壓桌禮 ${fmtNtd(tblAmt)}`:'')],
+    todo:['確認吉時、正式結彩禮車為雙數（2、6 或 12 台；若遇 3、4、5、7 台等不吉利數字，將多出車輛「不結彩」改作工作車／攝影車）',`依清單點交聘金（約 ${pInfo.l}）、喜餅（男方出約 ${cInfo.l}）`+(isRent?'、租借金飾盒':(hasGold?'、'+goldName:''))+(hasRing?'、婚戒':'')+(!noBanquet&&tblAmt?`、壓桌禮 ${fmtNtd(tblAmt)}`:''),'核對紅包袋：開門禮、壓茶甌、禮車與工作車司機紅包、媒人禮'],
     say:[{t:'今仔日好日子，兩姓結親成好事！',r:'出發前'}]});
   steps.push({off:0,title:'男方出發・抵達女方家',tag:'抵達',
     todo:['吉時出發，提前 10 分鐘通知女方準備迎接','男童開門奉茶／橘子，新郎給紅包；媒人先下車問好並介紹雙方家長'],
@@ -1104,7 +1122,7 @@ function buildCustomEngFlow(){
 
 function appendWedSteps(steps,g,isSameDay,baseOff){
   const wo=g.wedOpts||{}, meal=g.wedMeal||'noon', wNone=(g.worship==='none');
-  const hasGames=(wo.games!==false), hasSieve=(wo.sieve!==false), hasFan=(wo.fan!==false), hasFire=(wo.fire!==false), hasRoom=(wo.room!==false);
+  const hasGames=(wo.games!==false), hasSieve=(wo.sieve!==false), hasFan=(wo.fan!==false), hasFire=(wo.fire!==false), hasRoom=(wo.room!==false), isTempRoom=!!wo.tempRoom;
 
   steps.push({off:baseOff,title:hasGames?'迎娶闖關・拜別父母':'捧花迎新娘・拜別父母（免闖關）',tag:'迎娶',
     todo:[
@@ -1140,17 +1158,23 @@ function appendWedSteps(steps,g,isSameDay,baseOff){
     ],
     note:hasFire?'穿婚紗跨火爐與踩瓦片務必有人攙扶，小心衣襬安全。':'現代大樓與飯店迎娶多已省略火爐與瓦片，安全第一。'});
 
-  if(!wNone||hasRoom){
+  if(!wNone||hasRoom||isTempRoom){
     const roomParts=[];
     if(!wNone) roomParts.push('拜堂祭祖');
-    if(hasRoom) roomParts.push('入洞房坐床吃湯圓');
+    if(hasRoom||isTempRoom) roomParts.push(isTempRoom?'臨時婚房坐床（不過夜）':'入洞房坐床吃湯圓');
     const roomTodo=[];
     if(!wNone) roomTodo.push('新人一起拜男方祖先，稟告新娘進門');
     else roomTodo.push('免祭祖時改向男方父母致意合照');
-    if(hasRoom) roomTodo.push('進新房同坐長凳／床沿（象徵夫妻同心），吃甜湯圓（圓滿甜蜜），探房合照約 15～30 分鐘');
+    if(hasRoom||isTempRoom) roomTodo.push('進房同坐長凳／床沿（象徵夫妻同心）、吃甜湯圓並拍探房合照（約 15～30 分鐘即圓滿）');
+    if(isTempRoom){
+      roomTodo.push('【祖宅臨時婚房・不過夜化解】離開前在臨時新床上各放一套新郎與新娘的衣服（衣如其人、破解「忌空房」），並可留盞安全床頭小夜燈；儀式／喜宴完即可安心回自己新家住處過夜！');
+    }
     steps.push({off:baseOff+70,title:roomParts.join('・'),tag:'儀式',todo:roomTodo,
-      say:[{t:hasRoom?'食湯圓，夫妻和好團團圓圓！':'祖先長輩保庇，新人百年好合！',r:'儀式進行時'}],
-      note:hasRoom?'坐床吃湯圓完成後不必整天關在婚房，僅提醒外人別亂坐新床即可。':'依雙方信仰簡化溫馨完成。'});
+      origin:isTempRoom
+        ?'古俗「忌空房」怕新床無人睡；現代老家祖宅僅作臨時婚房、不過夜時，通用化解法是在吉時坐床吃湯圓後，於床上各放一套夫妻衣物（衣如其人象徵人氣）並留小夜燈，儀式後即可安心回自己實際住處過夜！'
+        :undefined,
+      say:[{t:hasRoom||isTempRoom?'食湯圓，夫妻和好團團圓圓！':'祖先長輩保庇，新人百年好合！',r:'儀式進行時'}],
+      note:isTempRoom?'真正居住的新家可事先換上新床單，喜宴後直接回自己新家過夜最舒適！':(hasRoom?'坐床吃湯圓完成後不必整天關在婚房，僅提醒外人別亂坐新床即可。':'依雙方信仰簡化溫馨完成。')});
   }
 
   if(meal==='eve'){
@@ -1191,11 +1215,13 @@ function buildCustomWedFlow(){
   const steps=[];
   steps.push({off:-60,title:'男方祭祖・出發前最後確認',tag:'男方家',
     todo:[
-      g.worship==='none'?'確認禮車布置與雙數車隊（免祭祖時略過上香）':'男方祭祖稟告今日迎娶，確認雙數禮車布置',
-      '清點上車物品：'+(wo.sieve!==false?'米篩／黑傘、':'')+(wo.fan!==false?'扇子、':'')+(wo.fire!==false?'火爐瓦片（留男方家門口）、':'')+'捧花、喜糖、各項紅包'
+      g.worship==='none'?'確認禮車布置（免祭祖時略過上香）':'男方祭祖稟告今日迎娶，確認禮車布置',
+      '正式結彩禮車取雙數（2、6 或 12 輛，避開 4）；若遇單數或 4 台不吉利數字，將多出車輛「不結彩」改作工作車／攝影車',
+      '清點上車物品：'+(wo.sieve!==false?'米篩／黑傘、':'')+(wo.fan!==false?'扇子、':'')+(wo.fire!==false?'火爐瓦片（留男方家門口）、':'')+'捧花、喜糖',
+      '預先核對紅包（貼標籤分裝）：伴郎紅包、伴娘紅包、花童紅包、禮車與工作車司機紅包、開門／摸橘子紅包、好命婆與媒人禮'
     ],
     say:[{t:'新郎今仔日去娶某，萬事順利好彩頭！',r:'出發前'}],
-    note:'媒人出發前再核對一次紅包與當天保留的習俗道具最安心。'});
+    note:'媒人出發前再核對一次伴郎、伴娘、花童與司機（含不結彩工作車）紅包最安心。'});
   steps.push({off:0,title:'迎娶車隊出發・抵達女方家',tag:'車隊',
     todo:['吉時鳴炮出發（媒人坐前導車，提前 10 分鐘聯繫女方）','女方男童捧橘子／茶請新郎下車，新郎摸橘子給開門紅包；媒人先下車道喜'],
     say:[{t:'新郎來娶新娘囉，好事成雙對！',r:'抵達女方家時'}]});
@@ -1216,9 +1242,9 @@ function buildSameDayWedFlow(){
   const steps=[];
 
   steps.push({off:-30,title:'新娘完妝・雙方早上會合（訂結同天）',tag:'文定準備',
-    todo:['禮服、新秘全妝與婚攝一次到位，省去另找一天花錢早起','清點上午文定與迎娶物品：男方喜餅（約 '+cInfo.l+'）'+(hasRing?'、婚戒':'')+(isRent?'、租借金飾盒':(hasGold?'、'+goldName:''))+(wNone?'':'、祭祖香燭')+(wo.sieve!==false?'、米篩／黑傘':'')+(wo.fan!==false?'、扇子':'')+'、紅包','提醒雙方控制上午文定約 40～45 分鐘，避免耽誤迎娶吉時'],
+    todo:['禮服、新秘全妝與婚攝一次到位，省去另找一天花錢早起','正式結彩禮車維持雙數（2、6 或 12 台；若遇單數或 4 台，將多出車輛「不結彩」改當工作車／攝影車）','清點上午文定與迎娶物品：男方喜餅（約 '+cInfo.l+'）'+(hasRing?'、婚戒':'')+(isRent?'、租借金飾盒':(hasGold?'、'+goldName:''))+(wNone?'':'、祭祖香燭')+(wo.sieve!==false?'、米篩／黑傘':'')+(wo.fan!==false?'、扇子':''),'預先核對全天紅包：伴郎、伴娘、花童、禮車與工作車司機、開門／摸橘子、好命婆與媒人禮','提醒雙方控制上午文定約 40～45 分鐘，避免耽誤迎娶吉時'],
     say:[{t:'今仔日訂結雙喜臨門，妝媠媠、兩家歡喜！',r:'早上會合時'}],
-    note:'訂結同天最省時間與禮服妝髮費，媒人要幫忙盯緊上午節奏。'});
+    note:'訂結同天最省時間與禮服妝髮費，媒人要幫忙盯緊上午節奏並提前分裝好伴郎、伴娘、花童紅包。'});
 
   steps.push({off:0,title:'文定開場・相見歡與雙方介紹',tag:'文定',
     todo:['媒人對等介紹雙方家長與親友稱謂',isEq?'主動說明「雙方講好免聘金、喜餅男方出，訂結同天輕鬆圓滿」':`點交確認聘金（約 ${pInfo.l}）與喜餅（約 ${cInfo.l}）`],
@@ -1305,7 +1331,7 @@ const PIN={
     note:['不準備聘金一定要事先講清楚，最好由媒人當面跟雙方家長確認。','點交時由媒人主動說明「雙方講好免聘金」，避免長輩誤會。']}
 };
 function giftState(){
-  S.gift=S.gift||{dayMode:'split',pin:'small',pinAmt:'p2',gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'yes',tableGift:36000,wedMeal:'noon',wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true},plan:'',sp:{},ack:{}};
+  S.gift=S.gift||{dayMode:'split',pin:'small',pinAmt:'p2',gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'yes',tableGift:36000,wedMeal:'noon',wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{},ack:{}};
   S.gift.dayMode=S.gift.dayMode||'split';
   S.gift.pinAmt=S.gift.pinAmt||'p2';
   S.gift.goldAmt=S.gift.goldAmt||'g2';
@@ -1316,7 +1342,7 @@ function giftState(){
   if(!S.gift.banquet){S.gift.banquet=(S.gift.sp&&S.gift.sp.noBanquet)?'no':'yes';}
   if(S.gift.tableGift===undefined||S.gift.tableGift===null) S.gift.tableGift=36000;
   S.gift.wedMeal=S.gift.wedMeal||'noon';
-  S.gift.wedOpts=Object.assign({games:true,sieve:true,fan:true,fire:true,room:true},S.gift.wedOpts||{});
+  S.gift.wedOpts=Object.assign({games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},S.gift.wedOpts||{});
   S.gift.sp=S.gift.sp||{};
   S.gift.ack=S.gift.ack||{};
   return S.gift;
@@ -1408,8 +1434,14 @@ function renderGiftOpts(){
       }
       if(k==='wedMeal'){
         const wo=g.wedOpts||{};
-        extra+=`<div style="margin-top:8px;font-size:.83rem;font-weight:800;color:var(--oc)">迎娶保留項目（取消勾選即自動從結婚日流程省略）：</div>
-          <div class="chk-grid" style="margin-top:4px">${WED_OPTS.map(o=>`<label class="chk-item ${wo[o.k]!==false?'on':''}" style="padding:6px 9px"><input type="checkbox" data-wo="${o.k}" ${wo[o.k]!==false?'checked':''}><span><strong>${esc(o.t)}</strong></span></label>`).join('')}</div>`;
+        extra+=`<div style="margin-top:8px;font-size:.83rem;font-weight:800;color:var(--oc)">迎娶保留項目與婚房狀況（即時連動結婚日流程）：</div>
+          <div class="chk-grid" style="margin-top:4px">${WED_OPTS.map(o=>{
+            const ck=(o.k==='tempRoom')?!!wo.tempRoom:(wo[o.k]!==false);
+            return `<label class="chk-item ${ck?'on':''}" style="padding:6px 9px"><input type="checkbox" data-wo="${o.k}" ${ck?'checked':''}><span><strong>${esc(o.t)}</strong></span></label>`;
+          }).join('')}</div>`;
+        if(wo.tempRoom){
+          extra+=`<div style="margin-top:6px;font-size:.82rem;color:#6b1473">🏠 祖宅臨時婚房不過夜：儀式完可回自己住處，離開前在臨時新床各放一套新人衣物破解「忌空房」（詳見上方說明鈕）。</div>`;
+        }
         if(g.wedMeal==='eve'){
           extra+=`<div style="margin-top:6px;font-size:.82rem;color:#6b1473">🌙 已選晚宴：系統已在「🎎 結婚日」自動加入<b>下午空檔拍照與婚房須知</b>（免關婚房、可午休與拍類婚紗）。</div>`;
         }
@@ -1419,7 +1451,7 @@ function renderGiftOpts(){
       const headHtml=(k==='tea')
         ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${teaTipOpen?'on':''}" data-tea-tip="1">🗣️ 媒人說明：奉茶典故 ${teaTipOpen?'▴':'▾'}</button></div>`
         :(k==='wedMeal'
-          ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${wedTipOpen?'on':''}" data-wed-tip="1">🗣️ 媒人說明：習俗意義＆晚宴空檔 ${wedTipOpen?'▴':'▾'}</button></div>`
+          ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${wedTipOpen?'on':''}" data-wed-tip="1">🗣️ 媒人說明：習俗意義＆臨時婚房 ${wedTipOpen?'▴':'▾'}</button></div>`
           :`<b>${o.label}</b>`);
       return `<div class="opt ${GOPT_CLS[k]||''}">${headHtml}<div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div>${extra}${warnHtml}</div>`;
     }).join('');
