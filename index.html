@@ -263,7 +263,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v4.8</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v4.9</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1670,12 +1670,22 @@ function sendDateStep(g){
     q:{q:'若因外縣市或時間搭不上，媒人無法親自去女方家「送日頭（送日子單）」時，最圓滿的解決辦法是？',o:['直接把紅紙平信寄過去不通知','先 LINE 拍照與女方確認吉時，再用快遞寄出正本＋覆課紅包＋伴手禮，並於寄達當天致電或視訊致意','乾脆都不給日課表'],a:1,e:'最忌諱默默寄出不通知；先溝通確認＋快遞送正本與禮數＋致電致意，既省時又不失禮！'}
   };
 }
-const PLANS=[
-  {k:'sameDay',t:'💍 方案 A：訂結同天（結婚日早上 45 分鐘文定）',d:'禮服、新秘全妝、婚攝只花一次錢、只早起一次！早上走完簡化文定直接接迎娶／結婚喜宴，最省力最划算。'},
-  {k:'homeSimple',t:'🏡 方案 B：單獨訂婚日・男女平等簡化（小家宴／茶點）',d:'保留專屬女方家的紀念日，改為雙向奉茶、不走舊禁忌；若新娘租禮服化全妝，建議新人共同出並配 1～3 桌小家宴。'},
-  {k:'dinnerOnly',t:'🍽️ 方案 C：省略訂婚儀式・改兩家溫馨聚餐',d:'不租禮服、不請新秘、不走繁瑣程序，雙方至親找餐廳輕鬆吃飯、席間交換婚戒與合照，喜餅分送親友報喜。'},
-  {k:'tradFull',t:'🏮 方案 D：傳統完整訂婚流程（依勾選條件自動微調）',d:'保留納采、奉茶、壓茶甌等傳統大禮，並自動依目前勾選的婚戒／金飾／祭拜／有無宴客增減步驟，絕不衝突。'}
-];
+function getPlans(g){
+  const noBanquet=(g.dayMode==='sameDay'||g.banquet==='no');
+  const hasRing=(g.ring!=='no');
+  return [
+    {k:'sameDay',t:'💍 方案 A：訂結同天（結婚日早上 45 分鐘文定）',d:'禮服、新秘全妝、婚攝只花一次錢、只早起一次！早上走完簡化文定直接接迎娶／合請喜宴，最省力最划算。'},
+    {k:'homeSimple',
+     t:noBanquet?'🏡 方案 B：單獨訂婚日・男女平等簡化（純儀式／茶點）':'🏡 方案 B：單獨訂婚日・男女平等簡化（含訂婚宴）',
+     d:noBanquet
+       ?'保留專屬女方家的紀念日、無訂婚宴免壓桌禮，完成簡化儀式後以茶點配喜餅合照即圓滿；若新娘租禮服化全妝，建議費用由新人共同分攤。'
+       :'保留專屬女方家的紀念日，採男女平等簡化儀式＋訂婚宴款待親友（男方包壓桌禮），不走舊禁忌最溫馨。'},
+    {k:'dinnerOnly',
+     t:noBanquet?'☕ 方案 C：省略訂婚儀式・兩家輕鬆見面茶敘':'🍽️ 方案 C：省略訂婚儀式・改兩家溫馨聚餐',
+     d:`不租禮服、不請新秘、不走繁瑣程序，雙方至親輕鬆見面${hasRing?'、席間交換婚戒':''}與大合照，喜餅分送親友報喜。`},
+    {k:'tradFull',t:'🏮 方案 D：傳統完整訂婚流程（依勾選條件自動微調）',d:'保留納采、奉茶、壓茶甌等傳統大禮，並自動依目前勾選的婚戒／金飾／祭拜／有無訂婚宴增減步驟，絕不衝突。'}
+  ];
+}
 function recPlan(g){
   if(g.dayMode==='sameDay') return 'sameDay';
   const noBanquet=(g.banquet==='no');
@@ -1823,7 +1833,7 @@ function buildCustomEngFlow(){
     steps.push({off:60,title:noBanquet?'全家福合照・茶點歡聚（無訂婚宴）':'全家福合照・訂婚宴／溫馨小家宴',tag:'收尾',
       todo:['拍攝兩家大合照與新人合照',noBanquet?'無訂婚宴、免壓桌禮：現場備茶點配喜餅輕鬆聊天，自然道謝告別即可':`前往訂婚宴／小家宴用餐${tblAmt?`（男方壓桌禮約 ${fmtNtd(tblAmt)}，宴末致贈女方補貼桌錢）`:'（若有壓桌禮請於宴末由男方交給女方家長）'}`],
       say:[{t:'今仔日簡單隆重閣溫馨，祝兩家親情長久、新人幸福美滿！',r:'圓滿收尾時'}],
-      note:noBanquet?'若穿正式禮服全妝，仍建議可加一頓小家宴或改訂結同天，更不浪費妝髮！':'訂婚宴讓女方親友熱鬧慶祝，新娘妝髮禮服最值得。'});
+      note:noBanquet?'無訂婚宴、免壓桌禮：穿自購輕洋裝最省心；若租正式禮服化全妝，建議費用由新人共同分攤。':'訂婚宴讓女方親友熱鬧慶祝，新娘妝髮禮服最值得。'});
     return {name:'訂婚日（男女平等簡化客製）',icon:'🏡',defStart:'10:00',desc:`男女平等簡化版｜${tMode==='none'?'不奉茶':(tMode==='both'?'雙向奉茶':'傳統奉茶')}｜${hasRing?'有婚戒':'無婚戒'}｜${noBanquet?'茶點收尾':'含訂婚宴'}`,steps};
   }
 
@@ -2715,10 +2725,10 @@ function renderGiftOut(){
     :((noBanquet||(isEq&&g.set==='min'))?'<div class="conflict-box"><b>目前設定為「訂結分開辦」，貼心提醒「禮服＋新秘全妝」成本！</b>若物件已大幅簡化、又沒有訂婚宴，另找一天讓新娘早起花 <b>2～4 萬元租禮服＋請新秘化全妝</b> 只走 1 小時過場較辛苦；目前系統仍尊重您的「分開辦」設定產生訂婚日流程，若之後想改省一次妝髮，再點下方「方案 A 訂結同天」即可一鍵切換！</div>':'');
   const planCard=`<div class="card"><h3>🗓️ 評定建議方案｜選擇後直接產生當日流程</h3>
      ${planTip}
-     <div class="plan-grid">${PLANS.map(p=>`<button type="button" class="plan-opt ${activePlan===p.k?'on':''}" data-plan="${p.k}"><div class="pt">${esc(p.t)}${rec===p.k?'<span class="rec-tag">👍 依目前條件推薦</span>':''}</div><div class="pd">${esc(p.d)}</div></button>`).join('')}</div>
+     <div class="plan-grid">${getPlans(g).map(p=>`<button type="button" class="plan-opt ${activePlan===p.k?'on':''}" data-plan="${p.k}"><div class="pt">${esc(p.t)}${rec===p.k?'<span class="rec-tag">👍 依目前條件推薦</span>':''}</div><div class="pd">${esc(p.d)}</div></button>`).join('')}</div>
      <div class="plan-prev"><b>📋 即將套用到「${isSameDay?'🎎 結婚日（訂結同天）':'💍 訂婚日（分開辦）'}」（共 ${previewFlow.steps.length} 步）</b>：${previewFlow.steps.map((s,i)=>`${i+1}. ${esc(s.title)}`).join(' → ')}</div>
      <button class="btn" id="applyPlanBtn">${isSameDay?'✨ 依此方案開啟「🎎 結婚日（訂結同天）」完整流程':'✨ 依此方案產生並開啟「💍 訂婚日」流程'}</button>
-     ${(!isSameDayMode&&(noBanquet||(isEq&&g.set==='min')))?sayFoldHtml('既然咱不收聘金也沒有訂婚宴，如果另外一天再租禮服、請新秘化全妝，女生最辛苦又多花一筆；不如改成訂結同天省一次妝髮，或是辦一兩桌溫馨小家宴、禮服妝髮新人共同出，這樣女生美美的、兩家也上圓滿喔！','媒人幫女方考量妝髮成本的貼心建議話術','媒人貼心建議話術'):''}
+     ${(!isSameDayMode&&(noBanquet||(isEq&&g.set==='min')))?sayFoldHtml('既然咱不收聘金也沒有訂婚宴，如果另外一天再租禮服、請新秘化全妝，女生最辛苦又多花一筆；不如改成訂結同天省一次妝髮，或是穿自購輕洋裝、禮服妝髮由新人共同出，這樣女生美美的、兩家也上圓滿喔！','媒人幫女方考量妝髮成本的貼心建議話術','媒人貼心建議話術'):''}
    </div>`;
 
   const teaOriginCard=`<div class="card"><h3>🍵 奉茶典故｜${isEq?'男女平等、沒收聘金，還要不要奉茶？':'古禮奉茶由來與現代三種調整作法'}</h3>
