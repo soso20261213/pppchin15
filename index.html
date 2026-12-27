@@ -169,6 +169,14 @@
   .rec-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .tag-chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
   .tag-chips span{background:var(--gold2);color:#6e4300;border:1px solid #e7c786;border-radius:99px;padding:2px 9px;font-size:.8rem;font-weight:700}
+  .live-warn{margin-top:8px;padding:8px 10px;background:#fff4e5;border:1.5px solid #e58e26;border-radius:10px;font-size:.84rem;line-height:1.5;color:#5c2c06}
+  .live-warn b{color:#b3122b}
+  .live-warn.acked{background:#edf7ed;border-color:#66bb6a;color:#1b5e20}
+  .live-warn.acked b{color:#1b5e20}
+  .lw-btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .lw-btns button{border:1.5px solid #d97706;background:#fff;color:#7c2d12;border-radius:99px;padding:3px 10px;font-size:.79rem;font-weight:800;cursor:pointer}
+  .lw-btns button.pri{background:#b3122b;border-color:#b3122b;color:#fff}
+  .lw-btns button.ok{background:#2e7d32;border-color:#2e7d32;color:#fff}
   .mean{color:var(--muted);font-size:.82rem}
   footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px}
   @media print{nav,.bar .btn,#sim,header .xi,.filter{display:none!important}.step-b{display:block!important}.panel:not(.on){display:none!important}.btn,.spk{display:none!important}body{background:#fff}}
@@ -177,7 +185,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v2.4</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v2.5</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1074,7 +1082,7 @@ const PIN={
     note:['不準備聘金一定要事先講清楚，最好由媒人當面跟雙方家長確認。','點交時由媒人主動說明「雙方講好免聘金」，避免長輩誤會。']}
 };
 function giftState(){
-  S.gift=S.gift||{dayMode:'split',pin:'small',pinAmt:'p2',gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'yes',tableGift:36000,plan:'',sp:{}};
+  S.gift=S.gift||{dayMode:'split',pin:'small',pinAmt:'p2',gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'yes',tableGift:36000,plan:'',sp:{},ack:{}};
   S.gift.dayMode=S.gift.dayMode||'split';
   S.gift.pinAmt=S.gift.pinAmt||'p2';
   S.gift.goldAmt=S.gift.goldAmt||'g2';
@@ -1085,7 +1093,50 @@ function giftState(){
   if(!S.gift.banquet){S.gift.banquet=(S.gift.sp&&S.gift.sp.noBanquet)?'no':'yes';}
   if(S.gift.tableGift===undefined||S.gift.tableGift===null) S.gift.tableGift=36000;
   S.gift.sp=S.gift.sp||{};
+  S.gift.ack=S.gift.ack||{};
   return S.gift;
+}
+function getNoPinPrompts(g){
+  if(g.pin!=='none') return {};
+  const sp=g.sp||{}, out={};
+  if(['3','4','5'].includes(g.gold)){
+    out.gold=[{id:'gold',t:'已選「免聘金」，若買實體金飾，請當場跟男方確認：「女方是否還要回買男方金項鍊／金戒？」沒收聘金若還回買高價金飾易讓女方覺得倒貼，建議確認免回金飾或改租借！',fix:'gold:rent',fixLbl:'改金飾用租的',ackLbl:'雙方已確認確定'}];
+  }
+  if(g.set==='6'||g.set==='12'){
+    const sn=g.set==='6'?'六禮':'十二禮';
+    out.set=[{id:'set',t:`已選「免聘金」，若男方仍要求走完整「${sn}」，請當場確認女方是否也要對應回送「男方頭尾${sn}」與退回一半禮品？避免沒收聘金還額外破費！`,fix:'set:min',fixLbl:'改極簡平等',ackLbl:'雙方已確認走'+sn}];
+  }
+  if(g.tea==='trad'){
+    out.tea=[{id:'tea',t:'已講好「免聘金・男女平等」，卻選「新娘單向奉茶給男方」——請當場確認女方是否介意，或改為「雙向奉茶（敬雙方父母）」更平等！',fix:'tea:both',fixLbl:'改雙向奉茶',ackLbl:'雙方已確認保留'}];
+  }
+  if(g.worship==='one'||g.worship==='both'){
+    out.worship=[{id:'worship',t:`雖免聘金，但因${g.worship==='one'?'單一方':'雙方'}有祭拜祖先，男方／長輩通常會要求女方做「喜餅退禮（雙數 2～6 盒）」${g.worship==='both'?'與退部分香炮燭':''}——請當場確認退幾盒、誰帶回，避免當天漏留！`,ackLbl:'已確認退餅盒數'}];
+  }
+  if(g.banquet==='yes'){
+    out.banquet=[{id:'banquet',t:'已選「免聘金」但要辦訂婚宴，請當場跟男方確認：「壓桌禮是否足額補貼男方親友桌錢？」避免女方沒收聘金還倒貼酒席！',ackLbl:'已確認壓桌禮分攤'}];
+  }
+  const spList=[];
+  if(!sp.simpleWear){
+    spList.push({id:'wear',t:'已選「免聘金」，尚未勾選「頭尾禮互免」——請當場問清楚：男方有要求女方回送新郎全套頭尾（西裝、皮鞋、皮夾、手錶等，約 2～5 萬）嗎？',fix:'sp:simpleWear',fixLbl:'確定免頭尾禮（打勾）',ackLbl:'雙方確定仍回頭尾'});
+  }
+  if(!sp.noDowry){
+    spList.push({id:'dowry',t:'已選「免聘金」，尚未勾選「免準備傳統嫁妝」——請當場確認男方是否確定「聘嫁兩免」，不要求女方另備傳統壓箱／家電嫁妝？',fix:'sp:noDowry',fixLbl:'確定聘嫁兩免（打勾）',ackLbl:'雙方確定仍備嫁妝'});
+  }
+  if(spList.length) out.sp=spList;
+  return out;
+}
+function renderLiveWarns(list,ack){
+  if(!list||!list.length) return '';
+  return list.map(w=>{
+    const done=!!ack[w.id];
+    return `<div class="live-warn ${done?'acked':''}">
+      <div><b>${done?'✅ 媒人已確認':'⚠️ 媒人即時確認（免聘金回禮提醒）'}</b>：${esc(w.t)}</div>
+      <div class="lw-btns">
+        ${(!done&&w.fix)?`<button type="button" class="pri" data-fix="${w.fix}">✓ ${esc(w.fixLbl)}</button>`:''}
+        <button type="button" class="${done?'ok':''}" data-ack="${w.id}">${done?'✓ 已確認（點此取消）':'✓ '+esc(w.ackLbl)}</button>
+      </div>
+    </div>`;
+  }).join('');
 }
 function pill(h,t){
   const c={keep:'keep',back:'back',half:'half',rent:'rent',custom:'custom'}[h]||'';
@@ -1099,7 +1150,8 @@ const GOPT_CLS={
   worship:'oc-worship', banquet:'oc-banquet'
 };
 function renderGiftOpts(){
-  const g=giftState(), sp=g.sp||{};
+  const g=giftState(), sp=g.sp||{}, ack=g.ack||{};
+  const prompts=getNoPinPrompts(g);
   const segHtml=Object.entries(GOPT)
     .filter(([,o])=>!o.show||o.show(g))
     .map(([k,o])=>{
@@ -1113,9 +1165,10 @@ function renderGiftOpts(){
           <div class="qchips">${quick.map(v=>`<button type="button" data-qamt="${v}" class="${cur===v?'on':''}">${(v/10000).toFixed(v%10000===0?0:1)} 萬</button>`).join('')}</div>
         </div>`;
       }
-      return `<div class="opt ${GOPT_CLS[k]||''}"><b>${o.label}</b><div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div>${extra}</div>`;
+      const warnHtml=renderLiveWarns(prompts[k],ack);
+      return `<div class="opt ${GOPT_CLS[k]||''}"><b>${o.label}</b><div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div>${extra}${warnHtml}</div>`;
     }).join('');
-  const spHtml=`<div class="opt oc-sp"><b>☑️ 其他簡化情境勾選（可複選，自動避開制式回禮衝突）</b><div class="chk-grid">${GSPECIAL.map(o=>`<label class="chk-item ${sp[o.k]?'on':''}"><input type="checkbox" data-sp="${o.k}" ${sp[o.k]?'checked':''}><span><strong>${esc(o.t)}</strong><small>${esc(o.d)}</small></span></label>`).join('')}</div></div>`;
+  const spHtml=`<div class="opt oc-sp"><b>☑️ 其他簡化情境勾選（可複選，自動避開制式回禮衝突）</b><div class="chk-grid">${GSPECIAL.map(o=>`<label class="chk-item ${sp[o.k]?'on':''}"><input type="checkbox" data-sp="${o.k}" ${sp[o.k]?'checked':''}><span><strong>${esc(o.t)}</strong><small>${esc(o.d)}</small></span></label>`).join('')}</div>${renderLiveWarns(prompts.sp,ack)}</div>`;
   document.getElementById('giftOpts').innerHTML=segHtml+spHtml;
 }
 function renderGift(){renderGiftOpts();renderGiftOut();}
@@ -1422,9 +1475,17 @@ function renderGiftOut(){
   ];
   const propNextEl=document.getElementById('propNext');
   if(propNextEl){
+    const allPrompts=Object.values(getNoPinPrompts(g)).flat();
+    const unacked=allPrompts.filter(w=>!(g.ack&&g.ack[w.id]));
+    const ackNote=isEq
+      ?(unacked.length
+        ?`<div class="live-warn" style="margin-top:8px"><b>⚠️ 尚有 ${unacked.length} 項「免聘金回禮／花費提醒」未標記確認</b>：請向上查看橘框提醒，與雙方家長即時確認是否確定保留或改簡化！</div>`
+        :`<div class="live-warn acked" style="margin-top:8px"><b>✅ 免聘金各項回禮與對等條件皆已確認清楚</b>，沒有潛在回禮爭議！</div>`)
+      :'';
     propNextEl.innerHTML=`<div class="card">
       <h3>✨ 提親共識總覽 → 進入訂婚日禮清單與流程</h3>
       <div class="tag-chips">${chipList.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+      ${ackNote}
       <div class="conflict-box" style="margin-top:8px"><b>系統初步判斷</b>：合計概估約 <b>${fmtWan(estMin)}～${fmtWan(estMax)} 萬元</b>${!noBanquet&&tblAmt?'（已含壓桌禮）':''}；${isSameDay?`推薦走<b>「訂結同天（併入結婚日共 ${sFlow.steps.length} 步）」</b>，省一次禮服與妝髮！`:`推薦進入<b>「訂婚日禮清單」</b>核對細節，並直接套用推薦流程（共 ${cFlow.steps.length} 步）！`}</div>
       <div class="rec-actions">
         <button type="button" class="btn" data-pgo="gift">🎁 下一步：看「訂婚日禮清單與逐項判斷」</button>
@@ -1488,6 +1549,20 @@ function renderGiftOut(){
      <button class="btn gold sm" onclick="window.print()">🖨️ 列印這份清單</button></div>`;
 }
 document.getElementById('giftOpts').addEventListener('click',e=>{
+  const fb=e.target.closest('button[data-fix]');
+  if(fb){
+    const g=giftState(), [fk,fv]=fb.dataset.fix.split(':');
+    if(fk==='sp'){g.sp[fv]=true;}
+    else{g[fk]=fv;}
+    g.plan='';
+    save();renderGift();renderFlow('eng');renderFlow('wed');return;
+  }
+  const ab=e.target.closest('button[data-ack]');
+  if(ab){
+    const g=giftState(), id=ab.dataset.ack;
+    g.ack[id]=!g.ack[id];
+    save();renderGift();return;
+  }
   const qb=e.target.closest('button[data-qamt]');
   if(qb){
     const v=+qb.dataset.qamt;
