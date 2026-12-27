@@ -177,6 +177,13 @@
   .lw-btns button{border:1.5px solid #d97706;background:#fff;color:#7c2d12;border-radius:99px;padding:3px 10px;font-size:.79rem;font-weight:800;cursor:pointer}
   .lw-btns button.pri{background:#b3122b;border-color:#b3122b;color:#fff}
   .lw-btns button.ok{background:#2e7d32;border-color:#2e7d32;color:#fff}
+  .opt-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .opt-hd b{margin-bottom:0}
+  .info-pill{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--oc,#0f766e);background:#fff;color:var(--oc,#0f766e);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:800;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}
+  .info-pill.on{background:var(--oc,#0f766e);color:#fff}
+  .tea-tip{margin-top:8px;padding:10px 11px;background:#fff;border:1.5px solid #9ee0d9;border-radius:11px;font-size:.86rem;line-height:1.55;color:var(--ink)}
+  .tea-tip ul{margin:4px 0 8px;padding-left:18px}
+  .tea-tip li{margin:3px 0}
   .mean{color:var(--muted);font-size:.82rem}
   footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px}
   @media print{nav,.bar .btn,#sim,header .xi,.filter{display:none!important}.step-b{display:block!important}.panel:not(.on){display:none!important}.btn,.spk{display:none!important}body{background:#fff}}
@@ -185,7 +192,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v2.5</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v2.6</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -762,7 +769,7 @@ const GOPT={
   cakeAmt:{label:'⑤ 🥮 喜餅大約金額（男方出）',items:[
     ['c1','2 萬以下'],['c2','2～5 萬'],['c3','5～10 萬'],['c4','10 萬以上']]},
   set:{label:'⑥ 🧺 禮數規模',items:[['6','六禮'],['12','十二禮'],['s','簡化（喜餅＋香炮燭）'],['min','極簡平等（免六禮，只留喜餅／婚戒）']]},
-  tea:{label:'⑦ 🍵 奉茶方式（含男女平等典故說明）',items:[
+  tea:{label:'⑦ 🍵 奉茶方式',items:[
     ['both','雙向奉茶（敬雙方父母）'],['trad','傳統奉茶（新娘敬男方＋壓茶甌）'],['none','省略不奉茶']]},
   worship:{label:'⑧ 🕯️ 祭拜祖先（影響喜餅退禮與香炮燭）',items:[
     ['both','雙方都有祭拜'],['one','僅單一方有祭拜（需喜餅退禮）'],['none','雙方都不祭拜（免祭祖）']]},
@@ -1149,6 +1156,7 @@ const GOPT_CLS={
   cakeAmt:'oc-cake', set:'oc-set', tea:'oc-tea',
   worship:'oc-worship', banquet:'oc-banquet'
 };
+let teaTipOpen=false;
 function renderGiftOpts(){
   const g=giftState(), sp=g.sp||{}, ack=g.ack||{};
   const prompts=getNoPinPrompts(g);
@@ -1165,8 +1173,23 @@ function renderGiftOpts(){
           <div class="qchips">${quick.map(v=>`<button type="button" data-qamt="${v}" class="${cur===v?'on':''}">${(v/10000).toFixed(v%10000===0?0:1)} 萬</button>`).join('')}</div>
         </div>`;
       }
+      if(k==='tea'&&teaTipOpen){
+        const talk='古早奉茶是因為以前媒妁之言、訂婚才頭一擺見面認親；這馬兩家攏熟似閣講好男女平等，咱可以改做新人做伙向雙方爸母奉甜茶表感謝，抑是直接輕鬆省略，兩邊長輩攏歡喜喔！';
+        extra+=`<div class="tea-tip">
+          <div style="font-weight:800;color:#0f766e">🗣️ 媒人現場說明：奉茶典故與男女平等作法</div>
+          <ul>
+            <li><b>古早典故</b>：古代媒妁之言，男方親友到訂婚當天才<b>第一次見準新娘</b>，藉新娘奉甜茶認親改口；長輩喝完將見面紅包放入杯中（<b>壓茶甌</b>）。</li>
+            <li><b>免聘金・男女平等觀點</b>：傳統僅新娘單向奉茶給男方長輩，現代容易顯得不對等；現在兩家早就熟識，<b>免聘金時並無強制要單向奉茶</b>。</li>
+            <li><b>三種作法任選</b>：<b>雙向奉茶</b>（新人一起敬雙方父母最溫馨）／<b>傳統奉茶</b>（當作長輩發見面紅包的趣味互動）／<b>省略不奉茶</b>（直接寒暄、交換婚戒與合照）。</li>
+          </ul>
+          <div class="say" style="margin-top:4px;font-size:.92rem"><div class="txt">「${esc(talk)}」<small>點擊右側喇叭可由系統朗讀給長輩聽</small></div><button type="button" class="spk" data-t="${esc(talk)}">🔊</button></div>
+        </div>`;
+      }
       const warnHtml=renderLiveWarns(prompts[k],ack);
-      return `<div class="opt ${GOPT_CLS[k]||''}"><b>${o.label}</b><div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div>${extra}${warnHtml}</div>`;
+      const headHtml=(k==='tea')
+        ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${teaTipOpen?'on':''}" data-tea-tip="1">🗣️ 媒人說明：奉茶典故 ${teaTipOpen?'▴':'▾'}</button></div>`
+        :`<b>${o.label}</b>`;
+      return `<div class="opt ${GOPT_CLS[k]||''}">${headHtml}<div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div>${extra}${warnHtml}</div>`;
     }).join('');
   const spHtml=`<div class="opt oc-sp"><b>☑️ 其他簡化情境勾選（可複選，自動避開制式回禮衝突）</b><div class="chk-grid">${GSPECIAL.map(o=>`<label class="chk-item ${sp[o.k]?'on':''}"><input type="checkbox" data-sp="${o.k}" ${sp[o.k]?'checked':''}><span><strong>${esc(o.t)}</strong><small>${esc(o.d)}</small></span></label>`).join('')}</div>${renderLiveWarns(prompts.sp,ack)}</div>`;
   document.getElementById('giftOpts').innerHTML=segHtml+spHtml;
@@ -1549,6 +1572,10 @@ function renderGiftOut(){
      <button class="btn gold sm" onclick="window.print()">🖨️ 列印這份清單</button></div>`;
 }
 document.getElementById('giftOpts').addEventListener('click',e=>{
+  if(e.target.closest('button[data-tea-tip]')){
+    teaTipOpen=!teaTipOpen;
+    renderGiftOpts();return;
+  }
   const fb=e.target.closest('button[data-fix]');
   if(fb){
     const g=giftState(), [fk,fv]=fb.dataset.fix.split(':');
