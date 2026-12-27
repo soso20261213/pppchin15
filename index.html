@@ -348,7 +348,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v5.4</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v5.5</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -2421,7 +2421,7 @@ function getNoPinPrompts(g){
   if(g.pin!=='none') return {};
   const sp=g.sp||{}, out={};
   if(['3','4','5'].includes(g.gold)&&g.goldReturn){
-    out.gold=[{id:'gold',t:'目前為「免聘金」且勾選「收金飾要回禮（如回二金）」。因現今金價較高，建議媒人協助雙方溝通對等平衡：① 先約定相近預算／輕量金重；② 或搭配「收小聘」讓雙方資金進出平衡；③ 或兩邊金飾一起改租借／互免改換婚戒，兩家都輕鬆體面！',fixes:[{fix:'pin:small',lbl:'搭配改「收小聘」平衡進出'},{fix:'gold:rent',lbl:'兩邊金飾一起用租的'},{fix:'gold:0',lbl:'兩邊互免改換婚戒'}],ackLbl:'雙方已講好對等預算／作法'}];
+    out.gold=[{id:'gold',t:'女方已體諒「完全不收聘金」，若仍被要求自費「回二金（金項鍊＋金戒，現今金價動輒 10 萬起跳）」，對女方負擔過重！建議媒人優先替女方把關：① 對方堅持要回二金，建議女方直接改回「收小聘」自己買回禮與嫁妝；② 或直接婉謝三金（兩邊互免金飾、只換婚戒）；③ 或兩邊金飾一起改租借最省事！',fixes:[{fix:'pin:small',lbl:'改「收小聘」女方自買回禮嫁妝'},{fix:'gold:rent',lbl:'兩邊金飾一起用租的'},{fix:'gold:0',lbl:'婉謝三金・兩邊都不買'}],ackLbl:'雙方已講好免回二金／妥善處理'}];
   }
   if(g.set==='6'||g.set==='12'){
     const sn=g.set==='6'?'六禮':'十二禮';
@@ -2511,21 +2511,35 @@ function renderGiftOpts(){
         </div>`;
       }
       if(k==='gold'&&['3','4','5'].includes(g.gold)){
-        const isRet=!!g.goldReturn;
-        extra+=`<label class="chk-item ${isRet?'on':''}" style="margin-top:8px;padding:7px 10px"><input type="checkbox" data-gold-ret="1" ${isRet?'checked':''}><span><strong>⚖️ 收金飾需要回禮（例：收三金回二金〔金項鍊＋金戒〕）</strong><small>若雙方協議收金需回禮請打勾，將顯示兩家公平協調說明並同步至清單</small></span></label>`;
+        const isRet=!!g.goldReturn, isNoPinNow=(g.pin==='none');
+        extra+=`<label class="chk-item ${isRet?'on':''}" style="margin-top:8px;padding:7px 10px"><input type="checkbox" data-gold-ret="1" ${isRet?'checked':''}><span><strong>⚖️ 收金飾需要回禮（例：收三金回二金〔金項鍊＋金戒〕）</strong><small>若雙方協議收金需回禮請打勾，將依「免聘金／有收小聘」自動顯示對應協調說明並同步至清單</small></span></label>`;
         if(isRet){
-          const goldFairTalk='兩家重視禮尚往來的心意都很好！現在金價比較高，咱先講好相近的預算範圍互贈，或是搭配收小聘讓雙方進出平衡，也可以兩邊金飾一起用租的、或互免改換婚戒，讓兩家都輕鬆體面、開心結親家喔！';
-          extra+=`<div class="tea-tip" style="border-color:#f0c97a">
-            <div style="font-weight:800;color:#9a5200">⚖️ 金飾收禮與回禮：兩家公平協調原則</div>
-            <ul>
-              <li><b>兩家立場對等看</b>：傳統「送三金、回二金（金項鍊＋金戒）」象徵雙方長輩互贈祝福、讓新郎新娘在儀式中皆受重視；但現今金價高昂，雙方購置成本皆不低，事前講好對等原則最能避免落差。</li>
-              <li><b>① 約定相近預算或輕量金重</b>：雙方先講明同級距預算上限（或互用家中舊金翻新、由新人共同基金分擔），禮尚往來且兩家皆無負擔。</li>
-              <li><b>② 搭配聘金維持進出平衡</b>：若目前為免聘金、但雙方仍希望走「收三金回二金」古禮，可同步評估改為<b>收小聘</b>作為回禮與嫁妝用途，讓兩家資金對等平衡。</li>
-              <li><b>③ 雙方一起改「租借」</b>：新娘三金與新郎金飾一同向銀樓租借，雙方長輩皆能完成互戴與拍照儀式，結束後清點歸還，兩家都省下大筆現金。</li>
-              <li><b>④ 雙方互免或改等值實用品</b>：可協議兩邊皆不買金飾改僅交換婚戒，或彼此約定以等值實用品（如手錶、西裝）替代二金。</li>
-            </ul>
-            ${sayFoldHtml(goldFairTalk,'媒人中立協調話術','媒人金飾公平協調話術','font-size:.9rem')}
-          </div>`;
+          if(isNoPinNow){
+            const noPinGoldTalk='女方這邊已經真體諒不收聘金囉！現在金價真貴，如果閣要求女方自己花錢回二金，對女方負擔太大；若欲照古禮收三金回二金，不如照古禮收小聘予女方自己買回禮嫁妝，抑是兩邊金飾攏用租的、攏免買改換婚戒上圓滿喔！';
+            extra+=`<div class="tea-tip" style="border-color:#e89b72;background:#fffaf5">
+              <div style="font-weight:800;color:#b3122b">🛡️ 免聘金下「收金回禮」把關提醒（優先體諒女方立場）</div>
+              <ul>
+                <li><b>核心把關</b>：女方已體諒<b>不收聘金（聘嫁兩免）</b>，若仍被要求自費回買二金（金項鍊＋金戒動輒 10 萬起跳），容易讓女方覺得「沒收聘金還得自掏腰包」而吃虧。</li>
+                <li><b>① 若對方堅持「收三金就要回二金」→ 建議女方改回「收小聘」</b>：既然要走古禮有收有回，最公道的是讓女方直接<b>收小聘自己買回禮與嫁妝</b>，不要只套用單方不利的古禮。</li>
+                <li><b>② 直接婉謝三金（兩邊互免金飾）</b>：女方大方表態不收三金、兩邊都不買金飾，改由新人交換婚戒，省下預算留給成家。</li>
+                <li><b>③ 兩邊一起改「租借」</b>：新娘三金＋新郎金項鍊一起向銀樓租借，雙方長輩皆有戴金拍照面子，儀式完清點歸還、誰都不破費。</li>
+                <li><b>④ 長輩單純心意則免回二金</b>：若男方長輩純粹想疼惜新娘送三金，請事前講明為單純祝福、女方不須勉強回買金項鍊。</li>
+              </ul>
+              ${sayFoldHtml(noPinGoldTalk,'媒人替女方圓融把關話術','媒人免聘金金飾把關話術','font-size:.9rem')}
+            </div>`;
+          }else{
+            const goldFairTalk='既然兩家有收聘金照古禮走，收三金回二金代表雙方長輩互贈祝福的心意都真好！現在金價比較高，咱事前先講好相近的預算範圍或輕量金重互贈，抑是兩邊金飾一起用租的、改實用等值禮，兩家公平又體面喔！';
+            extra+=`<div class="tea-tip" style="border-color:#f0c97a">
+              <div style="font-weight:800;color:#9a5200">⚖️ 收聘金／小聘下「收金回禮」：兩家公平協調原則</div>
+              <ul>
+                <li><b>兩家立場對等看</b>：有收小聘／聘金時，傳統「男方送三金、女方回二金（金項鍊＋金戒）」象徵雙方長輩互贈見面祝福、讓男女主角在儀式中皆受重視；但現今金價高昂，雙方購置成本都不低，事前講明對等原則最不傷感情。</li>
+                <li><b>① 約定相近預算或輕量金重</b>：雙方先講好同級距預算上限（或互用家中舊金翻新、由新人共同基金分擔），禮尚往來且兩家皆無落差。</li>
+                <li><b>② 雙方一起改「租借」</b>：新娘三金與新郎金飾一同向銀樓租借，婆婆與岳母皆能完成互戴與拍照儀式，結束後清點歸還，兩家都省下大筆現金。</li>
+                <li><b>③ 雙方互免金飾或改等值實用品</b>：可協議兩邊皆不買金飾改僅交換婚戒，或彼此約定以等值實用品（如手錶、西裝）替代二金。</li>
+              </ul>
+              ${sayFoldHtml(goldFairTalk,'媒人兩家公平協調話術','媒人金飾公平協調話術','font-size:.9rem')}
+            </div>`;
+          }
         }
       }
       if(k==='banquet'&&g.banquet==='yes'&&g.dayMode!=='sameDay'){
@@ -3065,7 +3079,11 @@ function renderGiftOut(){
    </div>`;
 
   if(['3','4','5'].includes(g.gold)&&g.goldReturn){
-    conflicts.push('<b>金飾互贈公平原則（已勾選收金回禮）</b>：傳統「送三金、回二金」象徵雙方長輩互贈祝福，但現今金價較高、兩家成本皆不低。建議：① 事前約定相近預算或輕量金重（或改手錶／西裝替代）；② 若為免聘金狀態，可同步評估改為<b>收小聘</b>讓雙方資金進出平衡；③ 或兩邊金飾一起改租借／互免改換婚戒，兩家都輕鬆體面！');
+    if(isEq){
+      conflicts.push('<b>免聘金下「收金回禮」把關提醒（體諒女方立場）</b>：女方已體諒不收聘金，若還須自費回買二金（金項鍊＋金戒動輒 10 萬起跳）負擔過重。① 若對方堅持收三金就要回二金，<b>建議女方直接改「收小聘」自己買回禮與嫁妝</b>；② 或直接婉謝三金（兩邊都不買、改換婚戒）；③ 或兩邊金飾一起改租借，誰都不破費！');
+    }else{
+      conflicts.push('<b>收聘金／小聘下「金飾互贈公平原則」（已勾選收金回禮）</b>：雙方照古禮有收有回、互贈祝福的心意很好，但現今金價高昂、兩家成本皆不低。建議：① 事前約定相近預算或輕量金重互贈（或改手錶／西裝等實用品替代）；② 或兩邊金飾一起改租借／互免改換婚戒，兩家對等又體面！');
+    }
   }
   const noPinGuideCard=(isEq||isRent)?`<div class="card"><h3>💡 ${isEq?'免聘金時，兩家怎麼協調最公平？':'金飾改用租借時，雙方怎麼談最圓滿？'}</h3>
      <ul>
