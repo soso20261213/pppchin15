@@ -2434,7 +2434,7 @@ function getNoPinPrompts(g){
     out.worship=[{id:'worship',t:`雖免聘金，但因${g.worship==='one'?'單一方':'雙方'}有祭拜祖先，男方／長輩通常會要求女方做「喜餅退禮（雙數 2～6 盒）」${g.worship==='both'?'與退部分香炮燭':''}——請當場確認退幾盒、誰帶回，避免當天漏留！`,ackLbl:'已確認退餅盒數'}];
   }
   if(g.dayMode!=='sameDay'&&g.banquet==='yes'){
-    out.banquet=[{id:'banquet',t:'已選「免聘金」但要辦訂婚宴，請當場跟男方確認：「壓桌禮是否足額補貼男方親友桌錢？」避免女方沒收聘金還倒貼酒席！',ackLbl:'已確認壓桌禮分攤'}];
+    out.banquet=[{id:'banquet',t:'已選「免聘金」但要辦訂婚宴，請事前跟雙方確認壓桌禮依男方出席桌數估算，讓兩家酒席費用分擔清楚、各自舒心！',ackLbl:'已確認壓桌禮分攤'}];
   }
   const spList=[];
   if(!sp.simpleWear){
