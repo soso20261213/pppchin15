@@ -102,6 +102,18 @@
   .origin-fold summary::after{content:"▾";font-size:.9rem}
   .origin-fold[open] summary::after{content:"▴"}
   .origin-fold p{margin:6px 0 0;padding-top:6px;border-top:1px dashed #d9c8f7}
+  .words-fold summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:1.05rem;color:var(--red)}
+  .words-fold summary::-webkit-details-marker{display:none}
+  .words-fold summary .wcnt{font-size:.8rem;font-weight:700;color:var(--muted);margin-left:auto}
+  .words-fold summary::after{content:"▾";font-size:1rem;color:var(--red);flex-shrink:0}
+  .words-fold[open] summary::after{content:"▴"}
+  .words-fold[open] summary{margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+  .say-fold{margin-top:8px;background:#fffaf0;border:1.5px solid #ecc673;border-radius:11px;padding:7px 11px}
+  .say-fold summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.86rem;font-weight:800;color:#9a3412}
+  .say-fold summary::-webkit-details-marker{display:none}
+  .say-fold summary::after{content:"▾";font-size:.92rem}
+  .say-fold[open] summary::after{content:"▴"}
+  .say-fold .say{margin-top:7px}
   .sim-origin{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px;margin-bottom:12px}
   .sim-origin summary{cursor:pointer;font-weight:800;color:var(--gold);list-style:none;display:flex;align-items:center;justify-content:space-between}
   .sim-origin summary::-webkit-details-marker{display:none}
@@ -237,7 +249,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v4.0</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v4.1</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -722,6 +734,9 @@ function sayCardHtml(twText,subLabel,extraStyle){
   const st=extraStyle?` style="${extraStyle}"`:'';
   return `<div class="say"${st}><div class="txt">「${esc(info.zh)}」${phonHtml}${subHtml}</div>${btnHtml}</div>`;
 }
+function sayFoldHtml(twText,subLabel,title,extraStyle){
+  return `<details class="say-fold"><summary>🗣️ ${esc(title||subLabel||'媒人參考話術')}（點此展開）</summary>${sayCardHtml(twText,subLabel,extraStyle)}</details>`;
+}
 let twPlayer=null;
 function setVoiceStatus(msg){const el=document.getElementById('voiceStatus'); if(el) el.textContent=msg||'';}
 function speak(twText){
@@ -749,7 +764,7 @@ document.addEventListener('click',e=>{
 });
 function updateVoiceBar(){
   const pi=document.getElementById('propIntroSay');
-  if(pi) pi.innerHTML=sayCardHtml('今仔日兩家坐落來參詳婚事，以新人幸福圓滿為主，咱逐項講清楚、歡喜結親家喔！','提親開場媒人話術');
+  if(pi) pi.innerHTML=sayFoldHtml('今仔日兩家坐落來參詳婚事，以新人幸福圓滿為主，咱逐項講清楚、歡喜結親家喔！','提親開場媒人話術','提親開場媒人話術');
 }
 
 /* ================= 時間軸 ================= */
@@ -1315,11 +1330,12 @@ function renderWords(){
   let html='';
   for(const k of ['eng','eng_eq','wed']){
     if(wf!=='all'&&wf!==k) continue;
-    html+=`<div class="card"><h3>${FLOWS[k].icon} ${FLOWS[k].name}</h3>`;
+    let itemsHtml='', cnt=0;
     FLOWS[k].steps.forEach(s=>s.say.forEach(w=>{
-      html+=sayCardHtml(w.t,`${s.title}｜${w.r}`);
+      cnt++;
+      itemsHtml+=sayCardHtml(w.t,`${s.title}｜${w.r}`);
     }));
-    html+='</div>';
+    html+=`<details class="card words-fold"><summary><span>${FLOWS[k].icon} ${FLOWS[k].name}</span><span class="wcnt">${cnt} 句・點此展開</span></summary>${itemsHtml}</details>`;
   }
   document.getElementById('wlist').innerHTML=html;
 }
@@ -1394,7 +1410,7 @@ function wedMeaningHtml(){
       <li><b>13:30～15:30 拍類婚紗／外拍</b>：趁全妝、禮服、婚攝與伴郎伴娘都在，去飯店大廳、花園、咖啡廳或公園拍類婚紗與全家福，CP 值最高！</li>
       <li><b>15:30～16:30 進宴會廳彩排補妝</b>：回新娘房補妝換造型、與主持人彩排進場與音樂，17:30 迎賓開席。</li>
     </ul>
-    ${sayCardHtml(WED_MEANING_TALK,'媒人現場說明話術','margin-top:4px;font-size:.9rem')}
+    ${sayFoldHtml(WED_MEANING_TALK,'媒人現場說明話術','媒人現場說明話術','font-size:.9rem')}
   </div>`;
 }
 function renderWedGuideHtml(){
@@ -2037,7 +2053,7 @@ function renderGiftOpts(){
             <li><b>三種作法任選</b>：<b>雙向奉茶</b>（新人一起敬雙方父母最溫馨）／<b>傳統奉茶</b>（當作長輩發見面紅包的趣味互動）／<b>省略不奉茶</b>（直接寒暄、交換婚戒與合照）。</li>
           </ul>
           ${picCardHtml('tea')}
-          ${sayCardHtml(talk,'媒人現場說明話術','margin-top:4px;font-size:.92rem')}
+          ${sayFoldHtml(talk,'媒人現場說明話術','媒人現場說明奉茶話術','font-size:.92rem')}
         </div>`;
       }
       if(k==='wedMeal'){
@@ -2088,7 +2104,7 @@ function renderGiftOpts(){
                 <br>③ <b>併入訂婚前見面交付</b>（事前電話跟女方父母說明即可）。</li>
             </ul>
             ${picCardHtml('cards')}
-            ${sayCardHtml(sdTalk,'媒人現場說明話術','margin-top:4px;font-size:.9rem')}
+            ${sayFoldHtml(sdTalk,'媒人現場說明話術','媒人送日頭說明話術','font-size:.9rem')}
           </div>`;
         }
       }
@@ -2124,7 +2140,7 @@ function renderGiftOpts(){
                 <br>③ <b>無傳統迎娶／開明家庭</b>：事前告知長輩不介意即可改一般喜帖或口頭正式邀請。</li>
             </ul>
             ${picCardHtml('cards')}
-            ${sayCardHtml(invTalk,'媒人現場說明話術','margin-top:4px;font-size:.9rem')}
+            ${sayFoldHtml(invTalk,'媒人現場說明話術','媒人親家帖說明話術','font-size:.9rem')}
           </div>`;
         }
       }
@@ -2512,7 +2528,7 @@ function renderGiftOut(){
      <div class="plan-grid">${PLANS.map(p=>`<button type="button" class="plan-opt ${activePlan===p.k?'on':''}" data-plan="${p.k}"><div class="pt">${esc(p.t)}${rec===p.k?'<span class="rec-tag">👍 依條件推薦</span>':''}</div><div class="pd">${esc(p.d)}</div></button>`).join('')}</div>
      <div class="plan-prev"><b>📋 即將套用到「${isSameDay?'🎎 結婚日（訂結同天）':'💍 訂婚日'}」（共 ${previewFlow.steps.length} 步）</b>：${previewFlow.steps.map((s,i)=>`${i+1}. ${esc(s.title)}`).join(' → ')}</div>
      <button class="btn" id="applyPlanBtn">${isSameDay?'✨ 依此方案開啟「🎎 結婚日（訂結同天）」完整流程':'✨ 依此方案產生並開啟「💍 訂婚日」流程'}</button>
-     ${(!isSameDayMode&&(noBanquet||(isEq&&g.set==='min')))?sayCardHtml('既然咱不收聘金也沒有訂婚宴，如果另外一天再租禮服、請新秘化全妝，女生最辛苦又多花一筆；不如改成訂結同天省一次妝髮，或是辦一兩桌溫馨小家宴、禮服妝髮新人共同出，這樣女生美美的、兩家也上圓滿喔！','媒人幫女方考量妝髮成本的貼心建議話術','margin-top:10px'):''}
+     ${(!isSameDayMode&&(noBanquet||(isEq&&g.set==='min')))?sayFoldHtml('既然咱不收聘金也沒有訂婚宴，如果另外一天再租禮服、請新秘化全妝，女生最辛苦又多花一筆；不如改成訂結同天省一次妝髮，或是辦一兩桌溫馨小家宴、禮服妝髮新人共同出，這樣女生美美的、兩家也上圓滿喔！','媒人幫女方考量妝髮成本的貼心建議話術','媒人貼心建議話術'):''}
    </div>`;
 
   const teaOriginCard=`<div class="card"><h3>🍵 奉茶典故｜男女平等、沒收聘金，還要不要奉茶？</h3>
@@ -2525,7 +2541,7 @@ function renderGiftOut(){
          <br>③ <b>保留傳統奉茶</b>：若長輩很在意「沒奉茶不像訂婚」，事前講明這只是讓長輩開心發見面紅包（壓茶甌）的吉祥趣味互動，不代表高低地位。</li>
      </ul>
      ${picCardHtml('tea')}
-     ${sayCardHtml('古早奉茶是因為以前媒妁之言、訂婚才頭一擺見面認親；這馬兩家攏熟似閣講好男女平等，咱改做新人做伙向雙方爸母奉甜茶表感謝，兩邊長輩攏歡喜喔！','媒人說明奉茶典故與平權調整的話術')}
+     ${sayFoldHtml('古早奉茶是因為以前媒妁之言、訂婚才頭一擺見面認親；這馬兩家攏熟似閣講好男女平等，咱改做新人做伙向雙方爸母奉甜茶表感謝，兩邊長輩攏歡喜喔！','媒人說明奉茶典故與平權調整的話術','媒人奉茶溝通話術')}
    </div>`;
 
   document.getElementById('giftOut').innerHTML=`
@@ -2545,9 +2561,9 @@ function renderGiftOut(){
        <li><b>別忘記新娘禮服與新秘全妝費用</b>：若沒辦訂婚宴又另走單獨儀式，建議改<b>訂結同天</b>省一次妝髮；若保留單獨訂婚日且租禮服化全妝，費用應由<b>新人共同出或男方分攤</b>，避免女生單方吃虧。</li>
        <li><b>費用怎麼分攤最公平？</b>不收聘金時不硬性規定女方家長出錢，常見由<b>新人共同基金／兩家對等分攤／各自負擔</b>，長輩想多表心意則量力即可。</li>
      </ul>
-     ${sayCardHtml(goldTalk,'事前由媒人替兩家講開的溝通話術')}
+     ${sayFoldHtml(goldTalk,'事前由媒人替兩家講開的溝通話術','媒人事前溝通話術')}
    </div>
-   <div class="card"><h3>🗣️ 媒人現場怎麼說</h3>${says.map(t=>sayCardHtml(t)).join('')}</div>
+   <details class="card words-fold"><summary><span>🗣️ 媒人現場怎麼說</span><span class="wcnt">${says.length} 句・點此展開</span></summary>${says.map(t=>sayCardHtml(t)).join('')}</details>
    <div class="card"><h3>⚠️ 禮儀提醒</h3><ul>${notes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
      <button class="btn gold sm" onclick="window.print()">🖨️ 列印這份清單</button></div>`;
   renderCL();
