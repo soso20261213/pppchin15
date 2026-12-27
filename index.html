@@ -180,7 +180,18 @@
   .oc-wed{--oc:#86198f;--obg:#fdf4ff;--obd:#e8c2f0}
   .oc-date{--oc:#0369a1;--obg:#f0f9ff;--obd:#bae6fd}
   .oc-inv{--oc:#be185d;--obg:#fdf2f8;--obd:#fbcfe8}
+  .oc-cnt{--oc:#0f766e;--obg:#ecfdf5;--obd:#99f6e4}
   .oc-sp{--oc:#475569;--obg:#f8fafc;--obd:#cbd5e1}
+  .cnt-row{padding:8px 9px;background:#fff;border:1.5px solid #cdeee6;border-radius:10px;margin-top:6px}
+  .cnt-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+  .cnt-top label{font-weight:800;font-size:.86rem;color:#0f5132}
+  .cnt-badge{font-size:.76rem;font-weight:800;border-radius:99px;padding:2px 8px;white-space:nowrap}
+  .cnt-badge.ok{background:#e6f4ea;color:#1b5e20}
+  .cnt-badge.warn{background:#fff0d6;color:#b45309;border:1px solid #f59e0b}
+  .cnt-badge.info{background:#e0f2fe;color:#0369a1}
+  .cnt-inp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .cnt-inp input[type=number]{width:82px;font-size:1rem;font-weight:800;padding:5px 8px;border:2px solid var(--line);border-radius:8px;color:var(--ink);background:#fff;text-align:center}
+  .cnt-inp input[type=number]:focus{outline:none;border-color:#0f766e}
   table.g{width:100%;border-collapse:collapse;font-size:.92rem}
   table.g th,table.g td{border-bottom:1px dashed var(--line);padding:7px 6px;text-align:left;vertical-align:top}
   table.g th{background:var(--gold2);color:#8a5a00;font-size:.85rem}
@@ -249,7 +260,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v4.1</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v4.2</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1061,6 +1072,7 @@ function buildDynamicChecklists(){
   const hasGames=(wo.games!==false), hasSieve=(wo.sieve!==false), hasFan=(wo.fan!==false);
   const hasFire=(wo.fire!==false), hasRoom=(wo.room!==false), isTempRoom=!!wo.tempRoom;
   const sendDate=g.sendDate||'yes', inviteCard=g.inviteCard||'yes';
+  const ec=evalCounts(g);
   const activePlan=g.plan||recPlan(g);
   const isDinnerOnly=(!isSameDay&&activePlan==='dinnerOnly');
 
@@ -1122,8 +1134,8 @@ function buildDynamicChecklists(){
   }
   const engRbs=[];
   if(!isEq) engRbs.push('開門禮');
-  if(tMode==='trad') engRbs.push('壓茶甌紅包（喝茶親友每人一份）');
-  else if(tMode==='both') engRbs.push('祝福小紅包（雙向奉茶可自由致贈，不比金額）');
+  if(tMode==='trad') engRbs.push(`壓茶甌紅包（${ec.tea.val} 位喝茶親友每人一份）`);
+  else if(tMode==='both') engRbs.push(`祝福小紅包（雙向奉茶 ${ec.tea.val} 位長輩自由致贈，不比金額）`);
   if(!noBanquet) engRbs.push(`壓桌禮紅包${tblAmt?`（約 ${fmtNtd(tblAmt)}，宴末交女方補貼桌錢）`:'（依男方出席桌數，宴末交女方）'}`);
   if(!isSameDay) engRbs.push('媒人禮（雙數）');
   if(!isEq&&!isSameDay) engRbs.push('禮車與工作車司機／扛禮紅包');
@@ -1131,8 +1143,8 @@ function buildDynamicChecklists(){
   if(!isEq&&!wNone&&!isSameDay) gEng.push(['firecracker', '鞭炮或環保禮炮（出發與抵達時使用，依社區規定改環保拉炮）']);
 
   // 4. 訂婚日／上午文定：女方準備
-  if(tMode==='trad') bEng.push(['tea_trad', '奉茶用甜茶（紅棗、桂圓、糖）與茶杯組（雙數，依男方喝茶人數多備 1～2 杯）']);
-  else if(tMode==='both') bEng.push(['tea_both', '雙向奉茶用甜茶（桂圓紅棗茶）與茶杯（依雙方父母人數準備）']);
+  if(tMode==='trad') bEng.push(['tea_trad', `奉茶用甜茶（紅棗、桂圓、糖）與茶杯組（${ec.tea.val} 人喝茶，建議備 ${ec.tea.val+2} 個茶杯）`]);
+  else if(tMode==='both') bEng.push(['tea_both', `雙向奉茶用甜茶（桂圓紅棗茶）與茶杯（共 ${ec.tea.val} 位父母長輩，建議多備 2 杯）`]);
   if(hasRing) bEng.push(['ring', '給男方的交換婚戒／對戒（含戒盒）']);
   if(!isEq&&(hasRing||hasGold||isRent)) bEng.push(['chair', '客廳中央高椅與小矮凳（戴戒指／戴金飾時新娘面朝外坐用）']);
   if(isRent) bEng.push(['rent_keep', '指定專人（伴娘或家人）保管租借金飾盒，拍完照立刻清點件數歸還銀樓']);
@@ -1158,7 +1170,7 @@ function buildDynamicChecklists(){
     :(isSameDay?'紅包：好命婆紅包（媒人禮可併結婚日一併致贈）':'紅包：媒人禮、好命婆紅包、搬禮／開車回禮紅包')]);
 
   // 5. 結婚日：男方準備
-  gWed.push(['cars', '禮車車隊（正式結彩取雙數 2、6 或 12 輛，避開 4；若實際車數為單數或 4 台，將多出車輛「不結彩」改作工作車／攝影車）；主禮車依習俗掛帶根青竹綁豬肉']);
+  gWed.push(['cars', `禮車車隊：目前規劃 ${ec.car.val} 台（${ec.carPlan}；正式結彩取雙數 2、6、12 輛，避開 4，多出車輛「不結彩」改作工作車／攝影車）；主禮車依習俗掛帶根青竹綁豬肉`]);
   if(inviteCard==='yes'){
     gWed.push(['invite_card', '「親家帖（邀宴單／十二版帖）」填妥帶到迎娶現場親交女方父母（另備「母舅帖」於婚前親自或掛號＋致電送新郎舅舅）']);
   }else if(inviteCard==='alt'){
@@ -1210,7 +1222,7 @@ function buildDynamicChecklists(){
     ?`確認「免聘金・男女平等」共識（喜餅男方出約 ${cInfo.l}${isRent?'、租借金飾清點歸還專人':(hasGold?`、長輩送${goldName}免回買男方金項鍊`:'、免買金飾')}）`
     :`聘金（${ps.detail}）、${isRent?'租借金飾歸還專人':(hasGold?`${goldName}與女方回禮頭尾內容`:'交換婚戒與頭尾內容')}`]);
   ask.push(['tea_w', `訂婚細節：${tMode==='both'?'雙向奉茶對象':(tMode==='trad'?'傳統奉茶喝茶人數與壓茶甌':'確認省略奉茶')}、${wOne?'單方祭祖喜餅退禮盒數（2～6 盒雙數）':(wBoth?'雙方祭祖與退餅盒數':'確認免祭祖改長輩祝福')}`]);
-  ask.push(['cars', '禮車車隊數量（正式結彩取雙數 2／6／12 台；若遇單數或 4 台，哪幾台不結彩當工作車）與座位安排']);
+  ask.push(['cars', `人數與禮車確認：訂婚到場男方 ${ec.groom.val} 人、女方 ${ec.bride.val} 人${tMode==='none'?'':`、奉茶 ${ec.tea.val} 人`}；結婚禮車 ${ec.car.val} 台（${ec.carPlan}，確認不結彩工作車與座位安排）`]);
   ask.push(['helpers', '伴郎、伴娘與花童人數，以及各份紅包由男方、女方或新人統一準備（事前貼標籤分裝）']);
   const activeWedNames=WED_OPTS.filter(o=>o.k==='tempRoom'?!!wo.tempRoom:wo[o.k]!==false).map(o=>o.t.replace(/^[^\s]+\s/,''));
   ask.push(['wed_opts', `結婚日保留項目：${activeWedNames.length?activeWedNames.join('、'):'全數簡化省略'}（其餘已講好省略，事前提醒長輩免誤會）`]);
@@ -1248,6 +1260,8 @@ function buildDynamicChecklists(){
     wedMeal==='eve'?'🌙 結婚晚宴（含空檔）':(wedMeal==='noon'?'☀️ 結婚午宴':'🏡 結婚不辦大喜宴'),
     ...(sendDate==='yes'?['📜 送日子單（送日頭）']:(sendDate==='alt'?['📜 送日頭（快遞＋致電替代）']:[])),
     ...(inviteCard==='yes'?['💌 迎娶送親家帖（邀宴單）']:(inviteCard==='alt'?['💌 親家帖（提前／郵寄替代）']:[])),
+    `👥 訂婚男${ec.groom.val}女${ec.bride.val}人${tMode==='none'?'':`・奉茶${ec.tea.val}人`}`,
+    `🚗 結婚禮車 ${ec.car.val} 台（${ec.carPlan}）`,
     ...(isTempRoom?['🏠 祖宅臨時婚房（不過夜）']:[])
   ];
 
@@ -1481,10 +1495,124 @@ function pinStats(g){
   };
 }
 const PRESETS={
-  mainstream:{dayMode:'split',pin:'small',bigPin:360000,smallPin:160000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'yes',tableGift:36000,wedMeal:'noon',sendDate:'yes',inviteCard:'yes',wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:false},ack:{}},
-  smallOnly:{dayMode:'sameDay',pin:'smallOnly',bigPin:0,smallPin:120000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'s',tea:'trad',worship:'both',banquet:'no',tableGift:0,wedMeal:'noon',sendDate:'yes',inviteCard:'yes',wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:true},ack:{}},
-  modernEq:{dayMode:'sameDay',pin:'none',bigPin:0,smallPin:0,gold:'rent',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'min',tea:'both',worship:'one',banquet:'no',tableGift:0,wedMeal:'eve',sendDate:'alt',inviteCard:'alt',wedOpts:{games:false,sieve:false,fan:false,fire:false,room:true,tempRoom:false},plan:'',sp:{simpleWear:true,noDowry:true},ack:{}}
+  mainstream:{dayMode:'split',pin:'small',bigPin:360000,smallPin:160000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'yes',tableGift:36000,wedMeal:'noon',sendDate:'yes',inviteCard:'yes',engGroomCnt:6,engBrideCnt:6,teaCnt:6,wedCarCnt:6,wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:false},ack:{}},
+  smallOnly:{dayMode:'sameDay',pin:'smallOnly',bigPin:0,smallPin:120000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'s',tea:'trad',worship:'both',banquet:'no',tableGift:0,wedMeal:'noon',sendDate:'yes',inviteCard:'yes',engGroomCnt:6,engBrideCnt:6,teaCnt:6,wedCarCnt:6,wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:true},ack:{}},
+  modernEq:{dayMode:'sameDay',pin:'none',bigPin:0,smallPin:0,gold:'rent',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'min',tea:'both',worship:'one',banquet:'no',tableGift:0,wedMeal:'eve',sendDate:'alt',inviteCard:'alt',engGroomCnt:6,engBrideCnt:6,teaCnt:4,wedCarCnt:2,wedOpts:{games:false,sieve:false,fan:false,fire:false,room:true,tempRoom:false},plan:'',sp:{simpleWear:true,noDowry:true},ack:{}}
 };
+function evalCounts(g){
+  const gv=Math.max(0,Math.round(Number(g.engGroomCnt)||0));
+  const bv=Math.max(0,Math.round(Number(g.engBrideCnt)||0));
+  const tv=Math.max(0,Math.round(Number(g.teaCnt)||0));
+  const cv=Math.max(0,Math.round(Number(g.wedCarCnt)||0));
+  const tMode=g.tea||(g.pin==='none'?'both':'trad');
+  const warns=[];
+
+  // 1. 訂婚男方到場人數
+  let groom={val:gv,tone:'ok',badge:`✅ ${gv} 人吉利雙數`,fix:''};
+  if(gv<=0){
+    groom={val:gv,tone:'warn',badge:'⚠️ 請填人數',fix:'請填寫訂婚日男方預計到場人數（建議雙數 6、10、12 人）。'};
+  }else if(gv%2===1){
+    groom={val:gv,tone:'warn',badge:`⚠️ ${gv} 人為單數`,fix:`訂婚男方到場忌單數！解法：① 把媒人、司機或攝影師「計入（變 ${gv+1} 人）」或「改列工作人員不計入（變 ${Math.max(2,gv-1)} 人）」；② 多邀 1 位親友或請 1 位改直接到餐廳會合，立刻變吉利雙數！`};
+  }else if(gv===4){
+    groom={val:gv,tone:'warn',badge:'⚠️ 4 人（傳統避諱）',fix:'男方到場人數傳統避「4」！解法：① 再多邀 2 位親友（或把媒人＋司機算進來）湊成最吉利的 6 人；② 或其中 2 位改列工作人員，以 2 位主代表（新郎＋家長）入廳。'};
+  }else if(gv===8){
+    groom={val:gv,tone:'info',badge:'✅ 8 人雙數（部分避 8）',fix:'現代 8 人雙數多數可接受；若長輩特別傳統忌「8（別）」，把 2 位改列工作／攝影人員（變 6 人）或再加 2 位變 10 人即可。'};
+  }
+
+  // 2. 訂婚女方到場人數
+  let bride={val:bv,tone:'ok',badge:`✅ ${bv} 人吉利雙數`,fix:''};
+  if(bv<=0){
+    bride={val:bv,tone:'warn',badge:'⚠️ 請填人數',fix:'請填寫訂婚日女方預計到場人數（建議雙數，與男方一樣成雙最圓滿）。'};
+  }else if(bv%2===1){
+    bride={val:bv,tone:'warn',badge:`⚠️ ${bv} 人為單數`,fix:`女方到場建議湊雙數！解法：女方主場最彈性，把協助倒茶、拍照或顧場的家人／伴娘改列「工作人員（不計入儀式人數）」變 ${Math.max(2,bv-1)} 人，或再請 1 位家人入客廳觀禮變 ${bv+1} 人！`};
+  }else if(bv===4){
+    bride={val:bv,tone:'warn',badge:'⚠️ 4 人（傳統避諱）',fix:'女方到場 4 人時，可再請 2 位親友入客廳觀禮湊成 6 人；若家中人口本就精簡，媒人可寬慰雙方「女方主場重點在男方來訪與奉茶成雙即可」，無需壓力。'};
+  }else if(bv===8){
+    bride={val:bv,tone:'info',badge:'✅ 8 人雙數（部分避 8）',fix:'現代 8 人雙數多數可接受；若長輩介意「8」，調整 2 位改協助接待（變 6 人）即可。'};
+  }
+
+  // 3. 奉茶人數
+  let tea={val:tv,tone:'ok',badge:`✅ ${tv} 人吉利雙數`,fix:''};
+  if(tMode==='none'){
+    tea={val:0,tone:'info',badge:'已省略不奉茶',fix:''};
+  }else if(tMode==='both'){
+    if(tv<=0){
+      tea={val:tv,tone:'warn',badge:'⚠️ 請填人數',fix:'雙向奉茶通常敬雙方父母共 4 人（2＋2 各自成雙）。'};
+    }else if(tv===4){
+      tea={val:tv,tone:'ok',badge:'✅ 4 人（雙方父母 2＋2）',fix:''};
+    }else if(tv%2===1){
+      tea={val:tv,tone:'warn',badge:`⚠️ ${tv} 人為單數`,fix:`雙向奉茶建議雙方受茶長輩各自成雙（如 2＋2＝4 人或 3＋3＝6 人），可增減 1 位長輩湊成雙數。`};
+    }
+  }else{
+    if(tv<=0){
+      tea={val:tv,tone:'warn',badge:'⚠️ 請填人數',fix:'傳統奉茶請填男方喝茶人數（常見 6、10、12 人雙數）。'};
+    }else if(tv%2===1){
+      tea={val:tv,tone:'warn',badge:`⚠️ ${tv} 人為單數`,fix:`傳統奉茶忌單數！解法：① 把「新郎本人」納入最後一位喝茶湊成 ${tv+1} 人；② 或請 1 位男方晚輩改幫忙拍照不入席，立刻湊成吉利雙數（如 6、10、12 人）！`};
+    }else if(tv===4){
+      tea={val:tv,tone:'warn',badge:'⚠️ 4 人（奉茶最忌）',fix:'傳統奉茶最忌 4 人！解法：① 加請 2 位男方長輩或平輩兄姊（含新郎）湊成最常見的 6 人；② 若男方人少，只奉男方父母 2 人，或改走「雙向奉茶」敬雙方父母（2＋2）最體面！'};
+    }else if(tv===8){
+      tea={val:tv,tone:'info',badge:'✅ 8 人雙數（部分避 8）',fix:'現代 8 人多數可接受；若長輩介意「8」，請 2 位晚輩改幫忙拍照（變 6 人）或再加 2 位湊 10 人最吉利。'};
+    }
+    if(gv>0&&tv>gv){
+      const extraWarn=`奉茶人數（${tv} 人）大於男方到場人數（${gv} 人）！請核對是否漏算男方親友，或誤把媒人／女方家人算進喝茶名單（傳統媒人不喝茶）。`;
+      tea.tone='warn'; tea.badge=`⚠️ 超過男方到場(${gv}人)`;
+      tea.fix=tea.fix?(extraWarn+' '+tea.fix):extraWarn;
+    }
+  }
+
+  // 4. 結婚禮車台數
+  let car={val:cv,tone:'ok',badge:`✅ ${cv} 台最吉利`,fix:''}, carPlan=`${cv} 台全數結彩`;
+  if(cv<=0){
+    car={val:cv,tone:'warn',badge:'⚠️ 請填台數',fix:'請填寫結婚日預計禮車總台數（最吉利為 2、6、12 台）。'};
+    carPlan='待確認台數';
+  }else if(cv===1){
+    car={val:cv,tone:'warn',badge:'⚠️ 1 台單數',fix:'迎娶正式禮車取雙數（至少 2 台：前導媒人車＋主禮車）象徵好事成雙！解法：商借親友 1 台車當伴車湊滿 2 台結彩禮車。'};
+    carPlan='建議補借 1 台湊 2 台結彩';
+  }else if(cv===2||cv===6||cv===12){
+    car={val:cv,tone:'ok',badge:`✅ ${cv} 台最吉利雙數`,fix:''};
+    carPlan=`${cv} 台全數結彩`;
+  }else if(cv===3){
+    car={val:cv,tone:'warn',badge:'⚠️ 3 台單數不吉利',fix:'【黃金解法：不結彩改當工作車】只幫 2 台綁車頭彩與門把花當正式禮車，第 3 台「不結彩」改作工作車／攝影車（不計入正式禮車數），司機一樣發雙數紅包！'};
+    carPlan='2 台結彩＋1 台不結彩工作車';
+  }else if(cv===4){
+    car={val:cv,tone:'warn',badge:'⚠️ 4 台忌諱不吉利',fix:'【黃金解法：不結彩改當工作車】只幫 2 台綁車頭彩與門把花當正式禮車，另外 2 台「不結彩」改作工作車／攝影車（不計入禮車數），司機一樣發雙數紅包！'};
+    carPlan='2 台結彩＋2 台不結彩工作車';
+  }else if(cv===5){
+    car={val:cv,tone:'warn',badge:'⚠️ 5 台單數不吉利',fix:'【黃金解法】① 只結彩 2 台當正式禮車 ＋ 3 台不結彩當工作車；② 或再商借 1 台湊滿最氣派的 6 台結彩禮車！'};
+    carPlan='2 台結彩＋3 台不結彩工作車（或湊 6 台）';
+  }else if(cv===7){
+    car={val:cv,tone:'warn',badge:'⚠️ 7 台單數不吉利',fix:'【黃金解法：不結彩改當工作車】保留 6 台綁車頭彩與門把花當正式禮車，第 7 台「不結彩」改作工作車／攝影車！'};
+    carPlan='6 台結彩＋1 台不結彩工作車';
+  }else if(cv===8){
+    car={val:cv,tone:'info',badge:'✅ 8 台雙數（部分避 8）',fix:'現代多數接受 8 台雙數；若長輩傳統忌「8（別離）」，改為 6 台結彩禮車 ＋ 2 台「不結彩」工作車／攝影車即可！'};
+    carPlan='8 台（若長輩避 8 改 6 結彩＋2 工作車）';
+  }else if(cv>=9&&cv<12){
+    car={val:cv,tone:'warn',badge:`⚠️ ${cv} 台非主流吉利數`,fix:`【黃金解法】保留 6 台結彩當正式禮車，其餘 ${cv-6} 台「不結彩」改作工作車／攝影車；若車輛夠多亦可湊足 12 台！`};
+    carPlan=`6 台結彩＋${cv-6} 台不結彩工作車`;
+  }else if(cv%2===1){
+    car={val:cv,tone:'warn',badge:`⚠️ ${cv} 台單數不吉利`,fix:`【黃金解法】保留 12 台結彩當正式禮車，其餘 ${cv-12} 台「不結彩」改作工作車／攝影車！`};
+    carPlan=`12 台結彩＋${cv-12} 台不結彩工作車`;
+  }else{
+    car={val:cv,tone:'ok',badge:`✅ ${cv} 台雙數`,fix:''};
+    carPlan=`${cv} 台雙數禮車`;
+  }
+
+  if(groom.fix) warns.push({k:'訂婚男方到場人數',tone:groom.tone,t:groom.fix});
+  if(bride.fix) warns.push({k:'訂婚女方到場人數',tone:bride.tone,t:bride.fix});
+  if(tea.fix) warns.push({k:'訂婚奉茶人數',tone:tea.tone,t:tea.fix});
+  if(car.fix) warns.push({k:'結婚禮車台數',tone:car.tone,t:car.fix});
+  return {groom,bride,tea,car,warns,carPlan};
+}
+function renderCntFeedbackHtml(ec){
+  const hasWarn=ec.warns.some(w=>w.tone==='warn');
+  if(!ec.warns.length){
+    return `<div class="live-warn acked" style="margin-top:8px"><b>✅ 人數與禮車台數全數符合吉利雙數！</b>（訂婚男方 ${ec.groom.val} 人／女方 ${ec.bride.val} 人${ec.tea.val?`・奉茶 ${ec.tea.val} 人`:''}・結婚禮車 ${ec.car.val} 台）</div>`;
+  }
+  return `<div class="live-warn" style="margin-top:8px${hasWarn?'':';background:#f0f9ff;border-color:#7dd3fc;color:#0c4a6e'}">
+    <div style="font-weight:800;margin-bottom:4px">${hasWarn?'⚠️ 媒人即時解決辦法（數字不吉利，現場直接這樣化解！）':'💡 媒人貼心補充提醒（傳統忌諱備案）'}</div>
+    <ul style="margin:0;padding-left:18px">${ec.warns.map(w=>`<li style="margin:3px 0"><b>${esc(w.k)}</b>：${esc(w.t)}</li>`).join('')}</ul>
+  </div>`;
+}
 function sendDateStep(g){
   const mode=g.sendDate||'yes';
   if(mode==='none') return null;
@@ -1941,6 +2069,10 @@ function giftState(){
   S.gift.wedMeal=S.gift.wedMeal||'noon';
   if(!['yes','alt','none'].includes(S.gift.sendDate)) S.gift.sendDate='yes';
   if(!['yes','alt','none'].includes(S.gift.inviteCard)) S.gift.inviteCard='yes';
+  if(S.gift.engGroomCnt===undefined||S.gift.engGroomCnt===null) S.gift.engGroomCnt=6;
+  if(S.gift.engBrideCnt===undefined||S.gift.engBrideCnt===null) S.gift.engBrideCnt=6;
+  if(S.gift.teaCnt===undefined||S.gift.teaCnt===null) S.gift.teaCnt=(S.gift.tea==='both')?4:6;
+  if(S.gift.wedCarCnt===undefined||S.gift.wedCarCnt===null) S.gift.wedCarCnt=6;
   S.gift.wedOpts=Object.assign({games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},S.gift.wedOpts||{});
   S.gift.sp=S.gift.sp||{};
   S.gift.ack=S.gift.ack||{};
@@ -2156,8 +2288,26 @@ function renderGiftOpts(){
               :`<b>${o.label}</b>`)));
       return `<div class="opt ${GOPT_CLS[k]||''}">${headHtml}<div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div>${extra}${warnHtml}</div>`;
     }).join('');
+  const ec=evalCounts(g), tModeCnt=g.tea||(g.pin==='none'?'both':'trad');
+  const cntRow=(id,field,lbl,unit,st,quick)=>`<div class="cnt-row">
+    <div class="cnt-top"><label for="${id}">${lbl}</label><span id="st-${field}" class="cnt-badge ${st.tone}">${esc(st.badge)}</span></div>
+    <div class="cnt-inp"><input type="number" id="${id}" data-cnt="${field}" min="0" max="99" value="${st.val}"><span>${unit}</span>
+      <div class="qchips" style="margin-top:0">${quick.map(v=>`<button type="button" data-qcnt="${field}:${v}" class="${st.val===v?'on':''}">${v}${unit}</button>`).join('')}</div>
+    </div>
+  </div>`;
+  const cntHtml=`<div class="opt oc-cnt">
+    <b>⑬ 🔢 提親人數與禮車台數調查（不吉利即時顯示媒人解決辦法）</b>
+    <div style="font-size:.82rem;color:var(--muted);margin-bottom:4px">填寫訂婚男女方到場人數、奉茶人數與結婚禮車台數，遇單數或 4 等不吉利數字會立刻跳出化解方法，並同步更新準備清單。</div>
+    ${cntRow('engGroomInp','engGroomCnt','🤵 訂婚日・男方到場人數','人',ec.groom,[2,4,6,8,10,12])}
+    ${cntRow('engBrideInp','engBrideCnt','👰 訂婚日・女方到場人數','人',ec.bride,[2,4,6,8,10,12])}
+    ${tModeCnt==='none'
+      ?`<div class="cnt-row"><div class="cnt-top"><label>🍵 訂婚日・奉茶人數</label><span class="cnt-badge info">已省略不奉茶</span></div></div>`
+      :cntRow('teaCntInp','teaCnt',tModeCnt==='both'?'🍵 訂婚日・雙向奉茶人數（雙方父母）':'🍵 訂婚日・奉茶人數（男方喝茶人數）','人',ec.tea,tModeCnt==='both'?[4,6,8]:[2,4,6,8,10,12])}
+    ${cntRow('wedCarInp','wedCarCnt','🚗 結婚日・禮車總台數','台',ec.car,[2,3,4,6,8,12])}
+    <div id="cntFeedback">${renderCntFeedbackHtml(ec)}</div>
+  </div>`;
   const spHtml=`<div class="opt oc-sp"><b>☑️ 其他簡化情境勾選（可複選，自動避開制式回禮衝突）</b><div class="chk-grid">${GSPECIAL.map(o=>`<label class="chk-item ${sp[o.k]?'on':''}"><input type="checkbox" data-sp="${o.k}" ${sp[o.k]?'checked':''}><span><strong>${esc(o.t)}</strong><small>${esc(o.d)}</small></span></label>`).join('')}</div>${renderLiveWarns(prompts.sp,ack)}</div>`;
-  document.getElementById('giftOpts').innerHTML=presetBar+segHtml+spHtml;
+  document.getElementById('giftOpts').innerHTML=presetBar+segHtml+cntHtml+spHtml;
 }
 function renderGift(){renderGiftOpts();renderGiftOut();}
 function renderGiftOut(){
@@ -2478,6 +2628,7 @@ function renderGiftOut(){
   const isSameDay=(activePlan==='sameDay');
   const previewFlow=isSameDay?buildSameDayWedFlow():buildCustomEngFlow();
   const cFlow=buildCustomEngFlow(), sFlow=buildSameDayWedFlow();
+  const ecOut=evalCounts(g);
   const chipList=[
     isSameDayMode?'📅 訂結同天（合請喜宴）':'📅 訂結分開辦',
     ps.chip,
@@ -2486,7 +2637,9 @@ function renderGiftOut(){
     `🥮 喜餅男方出（約 ${cInfo.l}）`,
     tMode==='both'?'🍵 雙向奉茶':(tMode==='none'?'🍵 不奉茶':'🍵 傳統奉茶'),
     wOne?'🕯️ 單方祭拜（需退餅）':(wNone?'🕯️ 免祭拜':'🕯️ 雙方祭拜'),
-    isSameDayMode?'🍽️ 合請喜宴（免另包壓桌禮）':(noBanquet?'🍽️ 無訂婚宴':`🍽️ 有訂婚宴${tblAmt?`（壓桌禮 ${fmtNtd(tblAmt)}）`:''}`)
+    isSameDayMode?'🍽️ 合請喜宴（免另包壓桌禮）':(noBanquet?'🍽️ 無訂婚宴':`🍽️ 有訂婚宴${tblAmt?`（壓桌禮 ${fmtNtd(tblAmt)}）`:''}`),
+    `👥 訂婚男${ecOut.groom.val}女${ecOut.bride.val}人${tMode==='none'?'':`・奉茶${ecOut.tea.val}人`}`,
+    `🚗 禮車${ecOut.car.val}台（${ecOut.carPlan}）`
   ];
   const propNextEl=document.getElementById('propNext');
   if(propNextEl){
@@ -2626,6 +2779,14 @@ document.getElementById('giftOpts').addEventListener('click',e=>{
     document.querySelectorAll('#giftOpts button[data-qsmall]').forEach(x=>x.classList.toggle('on',+x.dataset.qsmall===v));
     save();renderGiftOut();renderFlow('eng');renderFlow('wed');return;
   }
+  const qCnt=e.target.closest('button[data-qcnt]');
+  if(qCnt){
+    const [fld,vs]=qCnt.dataset.qcnt.split(':'), v=+vs, g=giftState();
+    g[fld]=v;
+    const inp=document.querySelector(`#giftOpts input[data-cnt="${fld}"]`); if(inp) inp.value=v;
+    refreshCntUi(g);
+    save();renderGiftOut();renderFlow('eng');renderFlow('wed');return;
+  }
   const qb=e.target.closest('button[data-qamt]');
   if(qb){
     const v=+qb.dataset.qamt;
@@ -2664,7 +2825,26 @@ document.getElementById('p-prop').addEventListener('click',e=>{
 document.getElementById('giftSummary').addEventListener('click',e=>{
   if(e.target.dataset.pgo==='prop'){document.querySelector('nav button[data-tab="prop"]').click();}
 });
+function refreshCntUi(g){
+  const ec=evalCounts(g);
+  const map={engGroomCnt:ec.groom,engBrideCnt:ec.bride,teaCnt:ec.tea,wedCarCnt:ec.car};
+  for(const [fld,st] of Object.entries(map)){
+    const bd=document.getElementById('st-'+fld);
+    if(bd){bd.className='cnt-badge '+st.tone;bd.textContent=st.badge;}
+    document.querySelectorAll(`#giftOpts button[data-qcnt^="${fld}:"]`).forEach(x=>{
+      x.classList.toggle('on',+x.dataset.qcnt.split(':')[1]===st.val);
+    });
+  }
+  const fb=document.getElementById('cntFeedback');
+  if(fb) fb.innerHTML=renderCntFeedbackHtml(ec);
+}
 document.getElementById('giftOpts').addEventListener('input',e=>{
+  if(e.target.dataset.cnt){
+    const fld=e.target.dataset.cnt, v=Math.max(0,Math.min(99,Math.round(Number(e.target.value)||0))), g=giftState();
+    g[fld]=v;
+    refreshCntUi(g);
+    save();renderGiftOut();renderFlow('eng');renderFlow('wed');return;
+  }
   if(e.target.id==='bigPinInp'){
     const v=Math.max(0,Math.round(Number(e.target.value)||0)), g=giftState();
     g.bigPin=v;
