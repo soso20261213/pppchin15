@@ -416,7 +416,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v6.3</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v6.4</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1549,6 +1549,7 @@ function buildDynamicChecklists(){
   }else if(inviteCard==='alt'){
     gWed.push(['invite_card_alt', '「親家帖（邀宴單）」無法當天親送替代：婚前週末提前親自登門奉上，或改郵寄掛號／請新娘轉交＋新郎親自致電／視訊向岳父母邀宴（母舅帖亦同）']);
   }
+  if(hasRing) gWed.push(['ring', '婚戒（訂婚交換後留戴，結婚日記得配戴；若另備對戒請專人保管）']);
   gWed.push(['flowers', '新娘捧花、主婚人／伴郎伴娘胸花、迎娶鞭炮或環保禮炮']);
   gWed.push(['rb', `紅包（事前貼標籤分裝）：伴郎紅包（每人 1,200～3,600 元）、男方／合請花童紅包（每人 600～1,200 元）、禮車與工作車司機紅包、開門禮${hasGames?'、闖關討喜紅包（可含給伴娘小紅包）':''}、好命婆紅包、媒人禮`]);
   gWed.push(['door', hasFire?'進門儀式用品：橘子或蘋果 2 顆（晚輩／男女童皆可端盤請新娘摸）、火爐（炭爐）、瓦片':'進門儀式用品：橘子或蘋果 2 顆（晚輩／男女童皆可端盤請新娘摸）']);
@@ -1570,6 +1571,7 @@ function buildDynamicChecklists(){
 
   // 6. 結婚日：女方準備
   bWed.push(['dress', '新娘白紗／禮服、頭紗、新鞋'+(sp.noDowry?'（免傳統嫁妝／壓箱）':'與嫁妝用品（依雙方協議準備）')]);
+  if(hasRing) bWed.push(['ring', '婚戒（訂婚交換後留戴，結婚日記得配戴）']);
   bWed.push(['chicken', hasFan?'扇子兩把（1 把上禮車丟扇、1 把帶進男方家）與帶路雞（傳統活雞或現代布偶／金雞擺飾）':'帶路雞（現代布偶／金雞擺飾，依協議可簡化）']);
   if(hasGames) bWed.push(['games', '迎娶闖關道具與計時提醒（控制在 15 分鐘內，避免耽誤吉時）']);
   bWed.push(['welcome', '迎賓甜茶／點心、兩顆橘子或蘋果（晚輩／男女童皆可端盤請新郎下車用）、迎娶鞭炮或環保拉炮']);
@@ -3832,7 +3834,7 @@ function buildExportConfig(){
       dayMode:g.dayMode,isSameDay:isSame,
       pin:g.pin,pinSummary:d.ps.detail,bigPin:d.ps.big,smallPin:d.ps.small,
       gold:g.gold,goldName:d.goldName,goldReturn:!!g.goldReturn,goldLabel:isRent?'租借金飾':(hasGold?`${d.goldName}（約 ${gInfo.l}）`:(g.gold==='0'?'不準備金飾':'暫未規劃')),
-      isRent,hasGold,ring:g.ring,hasRing:d.hasRing,
+      isRent,hasGold,ring:g.ring,hasRing:(g.ring!=='no'),
       cakeAmt:g.cakeAmt,cakeLabel:`約 ${cInfo.l}（男方準備）`,
       set:g.set,setName:d.setName,
       tea:tMode,teaLabel:tMode==='both'?'雙向奉茶':(tMode==='none'?'省略奉茶':'傳統奉茶'),
@@ -3877,6 +3879,15 @@ function lintExportConfig(cfg){
     if(cd.cakeRetMin<2||cd.cakeRetMax<cd.cakeRetMin||cd.cakeRetMin%2!==0||cd.cakeRetMax%2!==0){
       errors.push(`單方祭祖退餅盒數區間（目前 ${cd.cakeRetMin}～${cd.cakeRetMax} 盒）需為有效雙數且最小值 ≤ 最大值（例：2～6 盒）。`);
     }
+  }
+
+  // 婚戒一致性：設定與禮清單文字不可矛盾（有婚戒卻寫無婚戒＝擋下匯出）
+  const giftText=[...(cfg.gift.chipList||[]),...(cfg.gift.back||[]),...(cfg.gift.budgetJudges||[])].join(' ');
+  if(cd.hasRing&&/(無婚戒|無交換婚戒|免交換戒指)/.test(giftText)){
+    errors.push('婚戒狀態不一致：目前設定為「有婚戒」，但禮清單出現「無婚戒」文字，請重新整理後再匯出。');
+  }
+  if(!cd.hasRing&&/💎 有婚戒|婚戒程序判斷（有婚戒/.test(giftText)){
+    errors.push('婚戒狀態不一致：目前設定為「無婚戒」，但禮清單出現「有婚戒」文字，請重新整理後再匯出。');
   }
 
   // 衝突模板自動過濾／收合（備註、協調提醒、回禮清單、金額判斷、收退表列都套用同一套規則）
@@ -3974,7 +3985,7 @@ function renderKpiGridHtml(cfg,aud){
   const cards=[
     {l:'訂結方式',v:cd.isSameDay?'訂結同天（合請）':'訂結分開辦',s:cd.isSameDay?cd.wedMealLabel:`${cd.hasEngBanquet?'含訂婚宴':'無訂婚宴'}・${cd.wedMealLabel}`},
     {l:'聘金共識',v:pinVal,s:`預估合計約 ${fmtWan(cd.estMin)}～${fmtWan(cd.estMax)} 萬`},
-    {l:'金飾與婚戒',v:sanitizeExportText(cd.goldLabel,aud),s:cd.hasRing?'安排交換婚戒':'無交換婚戒程序'},
+    {l:'金飾與婚戒',v:sanitizeExportText(cd.goldLabel,aud),s:cd.hasRing?'有婚戒・安排交換婚戒':'無婚戒・無交換婚戒程序'},
     {l:'喜餅與祭祖',v:`喜餅 ${cd.cakeLabel}`,s:sanitizeExportText(worshipVal,aud)},
     {l:'人數與禮車',v:`禮車 ${cd.wedCarCnt} 台`,s:`訂婚男 ${cd.engGroomCnt} 女 ${cd.engBrideCnt} 人（${sanitizeExportText(cd.carPlan,aud)}）`},
     {l:'動態流程總覽',v:flWed?`共 ${flEng.stepCount+flWed.stepCount} 步`:`共 ${flEng.stepCount} 步`,s:flowSub}
