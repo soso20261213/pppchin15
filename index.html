@@ -139,7 +139,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v1.6</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v1.7</span></h1>
   <p class="sub"><span>訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>流程時間軸・吉祥話・情境練習</span></p>
 </header>
 
@@ -880,9 +880,20 @@ function renderGift(){
   const tags=[isEq?'男女平等簡化':'',setName,goldName,selfCake?'喜餅各理':'',sp.noBanquet?'無訂婚宴':''].filter(Boolean).join('＋');
   const eqBanner=isEq?`<div class="eq-banner"><b>⚖️ 已切換為「免聘金・男女平等簡化」設計</b><br>不收聘金就不套用「男方下聘、女方回禮」的單向禮俗，下方已全部改為<b>雙方對等、簡化溫馨</b>版本，並提供對應的 7 步男女平等訂婚流程。<br><button class="btn sm" id="goEqFlow">💍 前往看「7 步男女平等訂婚流程」</button></div>`:'';
 
+  const ceremonyEval=(sp.noBanquet||(isEq&&g.set==='min'))?`<div class="card"><h3>🤔 媒人真心評估：這麼簡化，還需要單獨走訂婚流程嗎？</h3>
+     <div class="conflict-box"><b>別忽略「禮服＋新秘全妝」的隱形成本！</b>訂婚宴原本是女方的大喜慶。若物件已大幅簡化、又沒有訂婚宴，還另找一天讓新娘早起花 <b>2～4 萬元租禮服＋請新秘化全妝</b> 只走 1 小時過場，既不划算又容易讓女生覺得累又委屈。</div>
+     <ul>
+       <li><b>最推薦｜改「訂結同天」（併到結婚日早上）</b>：將簡化文定（30～45 分鐘雙向奉茶＋交換對戒／租借金飾拍照）合併到結婚日早上，<b>禮服、新秘全妝、婚攝只花一次錢、只早起一次</b>，接著直接進喜宴，女方家人一樣能美美參與！</li>
+       <li><b>想保留單獨訂婚日｜改「小家宴＋妝髮禮服共同出」</b>：若女方父母重視專屬女方家的紀念時刻，建議①新娘穿<b>自購輕洋裝＋日常精緻妝</b>省錢又自然；或②若租正式禮服＋請新秘化全妝，費用由<b>新人共同基金出或男方主動分攤</b>（不讓女生單獨吸收），並配 <b>1～3 桌女方至親質感小家宴</b>，才配得上女方的大喜慶。</li>
+       <li><b>重實質不重形式｜直接「省略訂婚儀式」</b>：改為兩家至親找間好餐廳吃頓飯（穿漂亮日常洋裝即可）、交換對戒留念、喜餅分送親友報喜，把省下的禮服與新秘費直接存成蜜月或成家基金。</li>
+     </ul>
+     <div class="say"><div class="txt">「既然咱不收聘金也沒有訂婚宴，如果另外一天再租禮服、請新秘化全妝，女生最辛苦又多花一筆；不如改成訂結同天省一次妝髮，或是辦一兩桌溫馨小家宴、禮服妝髮新人共同出，這樣女生美美的、兩家也上圓滿喔！」<small>媒人幫女方考量妝髮成本的貼心建議話術</small></div><button class="spk" data-t="既然咱不收聘金也沒有訂婚宴，如果另外一天再租禮服、請新秘化全妝，女生最辛苦又多花一筆；不如改成訂結同天省一次妝髮，或是辦一兩桌溫馨小家宴、禮服妝髮新人共同出，這樣女生美美的、兩家也上圓滿喔！">🔊</button></div>
+   </div>`:'';
+
   document.getElementById('giftOut').innerHTML=`
    ${eqBanner}
    <div class="card"><h3>💵 金額試算與對等判斷</h3>${budgetJudges.map(b=>`<div class="conflict-box">${b}</div>`).join('')}</div>
+   ${ceremonyEval}
    <div class="card"><h3>📦 ${isEq?'雙方簡化準備清單':'儀式準備・收退清單'}（${esc(tags)}）</h3>
      <table class="g"><tr><th>${col1Title}</th><th>${col2Title}</th></tr>${rows}</table></div>
    <div class="card"><h3>${isEq?'🤝 雙方對等心意與簡化禮儀（男女平等）':'🎀 女方回禮給男方（已依情境與金額調整）'}</h3><ul>${back.map(x=>`<li>${x}</li>`).join('')}</ul></div>
@@ -892,6 +903,7 @@ function renderGift(){
        <li><b>免聘金＝聘嫁兩免、男女平等</b>：既然不收聘金，就不再是傳統「男方付聘金、女方出嫁妝與回禮」的對價關係，改為雙方對等參與、共同祝福新人。</li>
        <li><b>不收聘金＋三金用租的或都不買</b>：純粹為儀式感與拍照，直接銀樓租一套（儀式完歸還）或改交換對戒；頭尾禮可各自負擔、新人共同基金出，或直接互免最省心。</li>
        <li><b>不收聘金、長輩想送女方金飾</b>：事前講明為長輩單純心意，另一方不需破費回買男方金項鍊，避免「沒收聘金還倒貼」。</li>
+       <li><b>別忘記新娘禮服與新秘全妝費用</b>：若沒辦訂婚宴又另走單獨儀式，建議改<b>訂結同天</b>省一次妝髮；若保留單獨訂婚日且租禮服化全妝，費用應由<b>新人共同出或男方分攤</b>，避免女生單方吃虧。</li>
        <li><b>費用怎麼分攤最公平？</b>不收聘金時不硬性規定女方家長出錢，常見由<b>新人共同基金／兩家對等分攤／各自負擔</b>，長輩想多表心意則量力即可。</li>
      </ul>
      <div class="say"><div class="txt">${esc(goldTalk)}<small>事前由媒人替兩家講開的溝通話術</small></div><button class="spk" data-t="${esc(goldTalk)}">🔊</button></div>
