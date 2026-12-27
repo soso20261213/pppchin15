@@ -263,7 +263,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v4.7</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v4.8</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1496,9 +1496,9 @@ function pinStats(g){
   };
 }
 const PRESETS={
-  mainstream:{dayMode:'split',pin:'small',bigPin:360000,smallPin:160000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'yes',tableGift:36000,wedMeal:'noon',sendDate:'yes',inviteCard:'yes',engGroomCnt:6,engBrideCnt:6,teaCnt:6,wedCarCnt:6,wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:false},ack:{}},
-  smallOnly:{dayMode:'sameDay',pin:'smallOnly',bigPin:0,smallPin:120000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'no',tableGift:0,wedMeal:'noon',sendDate:'yes',inviteCard:'yes',engGroomCnt:6,engBrideCnt:6,teaCnt:6,wedCarCnt:6,wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:false},ack:{}},
-  modernEq:{dayMode:'sameDay',pin:'none',bigPin:0,smallPin:0,gold:'rent',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'s',tea:'both',worship:'one',banquet:'no',tableGift:0,wedMeal:'eve',sendDate:'yes',inviteCard:'yes',engGroomCnt:6,engBrideCnt:6,teaCnt:4,wedCarCnt:2,wedOpts:{games:false,sieve:false,fan:false,fire:false,room:true,tempRoom:false},plan:'',sp:{simpleWear:true,noDowry:true},ack:{}}
+  mainstream:{_v48DateDefault:1,dayMode:'split',pin:'small',bigPin:360000,smallPin:160000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'yes',tableGift:36000,wedMeal:'noon',sendDate:'yes',inviteCard:'yes',engGroomCnt:6,engBrideCnt:6,teaCnt:6,wedCarCnt:6,wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:false},ack:{}},
+  smallOnly:{_v48DateDefault:1,dayMode:'sameDay',pin:'smallOnly',bigPin:0,smallPin:120000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'no',tableGift:0,wedMeal:'noon',sendDate:'yes',inviteCard:'yes',engGroomCnt:6,engBrideCnt:6,teaCnt:6,wedCarCnt:6,wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:false},ack:{}},
+  modernEq:{_v48DateDefault:1,dayMode:'sameDay',pin:'none',bigPin:0,smallPin:0,gold:'rent',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'s',tea:'both',worship:'one',banquet:'no',tableGift:0,wedMeal:'eve',sendDate:'yes',inviteCard:'yes',engGroomCnt:6,engBrideCnt:6,teaCnt:4,wedCarCnt:2,wedOpts:{games:false,sieve:false,fan:false,fire:false,room:true,tempRoom:false},plan:'',sp:{simpleWear:true,noDowry:true},ack:{}}
 };
 function applyPinDefaults(g,val){
   g.pin=val;
@@ -2101,6 +2101,7 @@ function giftState(){
   S.gift.wedMeal=S.gift.wedMeal||'noon';
   if(!['yes','alt','none'].includes(S.gift.sendDate)) S.gift.sendDate='yes';
   if(!['yes','alt','none'].includes(S.gift.inviteCard)) S.gift.inviteCard='yes';
+  if(!S.gift._v48DateDefault){S.gift.sendDate='yes';S.gift.inviteCard='yes';S.gift._v48DateDefault=1;save();}
   if(S.gift.engGroomCnt===undefined||S.gift.engGroomCnt===null) S.gift.engGroomCnt=6;
   if(S.gift.engBrideCnt===undefined||S.gift.engBrideCnt===null) S.gift.engBrideCnt=6;
   if(S.gift.teaCnt===undefined||S.gift.teaCnt===null) S.gift.teaCnt=(S.gift.tea==='both')?4:6;
