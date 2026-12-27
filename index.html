@@ -348,7 +348,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v5.3</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v5.4</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1446,10 +1446,11 @@ function buildDynamicChecklists(){
   if(!isEq){
     if(!sp.simpleWear) bEng.push(['wear', '回禮新郎「頭尾」（帽子、西裝／襯衫、領帶、皮帶、皮夾、皮鞋，依協議增減）']);
     else bEng.push(['wear_s', '頭尾禮已簡化／互免或改紅包過場（備妥協議紅包即可）']);
-    if(hasGold) bEng.push(['gold_back', '男方金飾／手錶（依雙方協議決定是否回贈金項鍊或改只交換婚戒）']);
+    if(hasGold&&g.goldReturn) bEng.push(['gold_back', '回禮男方金飾（如二金：金項鍊＋金戒指，依雙方講好之對等預算或手錶等實用品準備）']);
     if(pin==='small') bEng.push(['ret_pin', `大聘退回確認（現場點驗大聘 ${ps.bTxt} 後原封退還男方家長，實收小聘 ${ps.sTxt}）`]);
     else if(pin==='smallOnly'&&ps.big>0) bEng.push(['ret_pin', `大聘退回確認（僅收小聘 ${ps.sTxt}，若現場有擺大聘 ${ps.bTxt} 則原封退還男方）`]);
   }else{
+    if(hasGold&&g.goldReturn) bEng.push(['gold_back', '回禮男方金飾（已勾選收金回禮：依雙方協議之對等預算、輕量款或等值實用品準備）']);
     if(!wNone) bEng.push(['eq_cake_ret', '喜餅退禮袋（免退聘金免回頭尾，因有祭拜祖先需退回 2～6 盒雙數喜餅分享福氣）']);
     if(isDinnerOnly) bEng.push(['eq_wear', '輕鬆漂亮日常洋裝／襯衫（省略儀式聚餐版，免另花錢租禮服化全妝）']);
     else if(!isSameDay&&noBanquet) bEng.push(['eq_wear', '新娘儀容服裝（無訂婚宴可穿自購輕洋裝；若租禮服化全妝，建議費用由新人共同分攤）']);
@@ -2396,6 +2397,7 @@ function giftState(){
     S.gift.smallPin=(S.gift.pin==='none')?0:160000;
   }
   S.gift.goldAmt=S.gift.goldAmt||'g2';
+  S.gift.goldReturn=!!S.gift.goldReturn;
   if(!S.gift.ring){S.gift.ring=(S.gift.ringAmt==='r0')?'no':'yes';}
   if(!['c1','c2','c3','c4'].includes(S.gift.cakeAmt)) S.gift.cakeAmt='c2';
   if(!S.gift.tea) S.gift.tea=(S.gift.pin==='none')?'both':'trad';
@@ -2418,8 +2420,8 @@ function giftState(){
 function getNoPinPrompts(g){
   if(g.pin!=='none') return {};
   const sp=g.sp||{}, out={};
-  if(['3','4','5'].includes(g.gold)){
-    out.gold=[{id:'gold',t:'女方已提出「免聘金」，若男方（或男方媒人）卻要求收三金就要「回二金（金項鍊＋金戒，現今金價動輒 10 萬起跳）」，極易讓女方家長覺得沒收聘金還倒貼而動怒！公平處理建議：① 若對方堅持回二金，建議女方直接改「收小聘」自己買回禮／嫁妝；② 或直接婉謝三金（兩邊都不買金飾，只換婚戒）；③ 或三金與男方金項鍊「一起用租的」最省錢有面子！',fixes:[{fix:'pin:small',lbl:'改「收小聘」自理嫁妝回禮'},{fix:'gold:rent',lbl:'改兩邊都用租的'},{fix:'gold:0',lbl:'改兩邊都不買金飾'}],ackLbl:'雙方已講好免回二金／對等處理'}];
+  if(['3','4','5'].includes(g.gold)&&g.goldReturn){
+    out.gold=[{id:'gold',t:'目前為「免聘金」且勾選「收金飾要回禮（如回二金）」。因現今金價較高，建議媒人協助雙方溝通對等平衡：① 先約定相近預算／輕量金重；② 或搭配「收小聘」讓雙方資金進出平衡；③ 或兩邊金飾一起改租借／互免改換婚戒，兩家都輕鬆體面！',fixes:[{fix:'pin:small',lbl:'搭配改「收小聘」平衡進出'},{fix:'gold:rent',lbl:'兩邊金飾一起用租的'},{fix:'gold:0',lbl:'兩邊互免改換婚戒'}],ackLbl:'雙方已講好對等預算／作法'}];
   }
   if(g.set==='6'||g.set==='12'){
     const sn=g.set==='6'?'六禮':'十二禮';
@@ -2474,7 +2476,7 @@ const GOPT_CLS={
   worship:'oc-worship', banquet:'oc-banquet', wedMeal:'oc-wed',
   sendDate:'oc-date', inviteCard:'oc-inv'
 };
-let teaTipOpen=false, sendDateTipOpen=false, inviteTipOpen=false, goldTipOpen=false;
+let teaTipOpen=false, sendDateTipOpen=false, inviteTipOpen=false;
 function renderGiftOpts(){
   const g=giftState(), sp=g.sp||{}, ack=g.ack||{}, ps=pinStats(g);
   const prompts=getNoPinPrompts(g);
@@ -2508,19 +2510,23 @@ function renderGiftOpts(){
           <div id="pinBoxSum" style="margin-top:8px;padding-top:6px;border-top:1px dashed #e2be86;font-size:.83rem;color:var(--ink)">💡 ${ps.boxSum}</div>
         </div>`;
       }
-      if(k==='gold'&&goldTipOpen){
-        const goldFairTalk='現在金價真貴，古禮講收三金回二金是為了兩家禮尚往來；若女方體諒不收聘金，就不該閣要求女方破費回二金！要嘛照古禮收小聘讓女方自己買嫁妝回禮，要嘛兩邊金飾攏用租的抑是攏免買改換婚戒，兩家平起平坐上圓滿喔！';
-        extra+=`<div class="tea-tip" style="border-color:#f0c97a">
-          <div style="font-weight:800;color:#9a5200">⚖️ 收三金就要回二金嗎？媒人公平處理精簡條列</div>
-          <ul>
-            <li><b>古禮與現況</b>：古禮「男方送三金、女方回二金（金項鍊＋金戒）」屬禮尚往來，但<b>現今金價高昂（男士金飾動輒 10 萬起跳），絕非強制規定</b>。</li>
-            <li><b>⚠️ 若女方已提出不收聘金，對方卻要求回二金</b>：極易讓女方覺得「免聘金反倒貼」而動怒！<b>建議女方直接改回「收小聘」自己買回禮與嫁妝</b>（回歸古禮對價才公平），或直接婉謝男方三金。</li>
-            <li><b>兩邊都不買（最省事）</b>：婉謝三金、雙方互免金飾，改只交換婚戒／對戒，省下預算留給新人成家。</li>
-            <li><b>兩邊一起用租的（有面子又省錢）</b>：新娘三金＋新郎金項鍊一起向銀樓租借，婆婆與岳母皆可互戴拍照，儀式後歸還誰都不破費。</li>
-            <li><b>真要互買或單方想送</b>：事前講好同預算／輕量金重，或改回手錶、西裝等實用物替代二金；若為長輩單純疼惜贈送，務必明講免回二金。</li>
-          </ul>
-          ${sayFoldHtml(goldFairTalk,'媒人公平圓場話術','媒人金飾公平協調話術','font-size:.9rem')}
-        </div>`;
+      if(k==='gold'&&['3','4','5'].includes(g.gold)){
+        const isRet=!!g.goldReturn;
+        extra+=`<label class="chk-item ${isRet?'on':''}" style="margin-top:8px;padding:7px 10px"><input type="checkbox" data-gold-ret="1" ${isRet?'checked':''}><span><strong>⚖️ 收金飾需要回禮（例：收三金回二金〔金項鍊＋金戒〕）</strong><small>若雙方協議收金需回禮請打勾，將顯示兩家公平協調說明並同步至清單</small></span></label>`;
+        if(isRet){
+          const goldFairTalk='兩家重視禮尚往來的心意都很好！現在金價比較高，咱先講好相近的預算範圍互贈，或是搭配收小聘讓雙方進出平衡，也可以兩邊金飾一起用租的、或互免改換婚戒，讓兩家都輕鬆體面、開心結親家喔！';
+          extra+=`<div class="tea-tip" style="border-color:#f0c97a">
+            <div style="font-weight:800;color:#9a5200">⚖️ 金飾收禮與回禮：兩家公平協調原則</div>
+            <ul>
+              <li><b>兩家立場對等看</b>：傳統「送三金、回二金（金項鍊＋金戒）」象徵雙方長輩互贈祝福、讓新郎新娘在儀式中皆受重視；但現今金價高昂，雙方購置成本皆不低，事前講好對等原則最能避免落差。</li>
+              <li><b>① 約定相近預算或輕量金重</b>：雙方先講明同級距預算上限（或互用家中舊金翻新、由新人共同基金分擔），禮尚往來且兩家皆無負擔。</li>
+              <li><b>② 搭配聘金維持進出平衡</b>：若目前為免聘金、但雙方仍希望走「收三金回二金」古禮，可同步評估改為<b>收小聘</b>作為回禮與嫁妝用途，讓兩家資金對等平衡。</li>
+              <li><b>③ 雙方一起改「租借」</b>：新娘三金與新郎金飾一同向銀樓租借，雙方長輩皆能完成互戴與拍照儀式，結束後清點歸還，兩家都省下大筆現金。</li>
+              <li><b>④ 雙方互免或改等值實用品</b>：可協議兩邊皆不買金飾改僅交換婚戒，或彼此約定以等值實用品（如手錶、西裝）替代二金。</li>
+            </ul>
+            ${sayFoldHtml(goldFairTalk,'媒人中立協調話術','媒人金飾公平協調話術','font-size:.9rem')}
+          </div>`;
+        }
       }
       if(k==='banquet'&&g.banquet==='yes'&&g.dayMode!=='sameDay'){
         const cur=Number(g.tableGift)||0;
@@ -2633,9 +2639,7 @@ function renderGiftOpts(){
         }
       }
       const warnHtml=renderLiveWarns(prompts[k],ack);
-      const headHtml=(k==='gold')
-        ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${goldTipOpen?'on':''}" style="--oc:#9a5200" data-gold-tip="1">⚖️ 收三金要回二金嗎？公平解法 ${goldTipOpen?'▴':'▾'}</button></div>`
-        :(k==='tea'
+      const headHtml=(k==='tea')
         ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${teaTipOpen?'on':''}" data-tea-tip="1">📖 典故：媒人說明奉茶 ${teaTipOpen?'▴':'▾'}</button></div>`
         :(k==='wedMeal'
           ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${wedTipOpen?'on':''}" data-wed-tip="1">📖 典故：習俗意義＆臨時婚房 ${wedTipOpen?'▴':'▾'}</button></div>`
@@ -2643,7 +2647,7 @@ function renderGiftOpts(){
             ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${sendDateTipOpen?'on':''}" data-send-date-tip="1">📖 典故＆無法送解法 ${sendDateTipOpen?'▴':'▾'}</button></div>`
             :(k==='inviteCard'
               ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${inviteTipOpen?'on':''}" data-invite-tip="1">📖 典故＆無法送解法 ${inviteTipOpen?'▴':'▾'}</button></div>`
-              :`<b>${o.label}</b>`))));
+              :`<b>${o.label}</b>`)));
       return `<div class="opt ${GOPT_CLS[k]||''}">${headHtml}<div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div>${extra}${warnHtml}</div>`;
     }).join('');
   const ec=evalCounts(g), tModeCnt=g.tea||(g.pin==='none'?'both':'trad');
@@ -2847,8 +2851,10 @@ function renderGiftOut(){
       back.push(`<b>金飾租借・雙方免互買</b>：租借金飾（約 3,000～8,000 元）僅供儀式與拍照，結束清點歸還銀樓；${hasRing?'當天以交換婚戒程序為主，':''}雙方都不必花大錢互買金項鍊，省下的錢留給新人成家最實在`);
     }else if(g.gold==='0'){
       back.push(hasRing?'<b>交換婚戒為主</b>：雙方皆免金飾，新人互戴婚戒＋雙方長輩合影留念，大方又實用':'<b>免金飾、免交換戒指</b>：雙方長輩見面祝福與合影留念，大方省心');
+    }else if(g.goldReturn){
+      back.push(`<b>金飾互贈對等安排（已勾選收金回禮）</b>：雙方事前講明相近預算上限或輕量金重（亦可改等值手錶／西裝、一起改租借，或評估搭配收小聘維持雙方進出平衡）`);
     }else{
-      back.push(`<b>金飾視為單純祝福（約 ${esc(gInfo.l)}）</b>：若長輩堅持送金飾給新人，事前講明為長輩心意，女方不需勉強破費回買同價男方金項鍊`);
+      back.push(`<b>金飾為長輩單純祝福（約 ${esc(gInfo.l)}，未勾選收金回禮）</b>：事前講明互免回禮，雙方皆輕鬆無壓力`);
     }
     if(wOne){
       back.push(`<b>🥮 喜餅男方出（約 ${esc(cInfo.l)}）＋單一方有祭拜必留退禮</b>：依習俗喜餅由男方負擔；因單一方有祭拜祖先，儀式仍需保留<b>喜餅退禮動作</b>——擺雙數盒拜完祖先後，退回 <b>2～6 盒（雙數）</b> 給男方帶回分享福氣、有來有往`);
@@ -2879,10 +2885,10 @@ function renderGiftOut(){
       back.push('<b>新郎金飾免回買（金飾已改租借）</b>：三金為儀式租借用、會歸還出租方，女方<b>不用買男方金項鍊</b>；新人可單純交換對戒（或連男方金飾也一併租借拍照）');
     }else if(g.gold==='0'){
       back.push('<b>新郎戒指（雙方皆不送金飾）</b>：若有交換戒指，只需準備交換對戒即可');
-    }else if(noPin){
-      back.push('<b>新郎戒指（可不另回男方金項鍊）</b>：女方已全退聘金時，三金可視為婆婆疼媳婦的見面心意，回禮以頭尾＋交換戒指或手錶為主，事前由媒人講開即可');
+    }else if(g.goldReturn){
+      back.push('<b>新郎金飾回禮（已勾選收金回禮）</b>：雙方事前講明相近預算或輕量金重互贈（如金項鍊＋金戒，或改手錶等實用品），禮尚往來最圓滿');
     }else{
-      back.push('<b>新郎金飾／戒指</b>：傳統台灣文定多由岳母回贈新郎金項鍊＋金戒指；若雙方講好簡化，也可只回交換戒指、手錶或改用租借');
+      back.push('<b>新郎金飾（未勾選收金回禮）</b>：雙方已講好免另回金飾，儀式以交換婚戒或頭尾禮為主即可');
     }
 
     if(wOne){
@@ -3058,16 +3064,15 @@ function renderGiftOut(){
      ${sayFoldHtml('古早奉茶是因為以前媒妁之言、訂婚才頭一擺見面認親；這馬兩家攏熟似閣講好男女平等，咱改做新人做伙向雙方爸母奉甜茶表感謝，兩邊長輩攏歡喜喔！','媒人說明奉茶典故與平權調整的話術','媒人奉茶溝通話術')}
    </div>`;
 
-  if(isEq&&['3','4','5'].includes(g.gold)){
-    conflicts.push('<b>公平原則｜免聘金卻被要求「收三金回二金」</b>：女方已體諒不收聘金，不應再被要求自費買二金（金項鍊＋金戒，現今動輒 10 萬起跳）形同倒貼。① 若男方堅持收三金就要回二金，<b>建議女方直接改「收小聘」自己買回禮與嫁妝</b>；② 或直接婉謝三金（兩邊都不買改換婚戒）；③ 或三金與男方金項鍊<b>一起向銀樓租借</b>最公平！');
+  if(['3','4','5'].includes(g.gold)&&g.goldReturn){
+    conflicts.push('<b>金飾互贈公平原則（已勾選收金回禮）</b>：傳統「送三金、回二金」象徵雙方長輩互贈祝福，但現今金價較高、兩家成本皆不低。建議：① 事前約定相近預算或輕量金重（或改手錶／西裝替代）；② 若為免聘金狀態，可同步評估改為<b>收小聘</b>讓雙方資金進出平衡；③ 或兩邊金飾一起改租借／互免改換婚戒，兩家都輕鬆體面！');
   }
-  const noPinGuideCard=(isEq||isRent)?`<div class="card"><h3>💡 ${isEq?'不收聘金時，三金與回禮怎麼談？（公平原則）':'金飾改用租借時，雙方怎麼談最圓滿？'}</h3>
+  const noPinGuideCard=(isEq||isRent)?`<div class="card"><h3>💡 ${isEq?'免聘金時，兩家怎麼協調最公平？':'金飾改用租借時，雙方怎麼談最圓滿？'}</h3>
      <ul>
-       ${isEq?'<li><b>免聘金＝聘嫁兩免、男女平等</b>：既然不收聘金，就不再是「男方付聘金、女方買嫁妝回禮」的對價關係，改為雙方對等參與。</li>':''}
-       ${isEq?'<li><b>若男方要求「收三金就要回二金」</b>：建議女方<b>直接改回「收小聘」自己買回禮與嫁妝</b>才公平；否則就婉謝三金，改成<b>兩邊都不買金飾（只換婚戒）</b>或<b>三金＋男方金項鍊一起用租的</b>，避免沒收聘金反倒貼！</li>':''}
-       <li><b>兩邊用租的或都不買</b>：銀樓租借整套（含男方金項鍊）儀式拍照一樣氣派，拍完清點歸還；若真要互買，請事前講明同預算／輕量金重，或改回手錶、西裝替代二金。</li>
-       ${isEq?'<li><b>單方長輩想送三金表心意</b>：務必事前講明為長輩單純疼惜、女方免回二金；頭尾禮亦各自負擔或免除。</li>':''}
-       ${isEq?'<li><b>新娘禮服與新秘全妝費用</b>：若沒訂婚宴又另走單獨儀式，建議改<b>訂結同天</b>省一次妝髮；若保留單獨訂婚日，妝髮禮服應由<b>新人共同出或男方分攤</b>。</li>':''}
+       ${isEq?'<li><b>免聘金＝聘嫁兩免、雙方對等</b>：雙方不走「聘金對價嫁妝」的傳統結構，改為兩家平起平坐、共同祝福新人。</li>':''}
+       ${isEq&&g.goldReturn?'<li><b>金飾收禮與回禮（已勾選需回禮）</b>：雙方先講好相近預算或輕量金重；若希望照古禮有收有回，也可評估搭配「收小聘」維持進出平衡，或改兩邊一起租借／互免改換婚戒。</li>':''}
+       <li><b>兩邊用租的或互免金飾</b>：銀樓租借整套（含男女方金飾）儀式拍照一樣氣派，拍完清點歸還；或雙方互免金飾、僅交換婚戒，把預算留給新人成家。</li>
+       ${isEq?'<li><b>禮服與妝髮成本分攤</b>：若無訂婚宴又另辦單獨儀式，雙方可評估改<b>訂結同天</b>省一次妝髮；若保留單獨訂婚日，相關籌備費用由新人共同基金或兩家協調分攤最公道。</li>':''}
      </ul>
      ${sayFoldHtml(goldTalk,'事前由媒人替兩家講開的溝通話術','媒人事前溝通話術')}
    </div>`:'';
@@ -3097,10 +3102,6 @@ function renderGiftOut(){
   renderCL();
 }
 document.getElementById('giftOpts').addEventListener('click',e=>{
-  if(e.target.closest('button[data-gold-tip]')){
-    goldTipOpen=!goldTipOpen;
-    renderGiftOpts();return;
-  }
   if(e.target.closest('button[data-tea-tip]')){
     teaTipOpen=!teaTipOpen;
     renderGiftOpts();return;
@@ -3247,6 +3248,11 @@ document.getElementById('giftOpts').addEventListener('input',e=>{
   }
 });
 document.getElementById('giftOpts').addEventListener('change',e=>{
+  if(e.target.dataset.goldRet){
+    const g=giftState();
+    g.goldReturn=e.target.checked;
+    save();renderGift();return;
+  }
   const wk=e.target.dataset.wo;
   if(wk){
     const g=giftState();
