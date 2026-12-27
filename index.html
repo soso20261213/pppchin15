@@ -108,11 +108,22 @@
   .score{font-size:.9rem;background:rgba(0,0,0,.2);border-radius:99px;padding:3px 10px}
   .end{text-align:center;padding-top:30px}
   .end .big{font-size:4rem}
-  .opt{margin:8px 0}
-  .opt b{display:block;font-size:.9rem;margin-bottom:4px}
+  .opt{margin:10px 0;padding:10px 11px;border-radius:12px;border:1.5px solid var(--obd,var(--line));border-left:5px solid var(--oc,var(--red));background:var(--obg,#fffdf9)}
+  .opt b{display:block;font-size:.94rem;margin-bottom:6px;color:var(--oc,var(--ink))}
+  .opt.sub-opt{margin-top:-4px;margin-left:10px;border-left-width:3px;padding:8px 10px}
   .seg{display:flex;flex-wrap:wrap;gap:6px}
-  .seg button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-weight:700;cursor:pointer;font-size:.9rem;color:var(--ink)}
-  .seg button.on{background:var(--red);border-color:var(--red);color:#fff}
+  .seg button{border:2px solid var(--obd,var(--line));background:#fff;border-radius:10px;padding:6px 10px;font-weight:700;cursor:pointer;font-size:.9rem;color:var(--ink);transition:background-color .15s,border-color .15s,color .15s}
+  .seg button.on{background:var(--oc,var(--red));border-color:var(--oc,var(--red));color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.14)}
+  .oc-day{--oc:#b3122b;--obg:#fff5f6;--obd:#f3c2c9}
+  .oc-pin{--oc:#b45309;--obg:#fffbeb;--obd:#f2cf83}
+  .oc-gold{--oc:#c2410c;--obg:#fff6f0;--obd:#f5c5a3}
+  .oc-ring{--oc:#1d4ed8;--obg:#f0f6ff;--obd:#bcd3fa}
+  .oc-cake{--oc:#9d174d;--obg:#fdf2f8;--obd:#f2bfd9}
+  .oc-set{--oc:#047857;--obg:#effcf6;--obd:#a3e0c5}
+  .oc-tea{--oc:#0f766e;--obg:#f0fdfa;--obd:#9ee0d9}
+  .oc-worship{--oc:#6d28d9;--obg:#f5f3ff;--obd:#d3c3fa}
+  .oc-banquet{--oc:#3730a3;--obg:#eef2ff;--obd:#c0cbf9}
+  .oc-sp{--oc:#475569;--obg:#f8fafc;--obd:#cbd5e1}
   table.g{width:100%;border-collapse:collapse;font-size:.92rem}
   table.g th,table.g td{border-bottom:1px dashed var(--line);padding:7px 6px;text-align:left;vertical-align:top}
   table.g th{background:var(--gold2);color:#8a5a00;font-size:.85rem}
@@ -166,7 +177,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v2.3</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v2.4</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1081,6 +1092,12 @@ function pill(h,t){
   const l={keep:'收下',back:'退回',half:'收部分',rent:'儀式用・歸還',custom:'雙方對等'}[h]||'—';
   return `<span class="pill ${c}">${l}</span> ${esc(t)}`;
 }
+const GOPT_CLS={
+  dayMode:'oc-day', pin:'oc-pin', pinAmt:'oc-pin sub-opt',
+  gold:'oc-gold', goldAmt:'oc-gold sub-opt', ring:'oc-ring',
+  cakeAmt:'oc-cake', set:'oc-set', tea:'oc-tea',
+  worship:'oc-worship', banquet:'oc-banquet'
+};
 function renderGiftOpts(){
   const g=giftState(), sp=g.sp||{};
   const segHtml=Object.entries(GOPT)
@@ -1091,14 +1108,14 @@ function renderGiftOpts(){
         const cur=Number(g.tableGift)||0;
         const quick=[16000,26000,36000,60000];
         extra=`<div class="amt-box">
-          <div style="font-weight:800;font-size:.86rem;margin-bottom:4px">🧧 壓桌禮金額（自填，男方補貼女方訂婚宴桌錢）</div>
+          <div style="font-weight:800;font-size:.86rem;margin-bottom:4px;color:var(--oc)">🧧 壓桌禮金額（自填，男方補貼女方訂婚宴桌錢）</div>
           <div class="amt-row"><input type="number" id="tableGiftInp" min="0" step="1000" value="${cur||''}" placeholder="輸入金額（元）"><span>元</span></div>
           <div class="qchips">${quick.map(v=>`<button type="button" data-qamt="${v}" class="${cur===v?'on':''}">${(v/10000).toFixed(v%10000===0?0:1)} 萬</button>`).join('')}</div>
         </div>`;
       }
-      return `<div class="opt"><b>${o.label}</b><div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div>${extra}</div>`;
+      return `<div class="opt ${GOPT_CLS[k]||''}"><b>${o.label}</b><div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div>${extra}</div>`;
     }).join('');
-  const spHtml=`<div class="opt"><b>☑️ 其他簡化情境勾選（可複選，自動避開制式回禮衝突）</b><div class="chk-grid">${GSPECIAL.map(o=>`<label class="chk-item ${sp[o.k]?'on':''}"><input type="checkbox" data-sp="${o.k}" ${sp[o.k]?'checked':''}><span><strong>${esc(o.t)}</strong><small>${esc(o.d)}</small></span></label>`).join('')}</div></div>`;
+  const spHtml=`<div class="opt oc-sp"><b>☑️ 其他簡化情境勾選（可複選，自動避開制式回禮衝突）</b><div class="chk-grid">${GSPECIAL.map(o=>`<label class="chk-item ${sp[o.k]?'on':''}"><input type="checkbox" data-sp="${o.k}" ${sp[o.k]?'checked':''}><span><strong>${esc(o.t)}</strong><small>${esc(o.d)}</small></span></label>`).join('')}</div></div>`;
   document.getElementById('giftOpts').innerHTML=segHtml+spHtml;
 }
 function renderGift(){renderGiftOpts();renderGiftOut();}
