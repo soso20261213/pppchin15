@@ -127,6 +127,8 @@
   .oc-worship{--oc:#6d28d9;--obg:#f5f3ff;--obd:#d3c3fa}
   .oc-banquet{--oc:#3730a3;--obg:#eef2ff;--obd:#c0cbf9}
   .oc-wed{--oc:#86198f;--obg:#fdf4ff;--obd:#e8c2f0}
+  .oc-date{--oc:#0369a1;--obg:#f0f9ff;--obd:#bae6fd}
+  .oc-inv{--oc:#be185d;--obg:#fdf2f8;--obd:#fbcfe8}
   .oc-sp{--oc:#475569;--obg:#f8fafc;--obd:#cbd5e1}
   table.g{width:100%;border-collapse:collapse;font-size:.92rem}
   table.g th,table.g td{border-bottom:1px dashed var(--line);padding:7px 6px;text-align:left;vertical-align:top}
@@ -196,7 +198,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v3.3</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v3.4</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -583,6 +585,8 @@ function engOriginGuideHtml(){
 function inferStepOrigin(s){
   if(s.origin) return s.origin;
   const t=s.title||'';
+  if(/送日頭|送日子單|送日課/.test(t)) return '台灣婚俗稱「送日頭／送日課／請期」：提親合八字擇出吉日後，由媒人（或男方長輩陪同）將紅紙日課表、覆課紅包與伴手禮送到女方家，請女方確認日期並可請自家信任老師「覆課」，代表男方對女家的尊重與慎重。';
+  if(/親家帖|邀宴單/.test(t)) return '台灣婚俗稱「親家帖」（又稱丈人帖，傳統摺疊十二頁稱「十二版帖」），由新郎在迎娶日親手交給女方父母，正式敬邀岳父母出席喜宴坐主桌（另「母舅帖」則是婚前送新郎舅舅）。';
   if(/訂結同天|完妝/.test(t)) return '現代最受歡迎的「訂結同天」做法：把古禮文定與親迎合併在同一天完成，讓新娘禮服、新秘全妝與婚攝一次到位，雙方賓客也只需出席一次。';
   if(/出發前|集合/.test(t)) return '台灣婚俗講究「好事成雙」，禮車、紅包與禮品數量皆取雙數（2、6、12，避開 4）；若實際車數遇到單數或 4 台不吉利數字，實務解法是將多出的車「不結彩（不綁車頭彩與門把花）」改作工作車／攝影車，並事前備妥伴郎、伴娘、花童與司機紅包。';
   if(/抵達女方|車隊出發/.test(t)) return '迎娶鳴炮報喜、不走回頭路（象徵婚姻向前走）；女方男童端橘子（台語近「吉」）迎請新郎並收開門紅包，代表大吉大利。';
@@ -696,7 +700,7 @@ function renderFlow(k){
    <div class="timeline">${F.steps.map((s,i)=>`
      <div class="step ${S.done[fk+i]?'done':''}" data-i="${i}">
        <div class="step-h">
-         <span class="t">${fmt(start,s.off)}</span>
+         <span class="t">${s.timeLabel?esc(s.timeLabel):fmt(start,s.off)}</span>
          <span class="n">${esc(s.title)}</span>
          <span class="tag">${esc(s.tag)}</span>
          <input type="checkbox" class="chk" data-d="${fk+i}" ${S.done[fk+i]?'checked':''} title="完成">
@@ -792,7 +796,7 @@ function drawSim(){
   next.textContent=sim.i===n-1?'完成 ✔':'下一步 ▶';
   const s=F.steps[sim.i], start=S.start[sim.k]||F.defStart, ans=sim.answered[sim.i];
   body.innerHTML=`
-    <div class="time">第 ${sim.i+1} / ${n} 步　⏰ ${fmt(start,s.off)}　📍${esc(s.tag)}</div>
+    <div class="time">第 ${sim.i+1} / ${n} 步　⏰ ${s.timeLabel?esc(s.timeLabel):fmt(start,s.off)}　📍${esc(s.tag)}</div>
     <h2>${esc(s.title)}</h2>
     ${s.say.map(w=>`<div class="sim-say">「${esc(w.t)}」<small>${esc(w.r)}</small><button class="spk" data-t="${esc(w.t)}">🔊</button></div>`).join('')}
     <div class="box"><h4>📖 習俗典故（這樣向長輩說明）</h4>${esc(inferStepOrigin(s))}</div>
@@ -839,12 +843,18 @@ function buildDynamicChecklists(){
   const wedMeal=g.wedMeal||'noon';
   const hasGames=(wo.games!==false), hasSieve=(wo.sieve!==false), hasFan=(wo.fan!==false);
   const hasFire=(wo.fire!==false), hasRoom=(wo.room!==false), isTempRoom=!!wo.tempRoom;
+  const sendDate=g.sendDate||'yes', inviteCard=g.inviteCard||'yes';
   const activePlan=g.plan||recPlan(g);
   const isDinnerOnly=(!isSameDay&&activePlan==='dinnerOnly');
 
   const eng=[], wed=[], gEng=[], bEng=[], gWed=[], bWed=[], ask=[];
 
   // 1. 訂婚日／上午文定：媒人準備
+  if(sendDate==='yes'){
+    eng.push(['send_date', '【婚前】送日子單（送日頭／送日課）：攜帶紅紙日課表、覆課紅包與伴手禮，中午前送至女方家請長輩過目確認']);
+  }else if(sendDate==='alt'){
+    eng.push(['send_date_alt', '【婚前】送日子單替代流程：先 LINE 傳日課表照片請女方確認，協助男方快遞寄出正本＋覆課紅包＋禮盒並電話／視訊致意']);
+  }
   eng.push(['list', isEq?'提親共識確認表（列印兩份，註明免聘金、喜餅男方出與簡化項目）':'聘禮與回禮清單（列印兩份，男女方各執一份核對）']);
   eng.push(['names', '雙方家長與主要親友名單、稱謂對照表（現場介紹用）']);
   eng.push(['sched', isSameDay?'訂結同天流程表＋吉時表（上午文定控制在 45 分鐘內銜接迎娶）':'訂婚日流程表＋吉時表']);
@@ -855,6 +865,8 @@ function buildDynamicChecklists(){
 
   // 2. 結婚日：媒人準備
   wed.push(['sched', isSameDay?'訂結同天總流程表＋吉時表（文定／換白紗／迎娶／進房）':'迎娶流程表＋吉時表（出發／抵達／進門／進房）']);
+  if(inviteCard==='yes') wed.push(['invite_card', '確認新郎攜帶「親家帖（邀宴單／十二版帖）」，迎娶抵達女方家或上禮車前引導親手遞交女方父母邀坐主桌']);
+  else if(inviteCard==='alt') wed.push(['invite_card_alt', '親家帖（邀宴單）已採替代方案（提前登門／郵寄＋新郎致電），迎娶當天提醒新郎再向女方父母口頭正式致意邀宴']);
   if(hasSieve) wed.push(['sieve', '米篩或黑傘（確認新娘是否懷孕：一般用米篩、懷孕改黑傘）']);
   wed.push(['redbags', '核對現場紅包清單：開門禮、摸橘子紅包'+(hasGames?'、闖關討喜紅包':'')+'、伴郎／伴娘／花童／禮車與工作車司機紅包（確認貼標籤分袋）']);
   if(hasFan) wed.push(['fan', '確認新娘備妥扇子 2 把（1 把上車丟扇、1 把帶進男方家）']);
@@ -864,15 +876,18 @@ function buildDynamicChecklists(){
   wed.push(['kit', '面紙（拜別父母備用）、安全別針、OK 繃、行動電源、雙方聯絡電話']);
 
   // 3. 訂婚日／上午文定：男方準備
+  if(sendDate!=='none'){
+    gEng.push(['send_date', sendDate==='yes'
+      ?'【婚前送日頭】紅紙日課表（寫明訂婚／結婚／安床／進房吉時）、覆課紅包（雙數）、圓形水果或日頭餅禮盒交媒人親送女方家'
+      :'【婚前送日頭（無法親送解法）】先 LINE 傳日課表請女方確認，再用宅急便寄出紅紙正本＋覆課紅包＋伴手禮，寄達當天男方致電／視訊向女方父母致意']);
+  }
   if(!isEq){
     if(pin==='small'){
       gEng.push(['pin', `聘金：小聘 ${ps.sTxt}（實收）＋大聘 ${ps.bTxt}（儀式後退回），共備 ${ps.tTxt} 分裝兩只紅包袋`]);
     }else if(pin==='smallOnly'){
       gEng.push(['pin', `小聘紅包：僅收小聘 ${ps.sTxt}${ps.big>0?`（大聘 ${ps.bTxt} 不收）`:'（免擺大聘現金）'}`]);
-    }else if(pin==='all'){
-      gEng.push(['pin', `聘金（大小聘全收）：大聘 ${ps.bTxt}＋小聘 ${ps.sTxt}，共 ${ps.tTxt} 裝紅包袋`]);
     }else{
-      gEng.push(['pin', `聘金擺盤：大聘 ${ps.bTxt}＋小聘 ${ps.sTxt}，共 ${ps.tTxt}（女方象徵收一點後其餘退回）`]);
+      gEng.push(['pin', `聘金（大小聘全收）：大聘 ${ps.bTxt}＋小聘 ${ps.sTxt}，共 ${ps.tTxt} 裝紅包袋`]);
     }
   }
   if(hasGold){
@@ -911,7 +926,6 @@ function buildDynamicChecklists(){
     if(hasGold) bEng.push(['gold_back', '男方金飾／手錶（依雙方協議決定是否回贈金項鍊或改只交換婚戒）']);
     if(pin==='small') bEng.push(['ret_pin', `大聘退回確認（現場點驗大聘 ${ps.bTxt} 後原封退還男方家長，實收小聘 ${ps.sTxt}）`]);
     else if(pin==='smallOnly'&&ps.big>0) bEng.push(['ret_pin', `大聘退回確認（僅收小聘 ${ps.sTxt}，若現場有擺大聘 ${ps.bTxt} 則原封退還男方）`]);
-    else if(pin==='token') bEng.push(['ret_pin', `聘金象徵收一點、其餘整齊裝妥退回男方家長（擺盤共 ${ps.tTxt}）`]);
   }else{
     if(!wNone) bEng.push(['eq_cake_ret', '喜餅退禮袋（免退聘金免回頭尾，因有祭拜祖先需退回 2～6 盒雙數喜餅分享福氣）']);
     if(isDinnerOnly) bEng.push(['eq_wear', '輕鬆漂亮日常洋裝／襯衫（省略儀式聚餐版，免另花錢租禮服化全妝）']);
@@ -928,6 +942,11 @@ function buildDynamicChecklists(){
 
   // 5. 結婚日：男方準備
   gWed.push(['cars', '禮車車隊（正式結彩取雙數 2、6 或 12 輛，避開 4；若實際車數為單數或 4 台，將多出車輛「不結彩」改作工作車／攝影車）；主禮車依習俗掛帶根青竹綁豬肉']);
+  if(inviteCard==='yes'){
+    gWed.push(['invite_card', '「親家帖（邀宴單／十二版帖）」填妥帶到迎娶現場親交女方父母（另備「母舅帖」於婚前親自或掛號＋致電送新郎舅舅）']);
+  }else if(inviteCard==='alt'){
+    gWed.push(['invite_card_alt', '「親家帖（邀宴單）」無法當天親送替代：婚前週末提前親自登門奉上，或改郵寄掛號／請新娘轉交＋新郎親自致電／視訊向岳父母邀宴（母舅帖亦同）']);
+  }
   gWed.push(['flowers', '新娘捧花、主婚人／伴郎伴娘胸花、迎娶鞭炮或環保禮炮']);
   gWed.push(['rb', `紅包（事前貼標籤分裝）：伴郎紅包（每人 1,200～3,600 元）、男方／合請花童紅包（每人 600～1,200 元）、禮車與工作車司機紅包、開門禮${hasGames?'、闖關討喜紅包（可含給伴娘小紅包）':''}、好命婆紅包、媒人禮`]);
   gWed.push(['door', hasFire?'進門儀式用品：橘子或蘋果 2 顆（男童端盤請新娘摸）、火爐（炭爐）、瓦片':'進門儀式用品：橘子或蘋果 2 顆（男童端盤請新娘摸）']);
@@ -960,6 +979,16 @@ function buildDynamicChecklists(){
 
   // 7. 事前要跟雙方確認
   ask.push(['time', isSameDay?'訂結同天吉時（上午文定、換白紗、迎娶出發、進門進房時間）':'訂婚日與結婚日吉時（出發、抵達、進門、入洞房時間）']);
+  if(sendDate!=='none'){
+    ask.push(['send_date', sendDate==='yes'
+      ?'送日子單（送日頭）安排：擇日完成後約哪天中午前由媒人親送日課表與覆課紅包給女方'
+      :'送日子單（無法親送替代）：先 LINE 傳日課表照片確認，再快遞寄正本與覆課紅包＋致電致意']);
+  }
+  if(inviteCard!=='none'){
+    ask.push(['invite_card', inviteCard==='yes'
+      ?'迎娶送「親家帖（邀宴單／十二版帖）」確認：由新郎迎娶當天親手交女方父母，另確認「母舅帖」是否已送新郎舅舅'
+      :'「親家帖（邀宴單）」替代安排：確認提前登門日期，或郵寄掛號／新娘代轉＋新郎親自致電邀宴']);
+  }
   ask.push(['pin_gold', isEq
     ?`確認「免聘金・男女平等」共識（喜餅男方出約 ${cInfo.l}${isRent?'、租借金飾清點歸還專人':(hasGold?`、長輩送${goldName}免回買男方金項鍊`:'、免買金飾')}）`
     :`聘金（${ps.detail}）、${isRent?'租借金飾歸還專人':(hasGold?`${goldName}與女方回禮頭尾內容`:'交換婚戒與頭尾內容')}`]);
@@ -987,6 +1016,8 @@ function buildDynamicChecklists(){
   if(!hasFire) skipped.push('過火爐與踩瓦片');
   if(!hasRoom&&!isTempRoom) skipped.push('入洞房坐床吃湯圓');
   if(wedMeal==='none') skipped.push('大喜宴接待與喜糖');
+  if(sendDate==='none') skipped.push('媒人送日子單（送日頭）');
+  if(inviteCard==='none') skipped.push('迎娶送親家帖（邀宴單）');
 
   const chips=[
     isSameDay?'📅 訂結同天':'📅 訂結分開辦',
@@ -998,6 +1029,8 @@ function buildDynamicChecklists(){
     wOne?'🕯️ 單方祭拜（退餅）':(wNone?'🕯️ 免祭拜':'🕯️ 雙方祭拜'),
     isSameDay?'🍽️ 合請喜宴':(noBanquet?'🍽️ 無訂婚宴':`🍽️ 有訂婚宴${tblAmt?`（壓桌禮 ${fmtNtd(tblAmt)}）`:''}`),
     wedMeal==='eve'?'🌙 結婚晚宴（含空檔）':(wedMeal==='noon'?'☀️ 結婚午宴':'🏡 結婚不辦大喜宴'),
+    ...(sendDate==='yes'?['📜 送日子單（送日頭）']:(sendDate==='alt'?['📜 送日頭（快遞＋致電替代）']:[])),
+    ...(inviteCard==='yes'?['💌 迎娶送親家帖（邀宴單）']:(inviteCard==='alt'?['💌 親家帖（提前／郵寄替代）']:[])),
     ...(isTempRoom?['🏠 祖宅臨時婚房（不過夜）']:[])
   ];
 
@@ -1091,7 +1124,7 @@ const GOPT={
   dayMode:{label:'① 📅 訂結方式（是否訂結同天）',items:[
     ['split','分開辦（訂婚日＋結婚日）'],['sameDay','訂結同天（上午文定＋迎娶喜宴，併入結婚日）']]},
   pin:{label:'② 💰 聘金共識（選有聘金時下方可手動填大小聘金額）',items:[
-    ['small','收小聘、退大聘（最常見）'],['smallOnly','僅收小聘（不擺大聘）'],['all','大小聘全收'],['token','象徵收一點、其餘全退'],['none','完全不收（男女平等簡化）']]},
+    ['small','收小聘、退大聘（最常見）'],['smallOnly','僅收小聘（不擺大聘）'],['all','大小聘全收'],['none','完全不收（男女平等簡化）']]},
   gold:{label:'③ 💍 金飾共識',items:[
     ['3','三金'],['4','四金'],['5','五金'],['rent','三金／金飾用租的'],['0','不準備金飾']]},
   goldAmt:{label:'✨ 金飾大約金額',show:g=>['3','4','5'].includes(g.gold),items:[
@@ -1108,7 +1141,11 @@ const GOPT={
   banquet:{label:'⑨ 🍽️ 訂婚宴（勾選「有」可自填壓桌禮併入成本評估）',show:g=>g.dayMode!=='sameDay',items:[
     ['yes','有訂婚宴（含壓桌禮）'],['no','沒有訂婚宴（純儀式／茶點）']]},
   wedMeal:{label:'⑩ 🎎 結婚日細節與喜宴時段（連動結婚日流程）',items:[
-    ['noon','午宴（約 12:00 開席）'],['eve','晚宴（約 18:00 開席，含下午空檔安排）'],['none','不辦喜宴（純迎娶／家宴）']]}
+    ['noon','午宴（約 12:00 開席）'],['eve','晚宴（約 18:00 開席，含下午空檔安排）'],['none','不辦喜宴（純迎娶／家宴）']]},
+  sendDate:{label:'⑪ 📜 媒人送日子單（俗稱「送日頭／送日課」）',items:[
+    ['yes','有：媒人親送日課表（預設）'],['alt','無法親送（LINE確認＋快遞＋致電）'],['none','省略（雙方直接講好）']]},
+  inviteCard:{label:'⑫ 💌 迎娶日送邀宴單給女方（俗稱「親家帖／十二版帖」）',items:[
+    ['yes','有：迎娶日親手送親家帖（預設）'],['alt','無法當天親送（提前登門／郵寄＋致電）'],['none','省略（改一般喜帖或口頭邀請）']]}
 };
 const WED_OPTS=[
   {k:'games',t:'🎉 迎娶闖關（伴娘團討喜）',m:'考驗新郎誠意與決心的趣味互動；若怕趕時間或怕尷尬可直接省略，改直接獻捧花見新娘'},
@@ -1176,7 +1213,7 @@ function fmtShort(n){
   return `${v.toLocaleString('zh-TW')} 元`;
 }
 function pinStats(g){
-  const pin=g.pin||'small';
+  const pin=['small','smallOnly','all','none'].includes(g.pin)?g.pin:'small';
   const big=pin==='none'?0:Math.max(0,Math.round(Number(g.bigPin)||0));
   const small=pin==='none'?0:Math.max(0,Math.round(Number(g.smallPin)||0));
   const total=big+small;
@@ -1184,7 +1221,6 @@ function pinStats(g){
   if(pin==='all'){actual=total;ret=0;}
   else if(pin==='small'){actual=small;ret=big;}
   else if(pin==='smallOnly'){actual=small;ret=big;}
-  else if(pin==='token'){actual=0;ret=total;}
   const bTxt=fmtShort(big), sTxt=fmtShort(small), tTxt=fmtShort(total), aTxt=fmtShort(actual);
   let detail='', chip='', boxSum='';
   if(pin==='none'){
@@ -1200,28 +1236,47 @@ function pinStats(g){
     boxSum=big>0
       ?`僅收小聘 <b>${sTxt}</b>（大聘 ${bTxt} 不收；實務上大聘可直接填 0 省去領現退還）`
       :`男方僅備小聘 <b>${sTxt}</b> 給女方實收，不另擺大聘現金最清爽`;
-  }else if(pin==='all'){
+  }else{
     detail=total?`大小聘全收共 ${tTxt}（大聘 ${bTxt}＋小聘 ${sTxt}）`:'大小聘全收（尚未填金額）';
     chip=total?`💰 聘金全收 ${tTxt}`:'💰 大小聘全收';
     boxSum=`男方備大聘 <b>${bTxt}</b>＋小聘 <b>${sTxt}</b>，女方全數實收共 <b>${tTxt}</b>`;
-  }else{
-    detail=total?`象徵收一點、其餘全退（大聘 ${bTxt}＋小聘 ${sTxt}，共 ${tTxt}）`:'象徵收一點、其餘全退（尚未填金額）';
-    chip=total?`💰 聘金象徵收（擺盤 ${tTxt}）`:'💰 聘金象徵收';
-    boxSum=`男方當日擺盤備 <b>${tTxt}</b>（大聘 ${bTxt}＋小聘 ${sTxt}），女方象徵收一點後其餘全退`;
   }
   return {
     pin, big, small, total, actual, ret,
     bTxt, sTxt, tTxt, aTxt, detail, chip, boxSum,
-    highPin:(pin!=='none'&&pin!=='token'&&actual>=360000),
-    midPin:(pin!=='none'&&pin!=='token'&&actual>=160000&&actual<360000),
-    lowPin:(pin!=='none'&&pin!=='token'&&actual>0&&actual<160000)
+    highPin:(pin!=='none'&&actual>=360000),
+    midPin:(pin!=='none'&&actual>=160000&&actual<360000),
+    lowPin:(pin!=='none'&&actual>0&&actual<160000)
   };
 }
 const PRESETS={
-  mainstream:{dayMode:'split',pin:'small',bigPin:360000,smallPin:160000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'yes',tableGift:36000,wedMeal:'noon',wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:false},ack:{}},
-  smallOnly:{dayMode:'sameDay',pin:'smallOnly',bigPin:0,smallPin:120000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'s',tea:'trad',worship:'both',banquet:'no',tableGift:0,wedMeal:'noon',wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:true},ack:{}},
-  modernEq:{dayMode:'sameDay',pin:'none',bigPin:0,smallPin:0,gold:'rent',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'min',tea:'both',worship:'one',banquet:'no',tableGift:0,wedMeal:'eve',wedOpts:{games:false,sieve:false,fan:false,fire:false,room:true,tempRoom:false},plan:'',sp:{simpleWear:true,noDowry:true},ack:{}}
+  mainstream:{dayMode:'split',pin:'small',bigPin:360000,smallPin:160000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'yes',tableGift:36000,wedMeal:'noon',sendDate:'yes',inviteCard:'yes',wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:false},ack:{}},
+  smallOnly:{dayMode:'sameDay',pin:'smallOnly',bigPin:0,smallPin:120000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'s',tea:'trad',worship:'both',banquet:'no',tableGift:0,wedMeal:'noon',sendDate:'yes',inviteCard:'yes',wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:true},ack:{}},
+  modernEq:{dayMode:'sameDay',pin:'none',bigPin:0,smallPin:0,gold:'rent',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'min',tea:'both',worship:'one',banquet:'no',tableGift:0,wedMeal:'eve',sendDate:'alt',inviteCard:'alt',wedOpts:{games:false,sieve:false,fan:false,fire:false,room:true,tempRoom:false},plan:'',sp:{simpleWear:true,noDowry:true},ack:{}}
 };
+function sendDateStep(g){
+  const mode=g.sendDate||'yes';
+  if(mode==='none') return null;
+  const isAlt=(mode==='alt');
+  return {
+    off:-1440, timeLabel:'婚前擇日',
+    title:isAlt?'媒人送日子單（送日頭・無法親送替代流程）':'媒人送日子單（俗稱「送日頭／送日課」）',
+    tag:'婚前步驟',
+    origin:'台灣婚俗稱「送日頭／送日課／請期」：提親合八字擇出吉日後，由媒人（或男方長輩陪同）將紅紙日課表、覆課紅包與伴手禮送至女方家，請女方確認日期並可請自家信任老師「覆課」，代表男方對女家的尊重。',
+    todo:isAlt?[
+      '【第一步：LINE 拍照先確認】先將擇日館紅紙日課表拍照傳給女方家長過目，雙方電話或視訊確認訂婚／結婚／安床／進房吉時無誤（最忌諱默默寄出不先講）',
+      '【第二步：快遞寄正本＋禮數】將紅紙日課表正本、覆課紅包（雙數）與圓形水果／日頭餅禮盒，以宅急便或專人快遞寄到女方家（或委託當地信任親友／新人親手代交）',
+      '【第三步：寄達當天致電／視訊致意】由男方家長或新郎（媒人陪同通話）親自向女方父母致意，說明因異地或時間不便親送請見諒，禮數照樣圓滿！'
+    ]:[
+      '擇日完成後約定好日子（通常安排在中午前拜訪），由媒人攜帶紅紙日課表、覆課紅包（日課禮，雙數）與伴手禮（圓形水果或日頭餅／禮盒）送到女方家',
+      '向女方家長逐一說明訂婚、結婚、安床、迎娶與進房吉時，並請女方確認是否需要另外請信任老師「覆課」',
+      '【若臨時無法親送的解決辦法】改走「先 LINE 拍照確認 → 宅急便寄出正本＋覆課紅包＋禮盒 → 寄達當天男方／媒人致電或視訊致意」，或委請當地親友／新人代交，誠意到位一樣圓滿！'
+    ],
+    say:[{t:'好日子看準囉！日課表送來請親家過目，兩家作伙看歡喜、萬事攏順利喔！',r:'送日子單（送日頭）時'}],
+    note:'核心原則是「事前溝通尊重」：不論親送或快遞代送，只要先講好、紅紙正本與覆課心意有到，長輩都會很滿意！',
+    q:{q:'若因外縣市或時間搭不上，媒人無法親自去女方家「送日頭（送日子單）」時，最圓滿的解決辦法是？',o:['直接把紅紙平信寄過去不通知','先 LINE 拍照與女方確認吉時，再用快遞寄出正本＋覆課紅包＋伴手禮，並於寄達當天致電或視訊致意','乾脆都不給日課表'],a:1,e:'最忌諱默默寄出不通知；先溝通確認＋快遞送正本與禮數＋致電致意，既省時又不失禮！'}
+  };
+}
 const PLANS=[
   {k:'sameDay',t:'💍 方案 A：訂結同天（結婚日早上 45 分鐘文定）',d:'禮服、新秘全妝、婚攝只花一次錢、只早起一次！早上走完簡化文定直接接迎娶／結婚喜宴，最省力最划算。'},
   {k:'homeSimple',t:'🏡 方案 B：單獨訂婚日・男女平等簡化（小家宴／茶點）',d:'保留專屬女方家的紀念日，改為雙向奉茶、不走舊禁忌；若新娘租禮服化全妝，建議新人共同出並配 1～3 桌小家宴。'},
@@ -1327,6 +1382,8 @@ function buildCustomEngFlow(){
   };
 
   let steps=[];
+  const sdStep=sendDateStep(g);
+  if(sdStep) steps.push(sdStep);
   // 若選訂結同天，訂婚日客製不混入訂結同天流程，維持單獨訂婚日流程（訂結同天改放「🎎 結婚日」）
   const engPlan=(plan==='sameDay')?(isEq?'homeSimple':'tradFull'):plan;
 
@@ -1393,7 +1450,7 @@ function buildCustomEngFlow(){
   if(!wNone) steps.push(worshipStep(95,false));
   steps.push({off:110,title:'女方回禮與退禮交接',tag:'交接',
     todo:[
-      g.pin==='small'?`大聘（${ps.bTxt}）原封打開確認後退回男方家長收好，小聘（${ps.sTxt}）由女方收下`:(g.pin==='smallOnly'?`僅收小聘（${ps.sTxt}），${ps.big>0?`大聘（${ps.bTxt}）退回男方`:'不擺大聘省去退還手續'}`:(g.pin==='token'?'象徵性收一點後，其餘聘金退回男方':`大小聘（共 ${ps.tTxt}）依協議由女方全數收下`)),
+      g.pin==='small'?`大聘（${ps.bTxt}）原封打開確認後退回男方家長收好，小聘（${ps.sTxt}）由女方收下`:(g.pin==='smallOnly'?`僅收小聘（${ps.sTxt}），${ps.big>0?`大聘（${ps.bTxt}）退回男方`:'不擺大聘省去退還手續'}`:`大小聘（共 ${ps.tTxt}）依協議由女方全數收下`),
       wOne?'【單方祭拜必留】退回雙數喜餅（2～6 盒）給男方帶回分享福氣':(wBoth?'退回雙數喜餅（2～6 盒，大量 6～12 盒）與部分香炮燭讓男方帶回祭祖':'雙方免祭祖，喜餅由女方收下分送'),
       sp.simpleWear?'頭尾禮已講好簡化／互免或改紅包過場':'交接新郎頭尾禮'+(isRent?'（租借金飾不回買男方金項鍊，當場清點歸還）':'')
     ],
@@ -1413,17 +1470,26 @@ function buildCustomEngFlow(){
 function appendWedSteps(steps,g,isSameDay,baseOff){
   const wo=g.wedOpts||{}, meal=g.wedMeal||'noon', wNone=(g.worship==='none');
   const hasGames=(wo.games!==false), hasSieve=(wo.sieve!==false), hasFan=(wo.fan!==false), hasFire=(wo.fire!==false), hasRoom=(wo.room!==false), isTempRoom=!!wo.tempRoom;
+  const inviteCard=g.inviteCard||'yes';
 
-  steps.push({off:baseOff,title:hasGames?'迎娶闖關・拜別父母':'捧花迎新娘・拜別父母（免闖關）',tag:'迎娶',
-    todo:[
-      hasGames?'伴娘團溫馨闖關（控制在 15 分鐘內，別誤吉時），過關後新郎捧花見新娘':'已講好省略闖關，新郎直接持捧花迎接新娘，氣氛溫馨不趕場',
-      '新人向女方父母拜別致謝，父親為新娘蓋頭紗，媒人準備面紙並溫柔引導'
-    ],
-    say:[
-      ...(hasGames?[{t:'新郎誠心誠意，伴娘手下留情喔！',r:'闖關打圓場'}]:[]),
-      {t:'拜別爸母，感謝養育恩情；今日成家，夫妻和好一世人！',r:'拜別父母時'}
-    ],
-    note:hasGames?'闖關最多 15～20 分鐘，媒人盯緊吉時。':'現代許多新人省略闖關，直接捧花見面與拜別更從容。'});
+  const pickTodo=[
+    hasGames?'伴娘團溫馨闖關（控制在 15 分鐘內，別誤吉時），過關後新郎捧花見新娘':'已講好省略闖關，新郎直接持捧花迎接新娘，氣氛溫馨不趕場',
+    '新人向女方父母拜別致謝，父親為新娘蓋頭紗，媒人準備面紙並溫柔引導'
+  ];
+  if(inviteCard==='yes'){
+    pickTodo.push('【迎娶遞交「親家帖（邀宴單／十二版帖）」】新郎在媒人陪同下，雙手將「親家帖」親交女方父母，正式敬邀岳父母出席喜宴坐主桌（若因故無法當天親送，改婚前提前登門奉上，或掛號郵寄＋新郎致電致意）');
+  }else if(inviteCard==='alt'){
+    pickTodo.push('【親家帖（邀宴單）替代確認】已提前登門奉上（或郵寄／新娘代轉＋新郎致電），現場由新郎與媒人再次口頭誠懇邀請女方父母出席喜宴坐主桌');
+  }
+  const pickSay=[
+    ...(hasGames?[{t:'新郎誠心誠意，伴娘手下留情喔！',r:'闖關打圓場'}]:[]),
+    {t:'拜別爸母，感謝養育恩情；今日成家，夫妻和好一世人！',r:'拜別父母時'},
+    ...(inviteCard==='yes'?[{t:'親家爸母請收親家帖，今仔日喜宴誠心邀請恁坐主桌作大貴賓喔！',r:'遞交親家帖（邀宴單）時'}]:[])
+  ];
+  const pickTitle=(hasGames?'迎娶闖關・拜別父母':'捧花迎新娘・拜別父母（免闖關）')+(inviteCard==='yes'?'・遞親家帖':'');
+  steps.push({off:baseOff,title:pickTitle,tag:'迎娶',
+    todo:pickTodo, say:pickSay,
+    note:(hasGames?'闖關最多 15～20 分鐘，媒人盯緊吉時。':'直接捧花見面與拜別更從容。')+(inviteCard==='yes'?' 「親家帖（十二版帖）」是送給女方主婚人的邀宴帖（另「母舅帖」則是婚前送新郎舅舅）。':'')});
 
   const outParts=[];
   if(hasSieve) outParts.push('遮米篩');
@@ -1530,6 +1596,8 @@ function buildSameDayWedFlow(){
   const cInfo=AMT_INFO[g.cakeAmt]||AMT_INFO.c2;
   const goldName={'3':'三金','4':'四金','5':'五金','rent':'租借金飾','0':''}[g.gold]||'';
   const steps=[];
+  const sdStep=sendDateStep(g);
+  if(sdStep) steps.push(sdStep);
 
   steps.push({off:-30,title:'新娘完妝・雙方早上會合（訂結同天）',tag:'文定準備',
     todo:['禮服、新秘全妝與婚攝一次到位，省去另找一天花錢早起','正式結彩禮車維持雙數（2、6 或 12 台；若遇單數或 4 台，將多出車輛「不結彩」改當工作車／攝影車）','清點上午文定與迎娶物品：男方喜餅（約 '+cInfo.l+'）'+(hasRing?'、婚戒':'')+(isRent?'、租借金飾盒':(hasGold?'、'+goldName:''))+(wNone?'':'、祭祖香燭')+(wo.sieve!==false?'、米篩／黑傘':'')+(wo.fan!==false?'、扇子':''),'預先核對全天紅包：伴郎、伴娘、花童、禮車與工作車司機、開門／摸橘子、好命婆與媒人禮','提醒雙方控制上午文定約 40～45 分鐘，避免耽誤迎娶吉時'],
@@ -1576,7 +1644,6 @@ function buildSameDayWedFlow(){
   const transTodo=['拍下訂婚全家福合照，收妥退禮喜餅'+(isRent?'與租借金飾盒':'')+'與相關物品'];
   if(g.pin==='small') transTodo.push(`大聘（${ps.bTxt}）當場打開確認後，原封退回男方家長收好`);
   else if(g.pin==='smallOnly'&&ps.big>0) transTodo.push(`僅收小聘（${ps.sTxt}），大聘（${ps.bTxt}）當場退回男方收好`);
-  else if(g.pin==='token') transTodo.push('象徵性收一點聘金後，其餘聘金當場退回男方收好');
   transTodo.push('新娘換白紗／補妝（約 20～30 分鐘），男方整理迎娶禮車'+(wo.games!==false?'與闖關紅包':'與捧花'));
   steps.push({off:45,title:'文定禮成合照・準備換白紗迎娶',tag:'轉場',
     todo:transTodo,
@@ -1617,9 +1684,6 @@ const PIN={
   smallOnly:{prep:'僅準備小聘紅包（不擺大聘，金額取吉利雙數）',h:'keep',ht:'僅收小聘（免擺大聘，省去現場退還大聘現金的繁瑣）',
     say:'僅收小聘表心意，簡單大方、兩家歡喜！',
     note:['現代非常受歡迎的精簡主流：直接只收小聘、不另領大聘現金擺盤，省去大額現金保管與退還風險。','小聘金額常見 6 萬、12 萬、16 萬、26 萬（取雙數吉利數字）。']},
-  token:{prep:'大聘＋小聘照樣準備（禮數要到）',h:'back',ht:'只收象徵性紅包（或抽出一兩張），其餘全部退回',
-    say:'女方疼惜男方，聘金退轉去，親情比黃金較重！',
-    note:['建議男方仍然把聘金準備好帶到場，女方再當場退回：男方有誠意、女方有面子。','女方象徵性收一點，表示「有收到心意」，比全部原封不動退回更圓滿。']},
   none:{prep:'（雙方事先講好不準備聘金）',h:'',ht:'無',
     say:'兩家早就講好，免聘金，新人幸福上要緊！',
     note:['不準備聘金一定要事先講清楚，最好由媒人當面跟雙方家長確認。','點交時由媒人主動說明「雙方講好免聘金」，避免長輩誤會。']}
@@ -1627,7 +1691,7 @@ const PIN={
 function giftState(){
   S.gift=S.gift||JSON.parse(JSON.stringify(PRESETS.mainstream));
   S.gift.dayMode=S.gift.dayMode||'split';
-  if(!['small','smallOnly','all','token','none'].includes(S.gift.pin)) S.gift.pin='small';
+  if(!['small','smallOnly','all','none'].includes(S.gift.pin)) S.gift.pin='small';
   if(S.gift.bigPin===undefined||S.gift.bigPin===null){
     S.gift.bigPin=(S.gift.pin==='smallOnly'||S.gift.pin==='none')?0:360000;
   }
@@ -1642,6 +1706,8 @@ function giftState(){
   if(!S.gift.banquet){S.gift.banquet=(S.gift.sp&&S.gift.sp.noBanquet)?'no':'yes';}
   if(S.gift.tableGift===undefined||S.gift.tableGift===null) S.gift.tableGift=36000;
   S.gift.wedMeal=S.gift.wedMeal||'noon';
+  if(!['yes','alt','none'].includes(S.gift.sendDate)) S.gift.sendDate='yes';
+  if(!['yes','alt','none'].includes(S.gift.inviteCard)) S.gift.inviteCard='yes';
   S.gift.wedOpts=Object.assign({games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},S.gift.wedOpts||{});
   S.gift.sp=S.gift.sp||{};
   S.gift.ack=S.gift.ack||{};
@@ -1698,9 +1764,10 @@ const GOPT_CLS={
   dayMode:'oc-day', pin:'oc-pin',
   gold:'oc-gold', goldAmt:'oc-gold sub-opt', ring:'oc-ring',
   cakeAmt:'oc-cake', set:'oc-set', tea:'oc-tea',
-  worship:'oc-worship', banquet:'oc-banquet', wedMeal:'oc-wed'
+  worship:'oc-worship', banquet:'oc-banquet', wedMeal:'oc-wed',
+  sendDate:'oc-date', inviteCard:'oc-inv'
 };
-let teaTipOpen=false;
+let teaTipOpen=false, sendDateTipOpen=false, inviteTipOpen=false;
 function renderGiftOpts(){
   const g=giftState(), sp=g.sp||{}, ack=g.ack||{}, ps=pinStats(g);
   const prompts=getNoPinPrompts(g);
@@ -1720,8 +1787,8 @@ function renderGiftOpts(){
         extra=`<div style="margin-top:6px;font-size:.82rem;color:#8a2c38">💡 訂結同天採男女合請喜宴，無須另辦訂婚宴與包壓桌禮（第 ⑨ 題已自動隱藏）。</div>`;
       }
       if(k==='pin'&&g.pin!=='none'){
-        const bigRole=g.pin==='all'?'（女方實收）':(g.pin==='smallOnly'?'（僅收小聘可填 0 免擺大聘）':(g.pin==='small'?'（擺盤用，儀式後退回男方）':'（擺盤用，其餘全退）'));
-        const smallRole=g.pin==='token'?'（擺盤用，象徵收一點後退回）':'（女方實收）';
+        const bigRole=g.pin==='all'?'（女方實收）':(g.pin==='smallOnly'?'（僅收小聘可填 0 免擺大聘）':'（擺盤用，儀式後退回男方）');
+        const smallRole='（女方實收）';
         const qBig=[0,260000,360000,660000,1000000];
         const qSmall=[60000,120000,160000,260000,360000];
         extra=`<div class="amt-box">
@@ -1770,12 +1837,56 @@ function renderGiftOpts(){
         }
         if(wedTipOpen) extra+=wedMeaningHtml();
       }
+      if(k==='sendDate'){
+        if(g.sendDate==='alt'){
+          extra+=`<div style="margin-top:6px;font-size:.82rem;color:#0369a1">📦 無法親送替代：先 LINE 傳日課表照片確認 → 宅急便寄紅紙正本＋覆課紅包＋伴手禮 → 寄達當天致電／視訊向女方父母致意（已自動加入流程與準備清單）。</div>`;
+        }
+        if(sendDateTipOpen){
+          const sdTalk='這份是擇日老師算好的紅紙日課表，俗稱送日頭！先送來請親家過目確認吉時；若因為外縣市或時間不便親送，咱先 LINE 傳照片講好，再用快遞把正本跟覆課紅包、禮盒寄到，當天再電話向親家致意一樣真有禮數喔！';
+          extra+=`<div class="tea-tip" style="border-color:#bae6fd">
+            <div style="font-weight:800;color:#0369a1">🗣️ 媒人說明：什麼是「送日子單（送日頭／送日課）」？</div>
+            <ul>
+              <li><b>正式俗稱與時間</b>：台灣俗稱<b>「送日頭／送日課／請期」</b>，在提親合八字擇日完成後、訂婚前，由媒人（可由男方長輩陪同）於中午前送到女方家。</li>
+              <li><b>要帶什麼去？</b>① 擇日館開立的<b>紅紙日課表</b>（訂婚／結婚／安床／迎娶／進房吉時）、② <b>覆課紅包（日課禮，雙數）</b>給女方覆課或表敬意、③ <b>伴手禮</b>（圓形水果或日頭餅禮盒）。</li>
+              <li><b>❓ 若距離太遠／時間搭不上，無法親自送怎麼解決？</b>
+                <br>① <b>LINE 先拍正本＋電話確認（最重要！）</b>：最忌諱默默寄過去不通知；先拍照傳給女方看日子、電話或視訊確認無誤。
+                <br>② <b>宅急便／快遞寄正本＋紅包＋禮盒</b>：將紅紙正本、覆課紅包與伴手禮寄到女方家，寄達當天由男方或媒人致電／視訊向女方父母致意。
+                <br>③ <b>委託當地信任親友或由新人親自轉交</b>：也可趁新人拜訪女方家吃飯時親手奉上，禮數一樣滿分！</li>
+            </ul>
+            <div class="say" style="margin-top:4px;font-size:.9rem"><div class="txt">「${esc(sdTalk)}」<small>點擊右側喇叭可由系統朗讀給長輩聽</small></div><button type="button" class="spk" data-t="${esc(sdTalk)}">🔊</button></div>
+          </div>`;
+        }
+      }
+      if(k==='inviteCard'){
+        if(g.inviteCard==='alt'){
+          extra+=`<div style="margin-top:6px;font-size:.82rem;color:#9d174d">💌 無法當天親送替代：婚前週末提前親自登門奉上「親家帖」，或改掛號郵寄／由新娘帶回＋新郎親自致電向岳父母邀宴（已自動同步至結婚日與準備清單）。</div>`;
+        }
+        if(inviteTipOpen){
+          const invTalk='這張傳統紅帖俗稱親家帖，也叫丈人帖或十二版帖，是新郎誠心邀請女方爸母來喜宴坐主桌的大禮！若迎娶當天行程太趕或住外縣市沒辦法當天送，提前找一天親自登門奉上，抑是先寄掛號再由新郎親自打電話向親家請安邀請，攏真周到喔！';
+          extra+=`<div class="tea-tip" style="border-color:#fbcfe8">
+            <div style="font-weight:800;color:#be185d">🗣️ 媒人說明：迎娶送女方的邀宴單叫什麼？無法送怎麼辦？</div>
+            <ul>
+              <li><b>俗話正確名稱</b>：送給女方父母（主婚人）的正式邀宴紅帖叫<b>「親家帖」</b>（又稱<b>「丈人帖」</b>，傳統摺疊十二頁稱<b>「十二版帖」</b>）；另外新郎送給自己舅舅的叫<b>「母舅帖」</b>（天上天公大、地上母舅大）。</li>
+              <li><b>傳統什麼時候送？</b>：迎娶當天新郎抵達女方家（或新娘上禮車、起行前），由<b>新郎親手（媒人陪同）遞交給女方父母</b>，正式邀請岳父母出席喜宴坐主桌。</li>
+              <li><b>❓ 若迎娶當天無法送／住太遠無法親送怎麼解決？</b>
+                <br>① <b>提前親自登門奉上（最推薦）</b>：婚前找個週末由新郎（可偕新娘）先跑一趟女方家親手奉上，誠意最足也不怕迎娶當天趕吉時遺漏。
+                <br>② <b>改由新娘帶回或掛號郵寄＋新郎親自致電／視訊</b>：異地或海外無法親訪時，由新娘先帶回或掛號寄達，再由新郎親自打電話／視訊向岳父母說明緣由並誠懇邀宴（母舅帖亦同）。
+                <br>③ <b>無傳統迎娶／開明家庭簡化</b>：先向女方父母溝通確認不介意，即可直接改發精緻一般喜帖或口頭正式邀請。</li>
+            </ul>
+            <div class="say" style="margin-top:4px;font-size:.9rem"><div class="txt">「${esc(invTalk)}」<small>點擊右側喇叭可由系統朗讀給長輩聽</small></div><button type="button" class="spk" data-t="${esc(invTalk)}">🔊</button></div>
+          </div>`;
+        }
+      }
       const warnHtml=renderLiveWarns(prompts[k],ack);
       const headHtml=(k==='tea')
         ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${teaTipOpen?'on':''}" data-tea-tip="1">🗣️ 媒人說明：奉茶典故 ${teaTipOpen?'▴':'▾'}</button></div>`
         :(k==='wedMeal'
           ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${wedTipOpen?'on':''}" data-wed-tip="1">🗣️ 媒人說明：習俗意義＆臨時婚房 ${wedTipOpen?'▴':'▾'}</button></div>`
-          :`<b>${o.label}</b>`);
+          :(k==='sendDate'
+            ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${sendDateTipOpen?'on':''}" data-send-date-tip="1">🗣️ 媒人說明：流程＆無法送解法 ${sendDateTipOpen?'▴':'▾'}</button></div>`
+            :(k==='inviteCard'
+              ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${inviteTipOpen?'on':''}" data-invite-tip="1">🗣️ 媒人說明：親家帖名稱＆無法送解法 ${inviteTipOpen?'▴':'▾'}</button></div>`
+              :`<b>${o.label}</b>`)));
       return `<div class="opt ${GOPT_CLS[k]||''}">${headHtml}<div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div>${extra}${warnHtml}</div>`;
     }).join('');
   const spHtml=`<div class="opt oc-sp"><b>☑️ 其他簡化情境勾選（可複選，自動避開制式回禮衝突）</b><div class="chk-grid">${GSPECIAL.map(o=>`<label class="chk-item ${sp[o.k]?'on':''}"><input type="checkbox" data-sp="${o.k}" ${sp[o.k]?'checked':''}><span><strong>${esc(o.t)}</strong><small>${esc(o.d)}</small></span></label>`).join('')}</div>${renderLiveWarns(prompts.sp,ack)}</div>`;
@@ -1788,7 +1899,7 @@ function renderGiftOut(){
   const P=PIN[g.pin], gold=GOLD[g.gold]||[], items=GITEMS.filter(x=>x.sets.split(',').includes(g.set));
   const setName={'6':'六禮','12':'十二禮','s':'簡化禮','min':'極簡平等'}[g.set];
   const goldName={'3':'三金','4':'四金','5':'五金','rent':'租借金飾','0':''}[g.gold]||'';
-  const isRent=(g.gold==='rent'), isEq=(g.pin==='none'), noPin=(g.pin==='none'||g.pin==='token');
+  const isRent=(g.gold==='rent'), isEq=(g.pin==='none'), noPin=(g.pin==='none');
   const isSameDayMode=(g.dayMode==='sameDay');
   const hasEngBanquet=(!isSameDayMode&&g.banquet!=='no');
   const noBanquet=!hasEngBanquet;
@@ -1865,8 +1976,6 @@ function renderGiftOut(){
     budgetJudges.push(`<b>判斷：收小聘、退大聘（${esc(ps.detail)}）</b>：男方當日需準備現金共 <b>${esc(ps.tTxt)}</b> 分裝兩袋（小聘 ${esc(ps.sTxt)} 實收、大聘 ${esc(ps.bTxt)} 當場打開點驗後原封退回）；女方回禮依<b>實收小聘（${esc(ps.sTxt)}）比例</b>規劃頭尾禮${hasRing?'與戒指':''}最合情理。`);
   }else if(g.pin==='smallOnly'){
     budgetJudges.push(`<b>判斷：僅收小聘（${esc(ps.detail)}）</b>：省去領大筆大聘現金與現場退還的手續！女方實收小聘 <b>${esc(ps.sTxt)}</b>，回禮以實用頭尾禮（約 ${ps.highPin?'3～6 萬':(ps.lowPin?'1～3 萬':'2～4 萬')}）${hasRing?'＋交換婚戒':''}為主即可，大方又零壓力。`);
-  }else if(g.pin==='token'){
-    budgetJudges.push(`<b>判斷：聘金僅象徵性收一點（${esc(ps.detail)}）</b>：實質等同免聘金！女方不須硬買高價回禮或嫁妝，頭尾禮改各自負擔／紅包過場最輕鬆。`);
   }
 
   if(wOne){
@@ -2007,7 +2116,6 @@ function renderGiftOut(){
     }
     if(g.pin==='small') retItems.unshift(`大聘（${ps.bTxt}）`);
     else if(g.pin==='smallOnly'&&ps.big>0) retItems.unshift(`大聘（${ps.bTxt}）`);
-    if(g.pin==='token') retItems.unshift('聘金');
     if(retItems.length){
       back.push(`<b>退回的禮品</b>：依上表只需退回部分 <b>${esc(retItems.join('、'))}</b>（象徵有來有往，數量取雙數、不空盒）`);
     }else{
@@ -2199,6 +2307,14 @@ document.getElementById('giftOpts').addEventListener('click',e=>{
   }
   if(e.target.closest('button[data-wed-tip]')){
     wedTipOpen=!wedTipOpen;
+    renderGiftOpts();return;
+  }
+  if(e.target.closest('button[data-send-date-tip]')){
+    sendDateTipOpen=!sendDateTipOpen;
+    renderGiftOpts();return;
+  }
+  if(e.target.closest('button[data-invite-tip]')){
+    inviteTipOpen=!inviteTipOpen;
     renderGiftOpts();return;
   }
   const fb=e.target.closest('button[data-fix]');
