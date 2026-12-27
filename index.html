@@ -54,6 +54,10 @@
   .timeline:before{content:"";position:absolute;left:8px;top:4px;bottom:4px;width:3px;background:var(--line);border-radius:3px}
   .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:.2s}
   .step:before{content:"";position:absolute;left:-19px;top:18px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
+  .step.pre-step{border:2px solid #0284c7;background:linear-gradient(180deg,#f0f9ff,#fff 55px)}
+  .step.pre-step:before{background:#0284c7;border-color:#0284c7}
+  .step.pre-step .step-h .t{color:#0369a1}
+  .step.pre-step .step-h .tag{background:#0369a1;color:#fff}
   .step.done{opacity:.6}
   .step.done:before{background:var(--red);border-color:var(--red)}
   .step-h{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer}
@@ -74,6 +78,22 @@
   .origin{background:#f7f3ff;border:1px solid #d9c8f7;border-left:4px solid #6d28d9;border-radius:10px;padding:8px 11px;font-size:.88rem;line-height:1.55;color:#2f1d4e}
   .origin h4{margin:0 0 3px;font-size:.84rem;color:#5b21b6}
   .origin p{margin:0}
+  .origin-fold{margin-top:10px;background:#f7f3ff;border:1px solid #d9c8f7;border-left:4px solid #6d28d9;border-radius:10px;padding:7px 11px;font-size:.86rem;line-height:1.55;color:#2f1d4e}
+  .origin-fold summary{cursor:pointer;font-weight:800;color:#5b21b6;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .origin-fold summary::-webkit-details-marker{display:none}
+  .origin-fold summary::after{content:"▾";font-size:.9rem}
+  .origin-fold[open] summary::after{content:"▴"}
+  .origin-fold p{margin:6px 0 0;padding-top:6px;border-top:1px dashed #d9c8f7}
+  .sim-origin{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+  .sim-origin summary{cursor:pointer;font-weight:800;color:var(--gold);list-style:none;display:flex;align-items:center;justify-content:space-between}
+  .sim-origin summary::-webkit-details-marker{display:none}
+  .sim-origin summary::after{content:"▾"}
+  .sim-origin[open] summary::after{content:"▴"}
+  .sim-origin p{margin:8px 0 0;font-size:.95rem;line-height:1.55}
+  .mini-flow{margin-top:8px;padding:9px 11px;background:#fff;border:1.5px solid var(--obd,var(--line));border-left:4px solid var(--oc,var(--red));border-radius:10px;font-size:.85rem;line-height:1.55;color:var(--ink)}
+  .mini-flow .mf-hd{font-weight:800;color:var(--oc,var(--red));margin-bottom:4px;font-size:.88rem}
+  .mini-flow ol{margin:4px 0 0;padding-left:19px}
+  .mini-flow li{margin:3px 0}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
   .card h3{margin:0 0 8px;color:var(--red)}
   .cl label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
@@ -198,7 +218,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v3.4</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v3.5</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -566,7 +586,12 @@ function getFlow(fk){
   if(fk==='eng_custom') return buildCustomEngFlow();
   if(fk==='wed_sameday') return buildSameDayWedFlow();
   if(fk==='wed_custom') return buildCustomWedFlow();
-  return FLOWS[fk];
+  const base=FLOWS[fk];
+  if(fk==='eng'||fk==='eng_eq'){
+    const sd=sendDateStep(giftState());
+    if(sd) return Object.assign({},base,{steps:[sd,...base.steps]});
+  }
+  return base;
 }
 let engGuideOpen=false;
 function engOriginGuideHtml(){
@@ -666,12 +691,12 @@ function renderFlow(k){
   const done=F.steps.filter((_,i)=>S.done[fk+i]).length;
   let modeHtml='';
   if(k==='eng'){
-    const cFlow=buildCustomEngFlow();
+    const cFlow=buildCustomEngFlow(), tFlow=getFlow('eng'), eqFlow=getFlow('eng_eq');
     modeHtml=`
      <div class="mode-bar">
        <button data-em="custom" class="${(!S.engMode||S.engMode==='custom')?'on':''}">👍 推薦／客製流程（${cFlow.steps.length}步）</button>
-       <button data-em="trad" class="${S.engMode==='trad'?'on':''}">🏮 傳統完整（12步）</button>
-       <button data-em="eq" class="${S.engMode==='eq'?'on':''}">⚖️ 男女平等範本（7步）</button>
+       <button data-em="trad" class="${S.engMode==='trad'?'on':''}">🏮 傳統完整（${tFlow.steps.length}步）</button>
+       <button data-em="eq" class="${S.engMode==='eq'?'on':''}">⚖️ 男女平等範本（${eqFlow.steps.length}步）</button>
      </div>`;
   }else if(k==='wed'){
     const wFlow=buildCustomWedFlow(), sFlow=buildSameDayWedFlow();
@@ -698,7 +723,7 @@ function renderFlow(k){
      <span class="progtxt">已完成 ${done} / ${F.steps.length} 步　（${esc(subNote)}）</span>
    </div>
    <div class="timeline">${F.steps.map((s,i)=>`
-     <div class="step ${S.done[fk+i]?'done':''}" data-i="${i}">
+     <div class="step ${s.isPreStep?'pre-step open':''} ${S.done[fk+i]?'done':''}" data-i="${i}">
        <div class="step-h">
          <span class="t">${s.timeLabel?esc(s.timeLabel):fmt(start,s.off)}</span>
          <span class="n">${esc(s.title)}</span>
@@ -706,10 +731,10 @@ function renderFlow(k){
          <input type="checkbox" class="chk" data-d="${fk+i}" ${S.done[fk+i]?'checked':''} title="完成">
        </div>
        <div class="step-b">
-         <div class="sec origin"><h4>📖 習俗典故與由來（新手媒人說明用）</h4><p>${esc(inferStepOrigin(s))}</p></div>
          <div class="sec"><h4>📋 媒人要做的事</h4><ul>${s.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
          <div class="sec"><h4>🗣️ 吉祥話</h4>${s.say.map(w=>`<div class="say"><div class="txt">${esc(w.t)}<small>${esc(w.r)}</small></div><button class="spk" data-t="${esc(w.t)}">🔊</button></div>`).join('')}</div>
          ${s.note?`<div class="sec warn">💡 ${esc(s.note)}</div>`:''}
+         <details class="origin-fold"><summary>📖 習俗典故與由來（點此展開給長輩說明）</summary><p>${esc(inferStepOrigin(s))}</p></details>
        </div>
      </div>`).join('')}</div>`;
 }
@@ -799,9 +824,9 @@ function drawSim(){
     <div class="time">第 ${sim.i+1} / ${n} 步　⏰ ${s.timeLabel?esc(s.timeLabel):fmt(start,s.off)}　📍${esc(s.tag)}</div>
     <h2>${esc(s.title)}</h2>
     ${s.say.map(w=>`<div class="sim-say">「${esc(w.t)}」<small>${esc(w.r)}</small><button class="spk" data-t="${esc(w.t)}">🔊</button></div>`).join('')}
-    <div class="box"><h4>📖 習俗典故（這樣向長輩說明）</h4>${esc(inferStepOrigin(s))}</div>
     <div class="box"><h4>📋 媒人要做的事</h4><ul>${s.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
     ${s.note?`<div class="box"><h4>💡 小提醒</h4>${esc(s.note)}</div>`:''}
+    <details class="sim-origin"><summary>📖 習俗典故（點此展開向長輩說明）</summary><p>${esc(inferStepOrigin(s))}</p></details>
     ${s.q?`<div class="box sim-quiz"><h4>❓ 情境考驗</h4><div>${esc(s.q.q)}</div>
       ${s.q.o.map((o,j)=>`<button data-j="${j}" class="${ans!==undefined?(j===s.q.a?'ok':(j===ans?'no':'')):''}">${'ABC'[j]}. ${esc(o)}</button>`).join('')}
       ${ans!==undefined?`<div class="exp">${ans===s.q.a?'✅ 答對了！':'❌ 再想想～'} ${esc(s.q.e)}</div>`:''}</div>`:''}`;
@@ -1259,21 +1284,22 @@ function sendDateStep(g){
   if(mode==='none') return null;
   const isAlt=(mode==='alt');
   return {
-    off:-1440, timeLabel:'婚前擇日',
-    title:isAlt?'媒人送日子單（送日頭・無法親送替代流程）':'媒人送日子單（俗稱「送日頭／送日課」）',
-    tag:'婚前步驟',
+    off:-1440, timeLabel:'婚前擇日', isPreStep:true,
+    title:isAlt?'📜 媒人送日子單（送日頭・無法親送替代流程）':'📜 媒人送日子單（送日頭／送日課流程）',
+    tag:'婚前必走',
     origin:'台灣婚俗稱「送日頭／送日課／請期」：提親合八字擇出吉日後，由媒人（或男方長輩陪同）將紅紙日課表、覆課紅包與伴手禮送至女方家，請女方確認日期並可請自家信任老師「覆課」，代表男方對女家的尊重。',
     todo:isAlt?[
-      '【第一步：LINE 拍照先確認】先將擇日館紅紙日課表拍照傳給女方家長過目，雙方電話或視訊確認訂婚／結婚／安床／進房吉時無誤（最忌諱默默寄出不先講）',
-      '【第二步：快遞寄正本＋禮數】將紅紙日課表正本、覆課紅包（雙數）與圓形水果／日頭餅禮盒，以宅急便或專人快遞寄到女方家（或委託當地信任親友／新人親手代交）',
-      '【第三步：寄達當天致電／視訊致意】由男方家長或新郎（媒人陪同通話）親自向女方父母致意，說明因異地或時間不便親送請見諒，禮數照樣圓滿！'
+      '【步驟 1｜LINE 先拍正本＋電話確認】將擇日館紅紙日課表拍照傳給女方家長過目，雙方電話或視訊確認訂婚／結婚／安床／進房吉時無誤（最忌諱默默寄出不先講）',
+      '【步驟 2｜快遞寄送正本＋紅包＋禮盒】將紅紙日課表正本、覆課紅包（雙數）與圓形水果／日頭餅禮盒，以宅急便或專人快遞寄到女方家（或委託當地信任親友／新人親手代交）',
+      '【步驟 3｜寄達當天致電／視訊致意】由男方家長或新郎（媒人陪同通話）親自向女方父母致意，說明因異地或時間不便親送請見諒，禮數照樣圓滿！'
     ]:[
-      '擇日完成後約定好日子（通常安排在中午前拜訪），由媒人攜帶紅紙日課表、覆課紅包（日課禮，雙數）與伴手禮（圓形水果或日頭餅／禮盒）送到女方家',
-      '向女方家長逐一說明訂婚、結婚、安床、迎娶與進房吉時，並請女方確認是否需要另外請信任老師「覆課」',
-      '【若臨時無法親送的解決辦法】改走「先 LINE 拍照確認 → 宅急便寄出正本＋覆課紅包＋禮盒 → 寄達當天男方／媒人致電或視訊致意」，或委請當地親友／新人代交，誠意到位一樣圓滿！'
+      '【步驟 1｜事前備妥用品】確認男方備妥紅紙日課表（寫明訂婚／結婚／安床／迎娶／進房吉時與沖煞生肖）、雙數覆課紅包（日課禮）與圓形水果或日頭餅伴手禮',
+      '【步驟 2｜中午前抵達女方家】約好日期於中午前拜訪（原則同提親、不留吃午飯），媒人進門道喜，雙手呈交紅紙日課表與覆課紅包給女方家長',
+      '【步驟 3｜逐項核對吉時與覆課】陪女方家長確認每個吉時與沖煞生肖，詢問女方是否要另請自家信任老師「覆課」',
+      '【步驟 4｜確認無誤・圓滿告辭】兩家確認日期無異議後道喜告辭（若女方回贈小紅包或伴手禮則笑納致謝）；若臨時無法親送，改走「LINE 先確認 → 快遞寄正本與紅包禮盒 → 寄達當天致電致意」即可！'
     ],
     say:[{t:'好日子看準囉！日課表送來請親家過目，兩家作伙看歡喜、萬事攏順利喔！',r:'送日子單（送日頭）時'}],
-    note:'核心原則是「事前溝通尊重」：不論親送或快遞代送，只要先講好、紅紙正本與覆課心意有到，長輩都會很滿意！',
+    note:'已列入「婚前必走」流程！核心原則是事前溝通尊重，不論親送或快遞代送，只要紅紙正本與覆課心意有到就很圓滿。',
     q:{q:'若因外縣市或時間搭不上，媒人無法親自去女方家「送日頭（送日子單）」時，最圓滿的解決辦法是？',o:['直接把紅紙平信寄過去不通知','先 LINE 拍照與女方確認吉時，再用快遞寄出正本＋覆課紅包＋伴手禮，並於寄達當天致電或視訊致意','乾脆都不給日課表'],a:1,e:'最忌諱默默寄出不通知；先溝通確認＋快遞送正本與禮數＋致電致意，既省時又不失禮！'}
   };
 }
@@ -1838,40 +1864,71 @@ function renderGiftOpts(){
         if(wedTipOpen) extra+=wedMeaningHtml();
       }
       if(k==='sendDate'){
-        if(g.sendDate==='alt'){
-          extra+=`<div style="margin-top:6px;font-size:.82rem;color:#0369a1">📦 無法親送替代：先 LINE 傳日課表照片確認 → 宅急便寄紅紙正本＋覆課紅包＋伴手禮 → 寄達當天致電／視訊向女方父母致意（已自動加入流程與準備清單）。</div>`;
+        if(g.sendDate==='yes'){
+          extra+=`<div class="mini-flow">
+            <div class="mf-hd">📋 媒人送日子單（送日頭）現場流程（4 步驟・已同步列入訂婚日第 1 步）</div>
+            <ol>
+              <li><b>事前備妥</b>：男方備妥<b>紅紙日課表</b>（訂結／安床／迎娶／進房吉時）、<b>覆課紅包（雙數）</b>與圓形水果／日頭餅伴手禮。</li>
+              <li><b>中午前到女方家</b>：約好時間中午前拜訪（原則同提親、不留吃午飯），媒人進門道喜並雙手呈交日課表與覆課紅包。</li>
+              <li><b>核對吉時與覆課</b>：陪女方家長確認每個時辰與沖煞生肖，詢問女方是否要另請自家信任老師「覆課」。</li>
+              <li><b>圓滿告辭</b>：確認日期無異議後道喜告辭（若有回贈小紅包或水果禮盒則笑納致謝）。</li>
+            </ol>
+          </div>`;
+        }else if(g.sendDate==='alt'){
+          extra+=`<div class="mini-flow">
+            <div class="mf-hd">📦 無法親送「送日子單」替代流程（3 步驟・已同步列入流程與清單）</div>
+            <ol>
+              <li><b>LINE 先拍正本＋電話確認</b>：先將紅紙日課表拍照傳女方確認吉時無誤（最忌諱默默寄出不先講）。</li>
+              <li><b>快遞寄送正本＋紅包＋禮盒</b>：宅急便寄出紅紙正本、覆課紅包與伴手禮（或委當地親友／新人代交）。</li>
+              <li><b>寄達當天致電／視訊致意</b>：男方或媒人親自致電女方父母致意，禮數照樣圓滿！</li>
+            </ol>
+          </div>`;
         }
         if(sendDateTipOpen){
           const sdTalk='這份是擇日老師算好的紅紙日課表，俗稱送日頭！先送來請親家過目確認吉時；若因為外縣市或時間不便親送，咱先 LINE 傳照片講好，再用快遞把正本跟覆課紅包、禮盒寄到，當天再電話向親家致意一樣真有禮數喔！';
           extra+=`<div class="tea-tip" style="border-color:#bae6fd">
-            <div style="font-weight:800;color:#0369a1">🗣️ 媒人說明：什麼是「送日子單（送日頭／送日課）」？</div>
+            <div style="font-weight:800;color:#0369a1">📖 典故與無法親送解法：什麼是「送日頭／送日課」？</div>
             <ul>
-              <li><b>正式俗稱與時間</b>：台灣俗稱<b>「送日頭／送日課／請期」</b>，在提親合八字擇日完成後、訂婚前，由媒人（可由男方長輩陪同）於中午前送到女方家。</li>
-              <li><b>要帶什麼去？</b>① 擇日館開立的<b>紅紙日課表</b>（訂婚／結婚／安床／迎娶／進房吉時）、② <b>覆課紅包（日課禮，雙數）</b>給女方覆課或表敬意、③ <b>伴手禮</b>（圓形水果或日頭餅禮盒）。</li>
-              <li><b>❓ 若距離太遠／時間搭不上，無法親自送怎麼解決？</b>
-                <br>① <b>LINE 先拍正本＋電話確認（最重要！）</b>：最忌諱默默寄過去不通知；先拍照傳給女方看日子、電話或視訊確認無誤。
-                <br>② <b>宅急便／快遞寄正本＋紅包＋禮盒</b>：將紅紙正本、覆課紅包與伴手禮寄到女方家，寄達當天由男方或媒人致電／視訊向女方父母致意。
-                <br>③ <b>委託當地信任親友或由新人親自轉交</b>：也可趁新人拜訪女方家吃飯時親手奉上，禮數一樣滿分！</li>
+              <li><b>典故與俗稱</b>：古禮六禮稱<b>「請期」</b>，台灣閩南俗稱<b>「送日頭／送日課／報日」</b>；提親合八字擇日後，由媒人送紅紙日課表請女方覆課確認，象徵男方慎重與尊重女家。</li>
+              <li><b>❓ 無法親自送的 3 種解法</b>：
+                <br>① <b>LINE 先確認＋快遞寄正本紅包禮盒＋當天致電／視訊致意</b>（異地最通用）。
+                <br>② <b>委託當地信任親友或由新人親自轉交</b>（趁拜訪女方家吃飯時親手奉上）。
+                <br>③ <b>併入訂婚前見面交付</b>（事前電話跟女方父母說明即可）。</li>
             </ul>
             <div class="say" style="margin-top:4px;font-size:.9rem"><div class="txt">「${esc(sdTalk)}」<small>點擊右側喇叭可由系統朗讀給長輩聽</small></div><button type="button" class="spk" data-t="${esc(sdTalk)}">🔊</button></div>
           </div>`;
         }
       }
       if(k==='inviteCard'){
-        if(g.inviteCard==='alt'){
-          extra+=`<div style="margin-top:6px;font-size:.82rem;color:#9d174d">💌 無法當天親送替代：婚前週末提前親自登門奉上「親家帖」，或改掛號郵寄／由新娘帶回＋新郎親自致電向岳父母邀宴（已自動同步至結婚日與準備清單）。</div>`;
+        if(g.inviteCard==='yes'){
+          extra+=`<div class="mini-flow">
+            <div class="mf-hd">📋 迎娶日送「親家帖（邀宴單）」流程（3 步驟・已同步列入結婚日）</div>
+            <ol>
+              <li><b>婚前備妥填寫</b>：男方填妥傳統<b>「親家帖（十二版帖）」</b>交由新郎隨身攜帶（另備「母舅帖」婚前送新郎舅舅）。</li>
+              <li><b>迎娶現場親手遞交</b>：迎娶抵達女方家或上禮車前，由<b>新郎（媒人陪同）雙手奉交女方父母</b>。</li>
+              <li><b>正式邀坐主桌</b>：媒人說好話誠心邀請岳父母出席喜宴坐主桌作大貴賓。</li>
+            </ol>
+          </div>`;
+        }else if(g.inviteCard==='alt'){
+          extra+=`<div class="mini-flow">
+            <div class="mf-hd">💌 無法當天親送「親家帖」替代流程（3 步驟・已同步列入結婚日）</div>
+            <ol>
+              <li><b>提前親自登門（最推薦）</b>：婚前找個週末由新郎（可偕新娘）先專程奉上親家帖，不趕迎娶吉時。</li>
+              <li><b>異地改郵寄／新娘代轉＋致電</b>：掛號寄送或由新娘帶回，再由新郎親自致電／視訊向岳父母邀宴。</li>
+              <li><b>迎娶當天再次口頭致意</b>：見面時再向女方父母誠懇邀請出席喜宴坐主桌。</li>
+            </ol>
+          </div>`;
         }
         if(inviteTipOpen){
           const invTalk='這張傳統紅帖俗稱親家帖，也叫丈人帖或十二版帖，是新郎誠心邀請女方爸母來喜宴坐主桌的大禮！若迎娶當天行程太趕或住外縣市沒辦法當天送，提前找一天親自登門奉上，抑是先寄掛號再由新郎親自打電話向親家請安邀請，攏真周到喔！';
           extra+=`<div class="tea-tip" style="border-color:#fbcfe8">
-            <div style="font-weight:800;color:#be185d">🗣️ 媒人說明：迎娶送女方的邀宴單叫什麼？無法送怎麼辦？</div>
+            <div style="font-weight:800;color:#be185d">📖 典故與無法送解法：親家帖（丈人帖／十二版帖）＆母舅帖</div>
             <ul>
-              <li><b>俗話正確名稱</b>：送給女方父母（主婚人）的正式邀宴紅帖叫<b>「親家帖」</b>（又稱<b>「丈人帖」</b>，傳統摺疊十二頁稱<b>「十二版帖」</b>）；另外新郎送給自己舅舅的叫<b>「母舅帖」</b>（天上天公大、地上母舅大）。</li>
-              <li><b>傳統什麼時候送？</b>：迎娶當天新郎抵達女方家（或新娘上禮車、起行前），由<b>新郎親手（媒人陪同）遞交給女方父母</b>，正式邀請岳父母出席喜宴坐主桌。</li>
-              <li><b>❓ 若迎娶當天無法送／住太遠無法親送怎麼解決？</b>
-                <br>① <b>提前親自登門奉上（最推薦）</b>：婚前找個週末由新郎（可偕新娘）先跑一趟女方家親手奉上，誠意最足也不怕迎娶當天趕吉時遺漏。
-                <br>② <b>改由新娘帶回或掛號郵寄＋新郎親自致電／視訊</b>：異地或海外無法親訪時，由新娘先帶回或掛號寄達，再由新郎親自打電話／視訊向岳父母說明緣由並誠懇邀宴（母舅帖亦同）。
-                <br>③ <b>無傳統迎娶／開明家庭簡化</b>：先向女方父母溝通確認不介意，即可直接改發精緻一般喜帖或口頭正式邀請。</li>
+              <li><b>典故與俗稱</b>：迎娶送給女方父母的邀宴紅帖俗稱<b>「親家帖」</b>（又稱「丈人帖」，傳統摺疊十二頁稱<b>「十二版帖」</b>），象徵對岳父母最高敬意；另新郎送給自己舅舅的叫<b>「母舅帖」</b>（天上天公大、地上母舅大）。</li>
+              <li><b>❓ 無法當天親送的 3 種解法</b>：
+                <br>① <b>婚前週末提前親自登門奉上</b>（誠意最足、最推薦）。
+                <br>② <b>改由新娘帶回或掛號郵寄＋新郎親自致電／視訊邀宴</b>（母舅帖亦同）。
+                <br>③ <b>無傳統迎娶／開明家庭</b>：事前告知長輩不介意即可改一般喜帖或口頭正式邀請。</li>
             </ul>
             <div class="say" style="margin-top:4px;font-size:.9rem"><div class="txt">「${esc(invTalk)}」<small>點擊右側喇叭可由系統朗讀給長輩聽</small></div><button type="button" class="spk" data-t="${esc(invTalk)}">🔊</button></div>
           </div>`;
@@ -1879,13 +1936,13 @@ function renderGiftOpts(){
       }
       const warnHtml=renderLiveWarns(prompts[k],ack);
       const headHtml=(k==='tea')
-        ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${teaTipOpen?'on':''}" data-tea-tip="1">🗣️ 媒人說明：奉茶典故 ${teaTipOpen?'▴':'▾'}</button></div>`
+        ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${teaTipOpen?'on':''}" data-tea-tip="1">📖 典故：媒人說明奉茶 ${teaTipOpen?'▴':'▾'}</button></div>`
         :(k==='wedMeal'
-          ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${wedTipOpen?'on':''}" data-wed-tip="1">🗣️ 媒人說明：習俗意義＆臨時婚房 ${wedTipOpen?'▴':'▾'}</button></div>`
+          ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${wedTipOpen?'on':''}" data-wed-tip="1">📖 典故：習俗意義＆臨時婚房 ${wedTipOpen?'▴':'▾'}</button></div>`
           :(k==='sendDate'
-            ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${sendDateTipOpen?'on':''}" data-send-date-tip="1">🗣️ 媒人說明：流程＆無法送解法 ${sendDateTipOpen?'▴':'▾'}</button></div>`
+            ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${sendDateTipOpen?'on':''}" data-send-date-tip="1">📖 典故＆無法送解法 ${sendDateTipOpen?'▴':'▾'}</button></div>`
             :(k==='inviteCard'
-              ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${inviteTipOpen?'on':''}" data-invite-tip="1">🗣️ 媒人說明：親家帖名稱＆無法送解法 ${inviteTipOpen?'▴':'▾'}</button></div>`
+              ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${inviteTipOpen?'on':''}" data-invite-tip="1">📖 典故＆無法送解法 ${inviteTipOpen?'▴':'▾'}</button></div>`
               :`<b>${o.label}</b>`)));
       return `<div class="opt ${GOPT_CLS[k]||''}">${headHtml}<div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div>${extra}${warnHtml}</div>`;
     }).join('');
