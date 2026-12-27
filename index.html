@@ -206,6 +206,35 @@
   .chk-item small{display:block;color:var(--muted);font-size:.8rem;margin-top:1px}
   .conflict-box{background:#fff9eb;border:1.5px solid #ecc673;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:.9rem}
   .conflict-box b{color:var(--red)}
+  /* 🎁 禮清單分區柔和底色與視覺減負 */
+  #p-gift .card{border-radius:16px;padding:15px 16px;margin-bottom:14px;border:1.5px solid var(--gbd,var(--line));border-left:5px solid var(--gc,var(--red));background:var(--gbg,#fff);box-shadow:0 2px 8px rgba(43,27,24,.04)}
+  #p-gift .card>h3,#p-gift .card>.setup-hd>h3{color:var(--gc,var(--red));margin-bottom:10px}
+  #p-gift .gc-sum{--gc:#9a3412;--gbg:linear-gradient(135deg,#fffbf2,#fff5eb);--gbd:#ebd2ad;border-left-width:1.5px;border-top:4px solid var(--red)}
+  #p-gift .gc-sum .tag-chips span{background:#fff;border:1px solid #e6cfa5;color:#5c3409}
+  #p-gift .gc-budget{--gc:#b45309;--gbg:#fefaf0;--gbd:#efd69b}
+  #p-gift .gc-plan{--gc:#b3122b;--gbg:#fff6f7;--gbd:#f3c6ce}
+  #p-gift .gc-list{--gc:#1d4ed8;--gbg:#f4f8ff;--gbd:#c7dbfb}
+  #p-gift .gc-back{--gc:#047857;--gbg:#f2fbf6;--gbd:#b4e5cc}
+  #p-gift .gc-warn{--gc:#6d28d9;--gbg:#f7f4ff;--gbd:#d8caf9}
+  #p-gift .gc-tea{--gc:#0f766e;--gbg:#f1fcfb;--gbd:#a9e5de}
+  #p-gift .gc-guide{--gc:#c2410c;--gbg:#fff7f0;--gbd:#f5ccb0}
+  #p-gift .gc-say{--gc:#9d174d;--gbg:#fdf3f8;--gbd:#f2c5dc}
+  #p-gift .gc-note{--gc:#475569;--gbg:#f6f8fb;--gbd:#cfd9e5}
+  #p-gift .g-item{background:#fff;border:1px solid var(--gbd,var(--line));border-left:3.5px solid var(--gc,var(--red));border-radius:10px;padding:9px 12px;margin-bottom:8px;font-size:.9rem;line-height:1.55}
+  #p-gift .g-item:last-child{margin-bottom:0}
+  #p-gift .g-item b{color:var(--gc,var(--red))}
+  #p-gift .g-ul{background:#fff;border:1px solid var(--gbd,var(--line));border-radius:11px;padding:10px 14px 10px 28px;margin:0;font-size:.91rem;line-height:1.65}
+  #p-gift .g-ul li{margin:4px 0}
+  #p-gift .g-tbl-wrap{background:#fff;border:1px solid var(--gbd,var(--line));border-radius:11px;overflow:hidden}
+  #p-gift table.g{margin:0}
+  #p-gift table.g th{background:#eaf2ff;color:#1e3a8a;padding:9px 10px;border-bottom:1.5px solid #c7dbfb}
+  #p-gift table.g td{padding:9px 10px;border-bottom:1px solid #edf2f7}
+  #p-gift table.g tr:nth-child(even) td{background:#fafcff}
+  #p-gift table.g tr:last-child td{border-bottom:none}
+  #p-gift .eq-inline{margin-top:8px;padding:7px 10px;background:rgba(255,255,255,.8);border:1px dashed #dfb87a;border-radius:9px;font-size:.84rem;color:#6e3a0a;line-height:1.5}
+  #p-gift details.words-fold summary{color:var(--gc,var(--red));font-size:.98rem}
+  #p-gift details.words-fold summary::after{color:var(--gc,var(--red))}
+  #p-gift details.words-fold[open] summary{border-bottom-color:var(--gbd,var(--line))}
   .eq-banner{background:linear-gradient(135deg,#fff5e4,#fdeee7);border:2px solid #e6b87a;border-radius:14px;padding:11px 13px;margin-bottom:12px;font-size:.92rem;line-height:1.5}
   .eq-banner b{color:var(--red)}
   .eq-banner .btn{margin-top:8px}
@@ -348,7 +377,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v5.7</span></h1>
+  <h1>媒人<span>模擬工作</span><span class="ver">v5.8</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -3076,27 +3105,28 @@ function renderGiftOut(){
   }
   const sumEl=document.getElementById('giftSummary');
   if(sumEl){
-    sumEl.innerHTML=`<div class="card">
+    sumEl.innerHTML=`<div class="card gc-sum">
       <div class="setup-hd" style="margin-bottom:4px">
         <h3>🎁 ${isSameDayMode?'上午文定（訂結同天）禮清單':'訂婚日禮清單（訂結分開辦）'}（依「🤝 提親」結果自動判斷）</h3>
         <button type="button" class="btn ghost sm" data-pgo="prop">✏️ 回提親修改</button>
       </div>
       <div class="tag-chips">${chipList.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+      ${isEq?'<div class="eq-inline">⚖️ <b>免聘金・男女平等簡化模式</b>：已改為雙方對等簡化版，各區塊以不同柔和底色區分，下方點選方案即可一鍵產生當日流程。</div>':''}
     </div>`;
   }
   const planTip=isSameDayMode
     ?'<div class="live-warn acked" style="margin-bottom:8px"><b>✅ 目前設定為「訂結同天」最省妝髮與時間</b>：禮服、新秘全妝與婚攝一次到位，不用另找一天早起梳化！直接點下方按鈕前往「🎎 結婚日（訂結同天）」完整流程（若要改回分開辦，點下方方案 B／C／D 即可自動同步）。</div>'
-    :((noBanquet||(isEq&&g.set==='min'))?'<div class="conflict-box"><b>目前設定為「訂結分開辦」，貼心提醒「禮服＋新秘全妝」成本！</b>若物件已大幅簡化、又沒有訂婚宴，另找一天讓新娘早起花 <b>2～4 萬元租禮服＋請新秘化全妝</b> 只走 1 小時過場較辛苦；目前系統仍尊重您的「分開辦」設定產生訂婚日流程，若之後想改省一次妝髮，再點下方「方案 A 訂結同天」即可一鍵切換！</div>':'');
-  const planCard=`<div class="card"><h3>🗓️ 評定建議方案｜選擇後直接產生當日流程</h3>
+    :((noBanquet||(isEq&&g.set==='min'))?'<div class="g-item"><b>目前設定為「訂結分開辦」，貼心提醒「禮服＋新秘全妝」成本！</b>若物件已大幅簡化、又沒有訂婚宴，另找一天讓新娘早起花 <b>2～4 萬元租禮服＋請新秘化全妝</b> 只走 1 小時過場較辛苦；目前系統仍尊重您的「分開辦」設定產生訂婚日流程，若之後想改省一次妝髮，再點下方「方案 A 訂結同天」即可一鍵切換！</div>':'');
+  const planCard=`<div class="card gc-plan"><h3>🗓️ 評定建議方案｜選擇後直接產生當日流程</h3>
      ${planTip}
      <div class="plan-grid">${getPlans(g).map(p=>`<button type="button" class="plan-opt ${activePlan===p.k?'on':''}" data-plan="${p.k}"><div class="pt">${esc(p.t)}${rec===p.k?'<span class="rec-tag">👍 依目前條件推薦</span>':''}</div><div class="pd">${esc(p.d)}</div></button>`).join('')}</div>
-     <div class="plan-prev"><b>📋 即將套用到「${isSameDay?'🎎 結婚日（訂結同天）':'💍 訂婚日（分開辦）'}」（共 ${previewFlow.steps.length} 步）</b>：${previewFlow.steps.map((s,i)=>`${i+1}. ${esc(s.title)}`).join(' → ')}</div>
+     <div class="plan-prev" style="background:#fff"><b>📋 即將套用到「${isSameDay?'🎎 結婚日（訂結同天）':'💍 訂婚日（分開辦）'}」（共 ${previewFlow.steps.length} 步）</b>：${previewFlow.steps.map((s,i)=>`${i+1}. ${esc(s.title)}`).join(' → ')}</div>
      <button class="btn" id="applyPlanBtn">${isSameDay?'✨ 依此方案開啟「🎎 結婚日（訂結同天）」完整流程':'✨ 依此方案產生並開啟「💍 訂婚日」流程'}</button>
      ${(!isSameDayMode&&(noBanquet||(isEq&&g.set==='min')))?sayFoldHtml('既然咱不收聘金也沒有訂婚宴，如果另外一天再租禮服、請新秘化全妝，女生最辛苦又多花一筆；不如改成訂結同天省一次妝髮，或是穿自購輕洋裝、禮服妝髮由新人共同出，這樣女生美美的、兩家也上圓滿喔！','媒人幫女方考量妝髮成本的貼心建議話術','媒人貼心建議話術'):''}
    </div>`;
 
-  const teaOriginCard=`<div class="card"><h3>🍵 奉茶典故｜${isEq?'男女平等、沒收聘金，還要不要奉茶？':'古禮奉茶由來與現代三種調整作法'}</h3>
-     <ul>
+  const teaOriginCard=`<details class="card words-fold gc-tea"><summary><span>🍵 奉茶典故｜${isEq?'男女平等、沒收聘金，還要不要奉茶？':'古禮奉茶由來與現代三種調整作法'}</span><span class="wcnt">典故與實景圖・點此展開</span></summary>
+     <ul class="g-ul">
        <li><b>歷史典故（為什麼古人訂婚要奉茶？）</b>：古代交通不便、多由媒妁之言定親，男方親友往往到訂婚當天才<b>第一次見到準新娘</b>。藉著新娘端桂圓甜茶敬茶，讓男方長輩端詳儀態、彼此認親改口；長輩喝完後把見面紅包捲起來放進茶杯（台語叫<b>「壓茶甌」</b>），新娘收杯即收下長輩的見面禮。</li>
        <li><b>為什麼男女平等・免聘金時常有爭議？</b>傳統僅由新娘單向奉茶給男方長輩（甚至連新郎也坐著受茶），在現代容易讓人聯想到「女生低姿態嫁進夫家伺候人」。既然已講好<b>不收聘金、男女平等</b>，就完全沒有「一定要走單向奉茶」的義務。</li>
        <li><b>現代 3 種最舒服的作法（可於提親第 ⑦ 題勾選套入流程）</b>：
@@ -3106,7 +3136,7 @@ function renderGiftOut(){
      </ul>
      ${picCardHtml('tea')}
      ${sayFoldHtml('古早奉茶是因為以前媒妁之言、訂婚才頭一擺見面認親；這馬兩家攏熟似閣講好男女平等，咱改做新人做伙向雙方爸母奉甜茶表感謝，兩邊長輩攏歡喜喔！','媒人說明奉茶典故與平權調整的話術','媒人奉茶溝通話術')}
-   </div>`;
+   </details>`;
 
   if(['3','4','5'].includes(g.gold)&&g.goldReturn){
     if(isEq){
@@ -3115,15 +3145,15 @@ function renderGiftOut(){
       conflicts.push('<b>收聘金／小聘下「金飾互贈公平原則」（已勾選收金回禮）</b>：雙方照古禮有收有回、互贈祝福的心意很好，但現今金價高昂、兩家成本皆不低。建議：① 事前約定相近預算或輕量金重互贈（或改手錶／西裝等實用品替代）；② 或兩邊金飾一起改租借／互免改換婚戒，兩家對等又體面！');
     }
   }
-  const noPinGuideCard=(isEq||isRent)?`<div class="card"><h3>💡 ${isEq?'免聘金時，兩家怎麼協調最公平？':'金飾改用租借時，雙方怎麼談最圓滿？'}</h3>
-     <ul>
+  const noPinGuideCard=(isEq||isRent)?`<details class="card words-fold gc-guide"><summary><span>💡 ${isEq?'免聘金時，兩家怎麼協調最公平？':'金飾改用租借時，雙方怎麼談最圓滿？'}</span><span class="wcnt">協調指南・點此展開</span></summary>
+     <ul class="g-ul">
        ${isEq?'<li><b>免聘金＝聘嫁兩免、雙方對等</b>：雙方不走「聘金對價嫁妝」的傳統結構，改為兩家平起平坐、共同祝福新人。</li>':''}
        ${isEq&&g.goldReturn?'<li><b>金飾收禮與回禮（已勾選需回禮）</b>：雙方先講好相近預算或輕量金重；若希望照古禮有收有回，也可評估搭配「收小聘」維持進出平衡，或改兩邊一起租借／互免改換婚戒。</li>':''}
        <li><b>兩邊用租的或互免金飾</b>：銀樓租借整套（含男女方金飾）儀式拍照一樣氣派，拍完清點歸還；或雙方互免金飾、僅交換婚戒，把預算留給新人成家。</li>
        ${isEq?'<li><b>禮服與妝髮成本分攤</b>：若無訂婚宴又另辦單獨儀式，雙方可評估改<b>訂結同天</b>省一次妝髮；若保留單獨訂婚日，相關籌備費用由新人共同基金或兩家協調分攤最公道。</li>':''}
      </ul>
      ${sayFoldHtml(goldTalk,'事前由媒人替兩家講開的溝通話術','媒人事前溝通話術')}
-   </div>`:'';
+   </details>`:'';
 
   LAST_GIFT_DATA={
     isEq,isRent,isSameDayMode,noBanquet,tags,col1Title,col2Title,rows,back,
@@ -3132,17 +3162,16 @@ function renderGiftOut(){
   };
 
   document.getElementById('giftOut').innerHTML=`
-   ${eqBanner}
-   <div class="card"><h3>💵 金額試算與程序判斷</h3>${budgetJudges.map(b=>`<div class="conflict-box">${b}</div>`).join('')}</div>
+   <div class="card gc-budget"><h3>💵 金額試算與程序判斷</h3>${budgetJudges.map(b=>`<div class="g-item">${b}</div>`).join('')}</div>
    ${planCard}
-   <div class="card"><h3>📦 ${isEq?'雙方簡化準備清單':'儀式準備・收退清單'}（${esc(tags)}）</h3>
-     <table class="g"><tr><th>${col1Title}</th><th>${col2Title}</th></tr>${rows}</table></div>
-   <div class="card"><h3>${isEq?'🤝 雙方對等心意與簡化禮儀（男女平等）':'🎀 女方回禮給男方（已依情境與金額調整）'}</h3><ul>${back.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div class="card gc-list"><h3>📦 ${isEq?'雙方簡化準備清單':'儀式準備・收退清單'}（${esc(tags)}）</h3>
+     <div class="g-tbl-wrap"><table class="g"><tr><th>${col1Title}</th><th>${col2Title}</th></tr>${rows}</table></div></div>
+   <div class="card gc-back"><h3>${isEq?'🤝 雙方對等心意與簡化禮儀（男女平等）':'🎀 女方回禮給男方（已依情境與金額調整）'}</h3><ul class="g-ul">${back.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   ${conflicts.length?`<div class="card gc-warn"><h3>🧩 制式清單衝突避雷與協調重點</h3>${conflicts.map(c=>`<div class="g-item">${c}</div>`).join('')}</div>`:''}
    ${teaOriginCard}
-   ${conflicts.length?`<div class="card"><h3>🧩 制式清單衝突避雷與協調重點</h3>${conflicts.map(c=>`<div class="conflict-box">${c}</div>`).join('')}</div>`:''}
    ${noPinGuideCard}
-   <details class="card words-fold"><summary><span>🗣️ 媒人現場怎麼說</span><span class="wcnt">${says.length} 句・點此展開</span></summary>${says.map(t=>sayCardHtml(t)).join('')}</details>
-   <div class="card"><h3>⚠️ 禮儀提醒</h3><ul>${notes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+   <details class="card words-fold gc-say"><summary><span>🗣️ 媒人現場怎麼說</span><span class="wcnt">${says.length} 句・點此展開</span></summary>${says.map(t=>sayCardHtml(t)).join('')}</details>
+   <div class="card gc-note"><h3>⚠️ 禮儀提醒</h3><ul class="g-ul">${notes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
      <div class="rec-actions">
        <button type="button" class="btn sm" data-print-open="eng_detail:couple">🖨️ 列印給新人（訂婚禮清單＋訂婚日詳細）</button>
        <button type="button" class="btn gold sm" data-print-open="all_summary:couple">📋 全部重點列印／切換媒人版</button>
