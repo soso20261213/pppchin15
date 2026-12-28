@@ -416,7 +416,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.14</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.15</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -612,7 +612,7 @@
 
 <script>
 /* ================= 資料 ================= */
-// v6.14 提親鐵律卡僅 pin=none 顯示、內文去 Google 中性化；v6.13 單一來源（bless 祝福金飾免回禮）；v6.12：典故分層標籤、共識旗標、行情免責。全站 origin／清單／匯出共用，避免各處自行判斷不一致。
+// v6.15 簡化選項拆回頭尾禮／聘金嫁妝設定區；v6.14 提親鐵律卡僅 pin=none 顯示、內文去 Google 中性化；v6.13 單一來源（bless 祝福金飾免回禮）；v6.12：典故分層標籤、共識旗標、行情免責。全站 origin／清單／匯出共用，避免各處自行判斷不一致。
 const ORIGIN_FOLK_LABEL='【台灣實務／近代轉化／民間習俗】';
 const MARKET_DISCLAIMER='行情參考、依地區／家庭協議為準（金額僅供抓預算，非固定行情或強制標準）';
 function originLabel(txt){
@@ -1947,9 +1947,9 @@ function renderWedGuideHtml(){
   </div>`;
 }
 const GSPECIAL=[
-  {k:'simpleWear',t:'🧧 頭尾禮改用「紅包袋寫頭尾禮」代替',d:'雙方共識作法：紅包袋寫「頭尾禮」包一樣雙數金額（例：各 6,000／12,000／16,000 元）互贈過場，免挑不合身衣物'},
-  {k:'wearWaived',t:'🤝 頭尾禮互免',d:'雙方共識：不互贈實體頭尾、也不包同額紅包，各自依需要添購；勾選後不再顯示頭尾禮金額試算與互贈建議'},
-  {k:'noDowry',t:'🏠 省略傳統嫁妝與壓箱（聘嫁兩免）',d:'雙方共識作法：一併省略傳統嫁妝、家電家具與壓箱，把預算留給新人共同成家'}
+  {k:'simpleWear',t:'🧧 頭尾禮改包紅包',d:'改包同額紅包，免挑尺寸。'},
+  {k:'wearWaived',t:'🤝 頭尾禮互免',d:'不買也不包。'},
+  {k:'noDowry',t:'🏠 省略嫁妝與壓箱',d:'不另備傳統嫁妝與壓箱。'}
 ];
 const AMT_INFO={
   g1:{l:'6 萬以下',min:3,max:6}, g2:{l:'6～15 萬',min:6,max:15}, g3:{l:'15 萬以上',min:15,max:25},
@@ -2725,6 +2725,7 @@ function renderGiftOpts(){
       <button type="button" data-preset="modernEq" class="${g.pin==='none'&&g.gold==='rent'?'on':''}">⚖️ 現代平權簡化（免聘金・租借金飾・頭尾紅包）</button>
     </div>
   </div>`;
+  const spChk=(key)=>{const o=GSPECIAL.find(x=>x.k===key);return `<label class="chk-item ${sp[key]?'on':''}"><input type="checkbox" data-sp="${key}" ${sp[key]?'checked':''}><span><strong>${esc(o.t)}</strong><small>${esc(o.d)}</small></span></label>`;};
   const segHtml=Object.entries(GOPT)
     .filter(([,o])=>!o.show||o.show(g))
     .map(([k,o])=>{
@@ -2737,10 +2738,10 @@ function renderGiftOpts(){
         const goldLbl={'3':'三金','4':'四金','5':'五金'}[g.gold]||'金飾';
         const wearState=sp.wearWaived?'waived':(sp.simpleWear?'red':'real');
         const wearBtns=wearState==='real'
-          ?`<button type="button" class="btn ghost sm" data-toggle-sp="simpleWear" title="同步「其他簡化情境」">改紅包</button><button type="button" class="btn ghost sm" data-toggle-sp="wearWaived" title="同步「其他簡化情境」">改互免</button>`
+          ?`<button type="button" class="btn ghost sm" data-toggle-sp="simpleWear">改紅包</button><button type="button" class="btn ghost sm" data-toggle-sp="wearWaived">改互免</button>`
           :(wearState==='red'
-            ?`<button type="button" class="btn ghost sm" data-toggle-sp="simpleWear" title="同步「其他簡化情境」">改實體</button><button type="button" class="btn ghost sm" data-toggle-sp="wearWaived" title="同步「其他簡化情境」">改互免</button>`
-            :`<button type="button" class="btn ghost sm" data-toggle-sp="wearWaived" title="同步「其他簡化情境」">改實體</button><button type="button" class="btn ghost sm" data-toggle-sp="simpleWear" title="同步「其他簡化情境」">改紅包</button>`);
+            ?`<button type="button" class="btn ghost sm" data-toggle-sp="simpleWear">改實體</button><button type="button" class="btn ghost sm" data-toggle-sp="wearWaived">改互免</button>`
+            :`<button type="button" class="btn ghost sm" data-toggle-sp="wearWaived">改實體</button><button type="button" class="btn ghost sm" data-toggle-sp="simpleWear">改紅包</button>`);
         const setBadge={'6':'六禮','12':'十二禮','s':'簡化','min':'極簡'}[g.set]||'六禮';
         const goldBadge=(!g.gold||g.gold==='tbd')?'尚未決定':(g.gold==='0'?'不準備':(g.gold==='rent'?'租借':(g.gold==='bless'?'祝福免回禮':`${goldLbl}${g.goldReturn?'・回禮':'・免回禮'}`)));
         const teaBadge={'both':'雙向','trad':'傳統','none':'省略'}[g.tea]||'雙向';
@@ -2752,7 +2753,7 @@ function renderGiftOpts(){
           <div style="font-weight:800;color:#9a4400">禮俗共識一覽</div>
           <div style="font-size:.81rem;color:var(--muted);margin:2px 0 4px">聘金與禮俗分開決定；與下方各題即時同步，點按鈕或改題目都可以。</div>
           <div class="cons-list">
-            ${row(sp.noDowry?'已省略':'保留',!sp.noDowry,'嫁妝與壓箱',sp.noDowry?'預算留給新人成家':"依雙方協議準備",`<button type="button" class="btn ghost sm" data-toggle-sp="noDowry" title="同步「其他簡化情境」">${sp.noDowry?'改為保留':'改為省略'}</button>`)}
+            ${row(sp.noDowry?'已省略':'保留',!sp.noDowry,'嫁妝與壓箱',sp.noDowry?'預算留給新人成家':"依雙方協議準備",`<button type="button" class="btn ghost sm" data-toggle-sp="noDowry">${sp.noDowry?'改為保留':'改為省略'}</button>`)}
             ${row(wearState==='waived'?'互免':(wearState==='red'?'紅包代替':'實體'),wearState==='real','頭尾禮',wearState==='waived'?'雙方不互贈，各自添購':(wearState==='red'?'同額紅包互贈，免挑衣物':'雙方互備常態六樣'),wearBtns)}
             ${row(setBadge,false,'禮數規模',(g.set==='s'||g.set==='min')?'只留喜餅等重點，輕鬆圓滿':'保留儀式感，規模依共識',qHint('⑥ 禮數規模'))}
             ${row(goldBadge,false,'金飾',(!g.gold||g.gold==='tbd')?'之後再決定也可以':(g.gold==='0'?'以交換婚戒或祝福為主':(g.gold==='rent'?'儀式拍照後清點歸還':(g.gold==='bless'?'長輩單純贈禮，不限件數、免回禮':(g.goldReturn?'雙方約定相近預算互贈':'長輩祝福心意，不另回禮')))),qHint('③ 金飾共識'))}
@@ -2777,6 +2778,9 @@ function renderGiftOpts(){
           <div id="pinBoxSum" style="margin-top:8px;padding-top:6px;border-top:1px dashed #e2be86;font-size:.83rem;color:var(--ink)">💡 ${ps.boxSum}</div>
           <div style="margin-top:4px;font-size:.78rem;color:var(--muted)">金額可直接輸入，或點常用金額快速帶入。預設為範本基準（小聘 16 萬／大聘 36 萬；精簡小聘範本為 12 萬，基準不同），皆可改；切換聘金模式不覆蓋已填金額。${esc(MARKET_DISCLAIMER)}。</div>
         </div>`;
+      }
+      if(k==='pin'){
+        extra+=`<div class="chk-grid" style="margin-top:8px">${spChk('noDowry')}</div>`;
       }
       if(k==='gold'){
         extra+=`<div style="margin-top:7px;font-size:.82rem;color:#78553a;line-height:1.5">💡 貼心提醒：金飾件數與形式依雙方長輩共識為主，亦可選擇租借或簡化流程（未勾選／「尚未決定」時系統暫當作不準備；再點一次已選項目可取消）。</div>`;
@@ -2831,6 +2835,9 @@ function renderGiftOpts(){
             </div>`;
           }
         }
+      }
+      if(k==='set'){
+        extra+=`<div style="margin-top:8px;font-size:.83rem;font-weight:800;color:var(--oc)">👔 頭尾禮（二選一，不勾選為實體準備）</div><div class="chk-grid" style="margin-top:4px">${spChk('simpleWear')}${spChk('wearWaived')}</div>`;
       }
       if(k==='set'&&wearTipOpen){
         extra+=`<div class="tea-tip" style="border-color:#a3e0c5;background:#f7fef9">
@@ -2977,7 +2984,7 @@ function renderGiftOpts(){
           </div>`;
         }
       }
-      const warnHtml=renderLiveWarns([...(prompts[k]||[]),...(k==='gold'?(prompts.goldTbd||[]):[])],ack);
+      const warnHtml=renderLiveWarns([...(prompts[k]||[]),...(k==='gold'?(prompts.goldTbd||[]):[]),...(k==='set'?(prompts.sp||[]).filter(w=>w.id==='wear'):[]),...(k==='pin'?(prompts.sp||[]).filter(w=>w.id==='dowry'):[])],ack);
       const headHtml=(k==='gold')
         ?`<b>${o.label}<span style="font-weight:500;font-size:.82rem;color:var(--muted);margin-left:6px">（可依雙方習俗討論，隨時調整）</span></b>`
         :(k==='set')
@@ -3013,8 +3020,7 @@ function renderGiftOpts(){
     </div>
     <div id="cntFeedback">${renderCntFeedbackHtml(ec)}</div>
   </div>`;
-  const spHtml=`<div class="opt oc-sp"><b>☑️ 其他簡化情境勾選（可複選，自動避開制式回禮衝突）</b><div class="chk-grid">${GSPECIAL.map(o=>`<label class="chk-item ${sp[o.k]?'on':''}"><input type="checkbox" data-sp="${o.k}" ${sp[o.k]?'checked':''}><span><strong>${esc(o.t)}</strong><small>${esc(o.d)}</small></span></label>`).join('')}</div>${renderLiveWarns(prompts.sp,ack)}</div>`;
-  document.getElementById('giftOpts').innerHTML=presetBar+segHtml+cntHtml+spHtml;
+  document.getElementById('giftOpts').innerHTML=presetBar+segHtml+cntHtml;
 }
 function renderGift(){renderGiftOpts();renderGiftOut();}
 function renderGiftOut(){
