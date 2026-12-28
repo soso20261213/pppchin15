@@ -325,7 +325,7 @@
   .case-banner b{color:var(--red)}
   @media (max-width:640px){.case-bar{padding:7px 10px}.case-in select{max-width:none}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px}
-  /* v6.17 全站彈窗精簡（1–2句、按鈕≤2）；v6.16 prop 統一彈窗提醒 */
+  /* v6.18 全站彈窗精簡（1–2句、按鈕≤2）；v6.16 prop 統一彈窗提醒 */
   #remModal{position:fixed;inset:0;background:rgba(43,27,24,.62);z-index:95;display:none;align-items:center;justify-content:center;padding:16px}
   #remModal.on{display:flex}
   .rem-box{background:#fffdf8;border:2px solid #e6b87a;border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
@@ -430,7 +430,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.17</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.18</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1154,7 +1154,7 @@ function openImgModal(k){
   const p=CUSTOM_PICS[k]; if(!p) return;
   document.getElementById('imgModalImg').src=p.src;
   document.getElementById('imgModalImg').alt=p.t;
-  document.getElementById('imgModalCap').innerHTML=`<b>${esc(p.t.replace('（點圖放大）',''))}</b>`; // v6.17 彈窗精簡：說明留在圖卡下方，彈窗只留標題
+  document.getElementById('imgModalCap').innerHTML=`<b>${esc(p.t.replace('（點圖放大）',''))}</b>`; // v6.18 彈窗精簡：說明留在圖卡下方，彈窗只留標題
   document.getElementById('imgModal').classList.add('on');
 }
 document.getElementById('imgModalClose').onclick=()=>document.getElementById('imgModal').classList.remove('on');
@@ -2728,7 +2728,7 @@ function renderLiveWarns(list,ack){
   }).join('');
 }
 
-/* ================= v6.17 全站彈窗精簡準則 =================
+/* ================= v6.18 全站彈窗精簡準則 =================
    標題1行短標；正文1–2句約40–70字（動作結果＋關鍵數字）；按鈕最多2顆（主動作＋知道了／稍後再看）；
    禁欄位／程式名稱、禁長免責括號（放區塊小字或頁尾）、禁多版本金額基準對照；Esc／遮罩關閉。
    列印中心為作業面板、圖片彈窗只留標題，不受正文字數限。
@@ -2758,11 +2758,11 @@ function propReminderDef(id,g){
       body:`免聘金時，現場先記下金飾心意，不當場喊回禮件數。會後私下確認改採<strong>收小聘</strong>、祝福不互回、租借或互免。`,
       acts:[{l:'跳轉 ③ 金飾共識',a:'goto:gold',pri:1},{l:'知道了',a:'close'}],
       ok:()=>g.pin==='none'},
-    noPinReturn:{pri:1,block:'gold',key:`noPinReturn:${g.gold}`,title:'⚖️ 回禮資金來源提醒',
-      body:`免聘金又收${goldLbl}回禮，支出全由女方負擔。請先確認預算，或改為<strong>收小聘</strong>支應；租借、互免可在③調整。`,
+    noPinReturn:{pri:1,block:'gold',key:`noPinReturn:${g.pin}:${g.gold}:${g.goldReturn?1:0}`,title:'⚖️ 回禮資金來源提醒',
+      body:g.goldReturn?`免聘金又收${goldLbl}回禮，支出全由女方負擔。請先確認預算，或改為<strong>收小聘</strong>支應；租借、互免可在③調整。`:`免聘金改選${goldLbl}，請確認是否需要回禮。若要回禮先確認預算，或改為<strong>收小聘</strong>支應。`,
       acts:[{l:'改為<strong>收小聘</strong>',a:'fix:pin:small',pri:1},{l:'稍後再看',a:'close'}],
-      ok:()=>g.pin==='none'&&['3','4','5'].includes(g.gold)&&!!g.goldReturn},
-    bless:{pri:1,block:'gold',key:'bless:cancel-return',title:'🎁 祝福金飾已設定',
+      ok:()=>g.pin==='none'&&['3','4','5'].includes(g.gold)},
+    bless:{pri:1,badge:'已更新',block:'gold',key:'bless:cancel-return',title:'🎁 祝福金飾已設定',
       body:`已改為祝福金飾（免回禮），回禮勾選已自動取消。禮清單不計入回禮待辦，也不觸發免聘金警告。`,
       acts:[{l:'知道了',a:'close',pri:1}],
       ok:()=>g.gold==='bless'},
@@ -2829,7 +2829,7 @@ function openNextReminder(){
     const m=document.getElementById('remModal'), box=document.getElementById('remBox');
     if(!m||!box){_remOpen=null;return;}
     box.className='rem-box pri'+d.pri;
-    document.getElementById('remPri').textContent=d.pri===1?'高優先提醒':'提醒';
+    document.getElementById('remPri').textContent=d.badge||(d.pri===1?'高優先提醒':'提醒');
     document.getElementById('remTitle').textContent=d.title;
     document.getElementById('remBody').innerHTML=d.body;
     document.getElementById('remActs').innerHTML=d.acts.map(a=>
@@ -2859,11 +2859,12 @@ function checkPropReminders(g){
     return;
   }
   const p=_remPrev, sp=g.sp||{};
+  if(p.gold!==g.gold||p.goldReturn!==!!g.goldReturn){g._remindersShown=g._remindersShown||{};Object.keys(g._remindersShown).forEach(k=>{if(k.startsWith('noPinReturn:')||k.startsWith('tbd:'))delete g._remindersShown[k];});} // v6.18 gold/goldReturn變更重算去重鍵，bless切回三四五金不被舊旗標擋
   const noPinRet=x=>x.pin==='none'&&['3','4','5'].includes(x.gold)&&x.goldReturn;
   const tbdRet=x=>x.gold==='tbd'&&x.goldReturn;
   const teaCond=x=>x.pin==='none'&&x.tea==='trad';
   if(p.pin!=='none'&&g.pin==='none') queueReminder('iron',g);
-  if(!noPinRet(p)&&noPinRet(g)) queueReminder('noPinReturn',g);
+  if((!noPinRet(p)&&noPinRet(g))||(p.gold==='bless'&&['3','4','5'].includes(g.gold)&&g.pin==='none')) queueReminder('noPinReturn',g);
   if(p.gold!=='bless'&&g.gold==='bless'&&p.goldReturn) queueReminder('bless',g);
   if(p.dayMode!=='sameDay'&&g.dayMode==='sameDay') queueReminder('sameDay',g);
   if(!tbdRet(p)&&tbdRet(g)) queueReminder('tbd',g);
