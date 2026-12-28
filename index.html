@@ -325,6 +325,20 @@
   .case-banner b{color:var(--red)}
   @media (max-width:640px){.case-bar{padding:7px 10px}.case-in select{max-width:none}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px}
+  /* v6.16 prop 統一彈窗提醒 */
+  #remModal{position:fixed;inset:0;background:rgba(43,27,24,.62);z-index:95;display:none;align-items:center;justify-content:center;padding:16px}
+  #remModal.on{display:flex}
+  .rem-box{background:#fffdf8;border:2px solid #e6b87a;border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .rem-box.pri1{border-color:#d97706;background:#FFF8E1}
+  .rem-pri{display:inline-block;font-size:.74rem;font-weight:800;border-radius:99px;padding:1px 9px;background:#8B2E2E;color:#fff;margin-bottom:6px}
+  .rem-box.pri2 .rem-pri{background:#1E6B7B}
+  .rem-box h3{margin:0 0 8px;color:#8B2E2E;font-size:1.08rem;line-height:1.45}
+  .rem-body{font-size:.94rem;line-height:1.7;color:var(--ink)}
+  .rem-body ul{margin:4px 0;padding-left:19px}
+  .rem-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+  .rem-acts .btn.pri{background:#8B2E2E}
+  .rem-btns{display:inline-flex;gap:5px;flex-wrap:wrap}
+  .opt-hd>.opt-hd{flex:1 1 auto;margin-bottom:0}
   /* 列印中心彈窗與專業 A4 輸出樣式 */
   #printModal{position:fixed;inset:0;background:rgba(43,27,24,.72);z-index:90;display:none;flex-direction:column;padding:12px}
   #printModal.on{display:flex}
@@ -416,7 +430,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.15</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.16</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -485,6 +499,7 @@
       <div id="propIronRule" style="display:none;background:#FFF8E1;border:1px solid #fcd34d;border-left:5px solid #8B2E2E;border-radius:8px;padding:9px 12px;margin:8px 0;line-height:1.65">
         <div style="font-weight:900;color:#8B2E2E">⚠️ 提親鐵律：免聘金時，現場不當場喊回禮件數</div>
         <div style="font-size:.92rem;color:#8D4E00">許多長輩或男方會參考網路常見說法表示「現在都是三金回二金」，但網路懶人包多半省略了關鍵前提——「三金回二金」是建立在有收聘金與嫁妝往來的傳統架構上。若女方表明免聘金、只希望出嫁有婆家金飾祝福，媒人切忌當場套公式喊「回二金」，應先記下心意，留到會後私下確認預算與方案（改採<strong>收小聘</strong>支應／單純祝福不互回／租借／互免），避免現場僵局演變成家人爭執、甚至取消儀式。</div>
+        <div style="margin-top:7px"><button type="button" class="info-pill" style="--oc:#8B2E2E" data-remind="iron" title="提親鐵律：免聘金時，現場不當場喊回禮件數">檢視提醒</button></div>
       </div>
       <div id="propIntroSay"></div>
     </div>
@@ -577,6 +592,14 @@
   <div class="mcap" id="imgModalCap"></div>
 </div>
 
+<div id="remModal" role="dialog" aria-modal="true" aria-labelledby="remTitle">
+  <div class="rem-box" id="remBox">
+    <span class="rem-pri" id="remPri">提醒</span>
+    <h3 id="remTitle"></h3>
+    <div class="rem-body" id="remBody"></div>
+    <div class="rem-acts" id="remActs"></div>
+  </div>
+</div>
 <div id="printModal" role="dialog" aria-label="列印中心（給新人版／媒人說明版）">
   <div class="pm-box">
     <div class="pm-top">
@@ -612,7 +635,7 @@
 
 <script>
 /* ================= 資料 ================= */
-// v6.15 簡化選項拆回頭尾禮／聘金嫁妝設定區；v6.14 提親鐵律卡僅 pin=none 顯示、內文去 Google 中性化；v6.13 單一來源（bless 祝福金飾免回禮）；v6.12：典故分層標籤、共識旗標、行情免責。全站 origin／清單／匯出共用，避免各處自行判斷不一致。
+// v6.16 prop 統一彈窗提醒（同 case 同條件只自動彈一次、區塊旁檢視提醒重開）；v6.15 簡化選項拆回頭尾禮／聘金嫁妝設定區；v6.14 提親鐵律卡僅 pin=none 顯示、內文改網路常見說法中性化；v6.13 單一來源（bless 祝福金飾免回禮）；v6.12：典故分層標籤、共識旗標、行情免責。全站 origin／清單／匯出共用，避免各處自行判斷不一致。
 const ORIGIN_FOLK_LABEL='【台灣實務／近代轉化／民間習俗】';
 const MARKET_DISCLAIMER='行情參考、依地區／家庭協議為準（金額僅供抓預算，非固定行情或強制標準）';
 function originLabel(txt){
@@ -2006,6 +2029,7 @@ const PRESETS={
   smallOnly:{_v48DateDefault:1,dayMode:'sameDay',pin:'smallOnly',bigPin:0,smallPin:120000,gold:'3',goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'trad',worship:'both',banquet:'no',tableGift:0,wedMeal:'noon',sendDate:'yes',inviteCard:'yes',engGroomCnt:6,engBrideCnt:6,teaCnt:6,wedCarCnt:6,wedOpts:{games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},plan:'',sp:{simpleWear:false,noDowry:false},ack:{}},
   modernEq:{_v48DateDefault:1,dayMode:'sameDay',pin:'none',bigPin:0,smallPin:0,gold:'rent',goldReturn:false,goldAmt:'g2',ring:'yes',cakeAmt:'c2',set:'6',tea:'both',worship:'one',banquet:'no',tableGift:0,wedMeal:'eve',sendDate:'yes',inviteCard:'yes',engGroomCnt:6,engBrideCnt:6,teaCnt:4,wedCarCnt:2,wedOpts:{games:false,sieve:false,fan:false,fire:false,room:true,tempRoom:false},plan:'',sp:{simpleWear:true,noDowry:true},ack:{}}
 };
+let _pendingPinReminder=null;
 function applyPinDefaults(g,val){
   // 禮儀規則：聘金（免聘金／小聘／大聘）與禮品（六禮／十二禮／簡化）、奉茶、祭祖、
   // 頭尾禮、嫁妝等儀式設定彼此獨立。改聘金只調整聘金本身與金額預設，
@@ -2018,6 +2042,8 @@ function applyPinDefaults(g,val){
   // 絕不靜默覆蓋使用者已填金額；smallOnly 也不把已填大聘歸 0（保留原值，填 0 才免擺，pinStats 會標示不收）。
   if(val==='smallOnly'){if(!g.smallPin)g.smallPin=160000;}
   else if(val!=='none'){if(!g.bigPin)g.bigPin=360000;if(!g.smallPin)g.smallPin=160000;}
+  // v6.16：套用聘金預設後彈窗明示金額基準與 plan 清空（同 case 同金額條件只自動彈一次）
+  _pendingPinReminder=(val==='none')?null:{val,big:Number(g.bigPin)||0,small:Number(g.smallPin)||0};
 }
 function applyPreset(name,current){
   const base=PRESETS[name]?JSON.parse(JSON.stringify(PRESETS[name])):null;
@@ -2038,6 +2064,7 @@ function applyPreset(name,current){
   base._teaTouched=!!cur._teaTouched;
   base._tableGiftTouched=!!cur._tableGiftTouched;
   if(base.gold==='rent'||base.gold==='0'||base.gold==='bless') base.goldReturn=false;
+  base._remindersShown=cur._remindersShown||{}; // v6.16 同 case 彈窗已顯示紀錄不因套範本重置
   return base;
 }
 function evalCounts(g){
@@ -2644,6 +2671,7 @@ function giftState(){
   S.gift.wedOpts=Object.assign({games:true,sieve:true,fan:true,fire:true,room:true,tempRoom:false},S.gift.wedOpts||{});
   S.gift.sp=S.gift.sp||{};
   S.gift.ack=S.gift.ack||{};
+  if(!S.gift._remindersShown||typeof S.gift._remindersShown!=='object') S.gift._remindersShown={}; // v6.16 同 case 同條件彈窗只自動彈一次
   return S.gift;
 }
 function getNoPinPrompts(g){
@@ -2699,6 +2727,193 @@ function renderLiveWarns(list,ack){
     </div>`;
   }).join('');
 }
+
+/* ================= v6.16 prop 統一彈窗提醒 =================
+   規則：同 case、同條件（key）只自動彈一次（紀錄存 gift._remindersShown，隨存檔保存）；
+   對應區塊旁提供 [檢視提醒] 可隨時重開（重開不受已顯示紀錄限制）。
+   高優先（pri1）：免聘金鐵律／免聘金+回禮資金來源／祝福金飾取消回禮／訂結同天隱藏訂婚宴。
+   中優先（pri2）：金飾待定／聘金預設金額／簡化互斥與省略嫁妝／免聘金傳統奉茶／人數禮車解法。
+   多個同時觸發時依優先序排隊逐一顯示。初次載入／切換 case 不自動彈（只建立快照）。 */
+let _remPrev=null, _remCaseId=null, _remQueue=[], _remOpen=null, _remCntTimer=null;
+function countsWarnList(g){return evalCounts(g).warns.filter(w=>w.tone==='warn');}
+function countsWarnSig(g){
+  const ws=countsWarnList(g);
+  return ws.length?([g.engGroomCnt,g.engBrideCnt,g.teaCnt,g.wedCarCnt].join('/')+':'+ws.map(w=>w.k).join(',')):'';
+}
+function remSnapshot(g){
+  const sp=g.sp||{};
+  return {pin:g.pin,gold:g.gold,goldReturn:!!g.goldReturn,dayMode:g.dayMode,banquet:g.banquet,
+    tableGift:Number(g.tableGift)||0,tea:g.tea,simpleWear:!!sp.simpleWear,wearWaived:!!sp.wearWaived,
+    noDowry:!!sp.noDowry,cntSig:countsWarnSig(g)};
+}
+function propReminderDef(id,g){
+  const sp=g.sp||{}, ps=pinStats(g);
+  const goldLbl={'3':'三金','4':'四金','5':'五金'}[g.gold]||'金飾';
+  const D={
+    iron:{pri:1,block:'pin',key:'iron:pin-none',title:'⚠️ 提親鐵律：免聘金時，現場不當場喊回禮件數',
+      body:`許多長輩或男方會參考網路常見說法表示「現在都是三金回二金」，但網路懶人包多半省略了關鍵前提——「三金回二金」是建立在有收聘金與嫁妝往來的傳統架構上。若女方表明免聘金、只希望出嫁有婆家金飾祝福，媒人切忌當場套公式喊「回二金」，應先記下心意，留到會後私下確認預算與方案（改採<strong>收小聘</strong>支應／單純祝福不互回／租借／互免），避免現場僵局演變成家人爭執、甚至取消儀式。`,
+      acts:[{l:'跳轉 ③ 金飾共識',a:'goto:gold',pri:1},{l:'知道了',a:'close'}],
+      ok:()=>g.pin==='none'},
+    noPinReturn:{pri:1,block:'gold',key:`noPinReturn:${g.gold}`,title:'⚖️ 回禮資金來源提醒（免聘金＋收金回禮）',
+      body:`目前為免聘金，並勾選「收${goldLbl}需要回禮」。此為資金來源提醒、非強制共識：無聘金緩衝時，回禮金飾支出會全數落在女方，建議先確認預算來源再定案。可維持免聘金約定相近預算或輕量金重；也可改為<strong>收小聘</strong>支應嫁妝與回禮金飾；或兩邊一起租借、互免金飾改交換婚戒。`,
+      acts:[{l:'改為<strong>收小聘</strong>（同步更新至聘金與清單）',a:'fix:pin:small',pri:1},{l:'改租借金飾',a:'fix:gold:rent'},{l:'雙方互免金飾',a:'fix:gold:0'},{l:'稍後再決定',a:'close'}],
+      ok:()=>g.pin==='none'&&['3','4','5'].includes(g.gold)&&!!g.goldReturn},
+    bless:{pri:1,block:'gold',key:'bless:cancel-return',title:'🎁 祝福金飾（免回禮）：已自動取消回禮',
+      body:`已改為「祝福金飾（免回禮）」：長輩單純贈禮表達祝福，不限件數、不列入傳統回禮計算。原先勾選的「收金飾需要回禮」已自動取消並隱藏，禮清單與流程不計入回禮待辦，也不觸發免聘金警告。`,
+      acts:[{l:'知道了',a:'close',pri:1}],
+      ok:()=>g.gold==='bless'},
+    sameDay:{pri:1,block:'dayMode',key:`sameDay:${g.banquet}:${Number(g.tableGift)||0}`,title:'📅 訂結同天：訂婚宴隱藏、壓桌禮不計入',
+      body:`已切換為訂結同天（合請喜宴）：第 ⑨ 題訂婚宴自動隱藏，原訂婚宴設定${g.banquet==='yes'?'（有訂婚宴）':''}與壓桌禮${Number(g.tableGift)?` ${fmtShort(g.tableGift)}`:''}不計入同天試算、清單與匯出，但原值保留不刪除；切回分開辦即可恢復。同天／簡化項目建議先與雙方長輩口頭確認。`,
+      acts:[{l:'知道了',a:'close',pri:1}],
+      ok:()=>g.dayMode==='sameDay'&&(g.banquet==='yes'||Number(g.tableGift)>0)},
+    tbd:{pri:2,block:'gold',key:'tbd:goldReturn',title:'💍 金飾尚未決定：回禮暫不計入金額',
+      body:`金飾件數未定，暫不計入回禮金額，待確認後連動。確認三金／四金／五金、祝福金飾、租借或互免後，再決定回禮作法與預算來源即可；禮清單顯示「待定」，不會默默當 0。`,
+      acts:[{l:'知道了',a:'close',pri:1}],
+      ok:()=>g.gold==='tbd'&&!!g.goldReturn},
+    pinDefaults:{pri:2,block:'pin',key:`pinDefaults:${g.pin}:${ps.big}:${ps.small}`,title:'💰 聘金預設金額基準（請確認）',
+      body:`已套用「${{small:'<strong>收小聘</strong>、退大聘',smallOnly:'僅<strong>收小聘</strong>',all:'大小聘全收'}[g.pin]||g.pin}」：大聘 <b>${esc(ps.bTxt)}</b>、小聘 <b>${esc(ps.sTxt)}</b>。範本基準為小聘 16 萬／大聘 36 萬（精簡小聘範本小聘 12 萬，基準不同），只補缺值、不覆蓋已填金額，金額可直接在 ② 聘金共識修改。同時已清空原推薦流程（plan），請重新確認推薦步驟。${esc(MARKET_DISCLAIMER)}。`,
+      acts:[{l:'知道了',a:'close',pri:1}],
+      ok:()=>g.pin!=='none'},
+    'sp-simpleWear':{pri:2,block:'set',key:'sp:simpleWear',title:'🧧 頭尾禮改包紅包',
+      body:`頭尾禮改包同額紅包，免挑尺寸；與「頭尾禮互免」互斥，已自動切換為改包紅包。建議先與長輩確認雙方同額金額再定案。`,
+      acts:[{l:'知道了',a:'close',pri:1}],ok:()=>!!sp.simpleWear},
+    'sp-wearWaived':{pri:2,block:'set',key:'sp:wearWaived',title:'🤝 頭尾禮互免',
+      body:`頭尾禮互免：不買也不包；與「頭尾禮改包紅包」互斥，已自動切換為互免。建議先與長輩確認雙方都同意再定案。`,
+      acts:[{l:'知道了',a:'close',pri:1}],ok:()=>!!sp.wearWaived},
+    'sp-noDowry':{pri:2,block:'pin',key:'sp:noDowry',title:'🏠 省略嫁妝與壓箱',
+      body:`不另備傳統嫁妝與壓箱，預算可留給新人成家。建議先與長輩確認雙方共識再定案，清單與流程已同步省略。`,
+      acts:[{l:'知道了',a:'close',pri:1}],ok:()=>!!sp.noDowry},
+    teaTrad:{pri:2,block:'tea',key:'tea:pin-none-trad',title:'🍵 免聘金＋傳統奉茶：請確認共識',
+      body:`目前免聘金並安排傳統奉茶（新娘敬男方長輩＋壓茶甌）。這是雙方共識的選擇即可；若想讓兩家長輩同等受感謝，也可改為雙向奉茶（新人一起敬雙方父母），或先與長輩確認保留傳統作法。`,
+      acts:[{l:'改雙向奉茶',a:'fix:tea:both',pri:1},{l:'保留傳統奉茶',a:'close'}],
+      ok:()=>g.pin==='none'&&g.tea==='trad'},
+    counts:{pri:2,block:'counts',key:`counts:${countsWarnSig(g)}`,title:'🔢 人數／禮車台數解法',
+      body:`<ul>${countsWarnList(g).map(w=>`<li><b>${esc(w.k)}</b>：${esc(w.t)}</li>`).join('')}</ul>調整 ⑬ 人數與禮車台數後，清單與流程會即時同步。`,
+      acts:[{l:'知道了',a:'close',pri:1}],
+      ok:()=>!!countsWarnSig(g)}
+  };
+  const d=D[id];
+  if(!d||!d.ok()) return null;
+  return Object.assign({id},d);
+}
+function reminderButtonsHtml(block,g){
+  const ids={dayMode:['sameDay'],pin:['iron','pinDefaults','sp-noDowry'],gold:['noPinReturn','bless','tbd'],
+    set:['sp-simpleWear','sp-wearWaived'],tea:['teaTrad'],counts:['counts']}[block]||[];
+  const btns=ids.map(id=>propReminderDef(id,g)).filter(Boolean)
+    .map(d=>`<button type="button" class="info-pill" data-remind="${d.id}" title="${esc(d.title)}">檢視提醒</button>`).join('');
+  return btns?`<span class="rem-btns">${btns}</span>`:'';
+}
+function queueReminder(id,g){
+  const d=propReminderDef(id,g);
+  if(!d) return;
+  g._remindersShown=g._remindersShown||{};
+  if(g._remindersShown[d.key]) return; // 同 case 同條件只自動彈一次
+  if(_remQueue.some(x=>x.key===d.key)||(_remOpen&&_remOpen.key===d.key)) return;
+  _remQueue.push(d);
+  _remQueue.sort((a,b)=>a.pri-b.pri);
+}
+function openNextReminder(){
+  if(_remOpen) return;
+  const g=giftState();
+  while(_remQueue.length){
+    const d=_remQueue.shift();
+    if(g._remindersShown&&g._remindersShown[d.key]) continue;
+    _remOpen=d;
+    g._remindersShown=g._remindersShown||{};
+    g._remindersShown[d.key]=1;
+    save();
+    const m=document.getElementById('remModal'), box=document.getElementById('remBox');
+    if(!m||!box){_remOpen=null;return;}
+    box.className='rem-box pri'+d.pri;
+    document.getElementById('remPri').textContent=d.pri===1?'高優先提醒':'提醒';
+    document.getElementById('remTitle').textContent=d.title;
+    document.getElementById('remBody').innerHTML=d.body;
+    document.getElementById('remActs').innerHTML=d.acts.map(a=>
+      `<button type="button" class="btn sm${a.pri?' pri':''}" data-rem-act="${esc(a.a)}">${a.l}</button>`).join('');
+    m.classList.add('on');
+    const first=document.querySelector('#remActs .btn'); if(first) first.focus();
+    return;
+  }
+}
+function closeReminder(){
+  const m=document.getElementById('remModal');
+  if(m) m.classList.remove('on');
+  _remOpen=null;
+  openNextReminder();
+}
+function openReminderById(id){ // 檢視提醒重開：不受已顯示紀錄限制
+  const d=propReminderDef(id,giftState());
+  if(!d||_remOpen) return;
+  _remQueue.unshift(d);
+  const g=giftState(); g._remindersShown=g._remindersShown||{}; delete g._remindersShown[d.key];
+  openNextReminder();
+}
+function checkPropReminders(g){
+  const cid=curCase().id;
+  if(_remCaseId!==cid||!_remPrev){ // 初次載入／切換 case：只建快照，不自動彈
+    _remCaseId=cid; _remPrev=remSnapshot(g); _remQueue=[]; _pendingPinReminder=null;
+    return;
+  }
+  const p=_remPrev, sp=g.sp||{};
+  const noPinRet=x=>x.pin==='none'&&['3','4','5'].includes(x.gold)&&x.goldReturn;
+  const tbdRet=x=>x.gold==='tbd'&&x.goldReturn;
+  const teaCond=x=>x.pin==='none'&&x.tea==='trad';
+  if(p.pin!=='none'&&g.pin==='none') queueReminder('iron',g);
+  if(!noPinRet(p)&&noPinRet(g)) queueReminder('noPinReturn',g);
+  if(p.gold!=='bless'&&g.gold==='bless'&&p.goldReturn) queueReminder('bless',g);
+  if(p.dayMode!=='sameDay'&&g.dayMode==='sameDay') queueReminder('sameDay',g);
+  if(!tbdRet(p)&&tbdRet(g)) queueReminder('tbd',g);
+  if(_pendingPinReminder&&_pendingPinReminder.val===g.pin) queueReminder('pinDefaults',g);
+  _pendingPinReminder=null;
+  if(!p.simpleWear&&sp.simpleWear) queueReminder('sp-simpleWear',g);
+  if(!p.wearWaived&&sp.wearWaived) queueReminder('sp-wearWaived',g);
+  if(!p.noDowry&&sp.noDowry) queueReminder('sp-noDowry',g);
+  if(!teaCond(p)&&teaCond(g)) queueReminder('teaTrad',g);
+  const sig=countsWarnSig(g);
+  if(sig&&sig!==p.cntSig) queueReminder('counts',g);
+  _remPrev=remSnapshot(g);
+  openNextReminder();
+}
+function scheduleCountsReminder(g,delay){
+  if(_remCntTimer) clearTimeout(_remCntTimer);
+  _remCntTimer=setTimeout(()=>{
+    _remCntTimer=null;
+    if(_remCaseId!==curCase().id) return;
+    if(countsWarnSig(g)) queueReminder('counts',g);
+    if(_remPrev) _remPrev=remSnapshot(g);
+    openNextReminder();
+  },delay===undefined?900:delay);
+}
+document.addEventListener('click',e=>{
+  const rb=e.target.closest('button[data-remind]');
+  if(rb){openReminderById(rb.dataset.remind);return;}
+  const ab=e.target.closest('button[data-rem-act]');
+  if(ab){
+    const act=ab.dataset.remAct;
+    const m=document.getElementById('remModal'); if(m) m.classList.remove('on');
+    _remOpen=null;
+    if(act.startsWith('goto:')){
+      const blk=act.slice(5);
+      const tabBtn=document.querySelector('nav button[data-tab="prop"]'); if(tabBtn) tabBtn.click();
+      const el=document.getElementById('opt-'+blk);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }else if(act.startsWith('fix:')){
+      const [,fk,fv]=act.split(':'), g=giftState();
+      g[fk]=fv;
+      if(fk==='gold'&&fv==='bless') g.goldReturn=false;
+      if(fk==='tea') g._teaTouched=true;
+      if(fk==='pin') applyPinDefaults(g,fv);
+      g.plan='';
+      save();renderGift();renderFlow('eng');renderFlow('wed');
+    }
+    openNextReminder();
+    return;
+  }
+  if(e.target.id==='remModal') closeReminder();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&_remOpen) closeReminder();
+});
 function pill(h,t){
   const c={keep:'keep',back:'back',half:'half',rent:'rent',custom:'custom'}[h]||'';
   const l={keep:'收下',back:'退回',half:'收部分',rent:'儀式用・歸還',custom:'雙方對等'}[h]||'—';
@@ -2805,13 +3020,13 @@ function renderGiftOpts(){
             const noPinGoldTalk='現在金價真高，既然兩家講好免聘金輕鬆辦，咱就以雙方攏無壓力為主！若長輩歡喜照傳統有收有回，實務上常會搭個小聘方便籌備；抑是兩邊金飾一起用租的、或攏免買改換婚戒，兩家攏體面又省心喔！';
             extra+=`<div class="tea-tip" style="border-color:#e8c28a;background:#fffcf7">
               <div style="font-weight:800;color:#9a4400">💡 免聘金下「收金回禮」協調參考（避免預算落差）</div>
-              <details open style="margin-top:6px"><summary style="font-weight:800;color:#9a4400;cursor:pointer">典故與禮俗依據</summary>
-              <div style="background:#FAF7F2;border-left:4px solid #C49A6C;border-radius:6px;padding:7px 10px;margin-top:6px">
+              <details open style="margin-top:6px"><summary style="font-weight:800;color:#5B2C6F;cursor:pointer">典故與禮俗依據</summary>
+              <div style="background:#FFFFFF;color:#5B2C6F;border:1px solid #E5D5C3;border-left:4px solid #7D3C98;border-radius:6px;padding:7px 10px;margin-top:6px">
               <ul>
                 <li><b>古籍典故</b>：《禮記·曲禮》「禮尚往來」：「往而不來，非禮也；來而不往，亦非禮也。」</li>
                 <li><b>台灣實務／近代轉化</b>：回禮件數依協議（常見二至三金或紅包；四金、五金無硬性公式），聘金與禮俗彼此獨立，免聘金提示僅為資金來源提醒、非禁忌或強制。</li>
                 <li><b>台灣實務／近代轉化</b>：「以聘備禮」「男方下聘、女方添妝」是地方習俗與實務安排，不是古籍典故；若雙方希望以聘金支應回禮，可同步<strong>收小聘</strong>備辦嫁妝與回禮金飾，也可維持免聘金另行約定預算來源。</li>
-                <li><b>關於網路常見「三金回二金」說法</b>：Google 搜尋常見「收三金回二金」的說法，通常預設雙方「有收聘金、有辦嫁妝」；現代免聘金若仍直接套用「必須回二金」，容易忽略資金對等前提。婚俗本無單一硬性公式，一切以雙方家長協議為準。</li>
+                <li><b>關於網路常見「三金回二金」說法</b>：網路常見說法「收三金回二金」，通常預設雙方「有收聘金、有辦嫁妝」；現代免聘金若仍直接套用「必須回二金」，容易忽略資金對等前提。婚俗本無單一硬性公式，一切以雙方家長協議為準。</li>
               </ul></div></details>
               <ul>
                 <li><span style="display:inline-block;background:#8B2E2E;color:#fff;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:4px">① 照傳統有收有回（改採<strong>收小聘</strong>支應）</span>同步調整為<strong>收小聘</strong>，以聘金籌備回禮金飾與嫁妝，資金平衡最圓滿。 <button type="button" class="btn ghost sm" data-fix="pin:small" title="同步更新至聘金與清單">改為<strong>收小聘</strong>（同步更新至聘金與清單）</button></li>
@@ -2819,7 +3034,7 @@ function renderGiftOpts(){
                 <li><span style="display:inline-block;background:#2F6F4E;color:#fff;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:4px">③ 雙方互免金飾</span>維持免聘金，只交換婚戒留念，預算留給新人生活。</li>
                 <li><span style="display:inline-block;background:#5C544D;color:#fff;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:4px">④ 單純見面禮不互回</span>維持免聘金，講明為長輩單純祝福、無須回購金飾。</li>
               </ul>
-              <details class="say-fold"><summary>🗣️ 媒人免聘金金飾協調話術（點此展開）</summary>${sayCardHtml(noPinGoldTalk,'媒人現場圓融協調話術','font-size:.9rem')}<div class="say" style="font-size:.9rem"><div class="txt">「我們也有看到網路上寫『三金回二金』，那個說法通常是在有收聘金、互相備禮的前提下成立的。今天女方家已經決定免收聘金、想把流程簡化，如果在沒有聘金的情況下還要照回二金，兩邊其實會不對等。不如我們先不急著今天定案，回去兩家私下討論看是要改為<strong>收小聘</strong>來備禮，還是改當作長輩單純的祝福禮不互回、或直接租借，這樣兩邊都輕鬆又圓滿。」<small>媒人回應 Google「三金回二金」說法的圓融話術</small></div></div></details>
+              <details class="say-fold"><summary>🗣️ 媒人免聘金金飾協調話術（點此展開）</summary>${sayCardHtml(noPinGoldTalk,'媒人現場圓融協調話術','font-size:.9rem')}<div class="say" style="font-size:.9rem"><div class="txt">「我們也有看到網路上寫『三金回二金』，那個說法通常是在有收聘金、互相備禮的前提下成立的。今天女方家已經決定免收聘金、想把流程簡化，如果在沒有聘金的情況下還要照回二金，兩邊其實會不對等。不如我們先不急著今天定案，回去兩家私下討論看是要改為<strong>收小聘</strong>來備禮，還是改當作長輩單純的祝福禮不互回、或直接租借，這樣兩邊都輕鬆又圓滿。」<small>媒人回應網路常見說法「三金回二金」的圓融話術</small></div></div></details>
             </div>`;
           }else{
             const goldFairTalk='既然兩家有收聘金照傳統走，收三金回二金代表雙方長輩互贈祝福的心意都真好！現在金價比較高，咱事前先講好相近的預算範圍或輕量金重互贈，抑是兩邊金飾一起用租的、改實用等值禮，兩家公平又體面喔！';
@@ -2998,7 +3213,7 @@ function renderGiftOpts(){
             :(k==='inviteCard'
               ?`<div class="opt-hd"><b>${o.label}</b><button type="button" class="info-pill ${inviteTipOpen?'on':''}" data-invite-tip="1">📖 典故＆無法送解法 ${inviteTipOpen?'▴':'▾'}</button></div>`
               :`<b>${o.label}</b>`)));
-      return `<div class="opt ${GOPT_CLS[k]||''}">${headHtml}<div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div>${extra}${warnHtml}</div>`;
+      return `<div class="opt ${GOPT_CLS[k]||''}" id="opt-${k}"><div class="opt-hd">${headHtml}${reminderButtonsHtml(k,g)}</div><div class="seg">${o.items.map(([v,l])=>`<button data-gk="${k}" data-gv="${v}" class="${g[k]===v?'on':''}">${l}</button>`).join('')}</div>${extra}${warnHtml}</div>`;
     }).join('');
   const ec=evalCounts(g), tModeCnt=g.tea||(g.pin==='none'?'both':'trad');
   const cntRow=(id,field,lbl,unit,st,quick)=>`<div class="cnt-row">
@@ -3007,8 +3222,8 @@ function renderGiftOpts(){
       <div class="qchips" style="margin-top:0">${quick.map(v=>`<button type="button" data-qcnt="${field}:${v}" class="${st.val===v?'on':''}">${v}${unit}</button>`).join('')}</div>
     </div>
   </div>`;
-  const cntHtml=`<div class="opt oc-cnt">
-    <b>⑬ 🔢 提親人數與禮車台數調查（不吉利即時顯示媒人解決辦法）</b>
+  const cntHtml=`<div class="opt oc-cnt" id="opt-counts">
+    <div class="opt-hd"><b>⑬ 🔢 提親人數與禮車台數調查（不吉利即時顯示媒人解決辦法）</b>${reminderButtonsHtml('counts',g)}</div>
     <div style="font-size:.82rem;color:var(--muted);margin-bottom:4px">填寫訂婚男女方到場人數、奉茶人數與結婚禮車台數，遇單數或 4 等不吉利數字會立刻跳出化解方法，並同步更新準備清單。</div>
     <div class="cnt-grid">
     ${cntRow('engGroomInp','engGroomCnt','🤵 訂婚日・男方到場人數','人',ec.groom,[2,4,6,8,10,12])}
@@ -3021,6 +3236,7 @@ function renderGiftOpts(){
     <div id="cntFeedback">${renderCntFeedbackHtml(ec)}</div>
   </div>`;
   document.getElementById('giftOpts').innerHTML=presetBar+segHtml+cntHtml;
+  checkPropReminders(g); // v6.16 統一彈窗：狀態轉換觸發，同 case 同條件只自動彈一次
 }
 function renderGift(){renderGiftOpts();renderGiftOut();}
 function renderGiftOut(){
@@ -3573,7 +3789,7 @@ document.getElementById('giftOpts').addEventListener('click',e=>{
     g[fld]=v;
     const inp=document.querySelector(`#giftOpts input[data-cnt="${fld}"]`); if(inp) inp.value=v;
     refreshCntUi(g);
-    save();renderGiftOut();renderFlow('eng');renderFlow('wed');return;
+    save();renderGiftOut();renderFlow('eng');renderFlow('wed');scheduleCountsReminder(g,0);return;
   }
   const qb=e.target.closest('button[data-qamt]');
   if(qb){
@@ -3630,7 +3846,7 @@ document.getElementById('giftOpts').addEventListener('input',e=>{
     const fld=e.target.dataset.cnt, v=Math.max(0,Math.min(99,Math.round(Number(e.target.value)||0))), g=giftState();
     g[fld]=v;
     refreshCntUi(g);
-    save();renderGiftOut();renderFlow('eng');renderFlow('wed');return;
+    save();renderGiftOut();renderFlow('eng');renderFlow('wed');scheduleCountsReminder(g);return;
   }
   if(e.target.id==='cakeRetMinInp'||e.target.id==='cakeRetMaxInp'){
     const g=giftState();
