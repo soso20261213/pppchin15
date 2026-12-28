@@ -416,7 +416,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.5</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.6</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -456,6 +456,7 @@
       <button type="button" class="btn ghost sm" id="btnImportDb">📥 匯入存檔</button>
       <input type="file" id="importDbInp" accept=".json,application/json" style="display:none">
     </div>
+    <div id="caseSaveStatus" role="status" style="font-size:.85rem;font-weight:700;color:#2e7d32;margin:2px 0 8px">✏️ 打字就會自動存檔，不用按儲存</div>
     <div class="case-form" id="caseForm">
       <div class="cf-fld full"><label for="cf-caseName">📌 喜事／備案名稱（例：林小明＆陳小美－備案A古禮）</label><input type="text" id="cf-caseName" data-cf="caseName" placeholder="輸入喜事或備案名稱"></div>
       <div class="cf-fld"><label for="cf-groom">🤵 新郎姓名</label><input type="text" id="cf-groom" data-cf="groom" placeholder="例：林小明"></div>
@@ -879,8 +880,17 @@ function save(){
   const c=curCase();
   c.state=S;
   c.updatedAt=new Date().toISOString();
-  localStorage.setItem(DB_KEY,JSON.stringify(DB));
-  localStorage.setItem(KEY,JSON.stringify(S));
+  try{
+    localStorage.setItem(DB_KEY,JSON.stringify(DB));
+    localStorage.setItem(KEY,JSON.stringify(S));
+    const st=document.getElementById('caseSaveStatus');
+    if(st){const d=new Date();st.style.color='#2e7d32';st.textContent='✅ 已自動存檔 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');}
+    return true;
+  }catch(err){
+    const st=document.getElementById('caseSaveStatus');
+    if(st){st.style.color='#b3122b';st.textContent='⚠️ 自動存檔失敗（裝置空間不足），請先匯出全部存檔備份';}
+    return false;
+  }
 }
 function caseDisplayTitle(c){
   const pair=(c.groom||c.bride)?`${c.groom||'新郎'}＆${c.bride||'新娘'}`:'';
@@ -3505,13 +3515,35 @@ const toggleDrawer=(force)=>{
 };
 document.getElementById('btnToggleCase').onclick=()=>toggleDrawer();
 document.getElementById('btnCloseCase').onclick=()=>toggleDrawer(false);
-document.getElementById('caseForm').addEventListener('input',e=>{
-  const f=e.target.dataset.cf; if(!f) return;
-  const c=curCase();
-  c[f]=e.target.value;
-  save();
+/* 打字立刻自動存檔；重畫流程等停筆 0.6 秒再做，避免每打一字就整頁重畫卡住畫面與輸入法 */
+let caseRenderTimer=null, caseComposing=false;
+function flushCaseRender(){
+  if(caseRenderTimer){clearTimeout(caseRenderTimer);caseRenderTimer=null;}
   renderCaseUi(false);
   renderFlow('eng');renderFlow('wed');
+}
+function queueCaseRender(){
+  if(caseRenderTimer) clearTimeout(caseRenderTimer);
+  caseRenderTimer=setTimeout(flushCaseRender,600);
+}
+const caseFormEl=document.getElementById('caseForm');
+caseFormEl.addEventListener('compositionstart',()=>{caseComposing=true;});
+caseFormEl.addEventListener('compositionend',e=>{
+  caseComposing=false;
+  const f=e.target.dataset&&e.target.dataset.cf; if(!f) return;
+  curCase()[f]=e.target.value;
+  save();queueCaseRender();
+});
+caseFormEl.addEventListener('input',e=>{
+  const f=e.target.dataset.cf; if(!f) return;
+  curCase()[f]=e.target.value;
+  save();
+  if(!caseComposing&&!e.isComposing) queueCaseRender();
+});
+caseFormEl.addEventListener('change',e=>{
+  const f=e.target.dataset.cf; if(!f) return;
+  curCase()[f]=e.target.value;
+  save();flushCaseRender();
 });
 document.getElementById('caseList').addEventListener('click',e=>{
   const b=e.target.closest('button[data-switch-case]');
