@@ -416,7 +416,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.9</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.10</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1196,7 +1196,7 @@ function inferStepOrigin(s){
   if(/雙向奉茶/.test(t)) return '古早奉茶是因媒妁之言初見認親；現代男女平等翻轉為「新人一起向雙方父母奉甜茶」，把單向檢視媳婦化為感謝兩家父母養育之恩。';
   if(/奉甜茶|壓茶甌/.test(t)) return '古代男方親友到訂婚才第一次見準新娘，藉奉桂圓甜茶（圓滿甜蜜）相看認親；喝完將雙數見面紅包放入杯中稱「壓茶甌」。';
   if(/婚戒|金飾|戴戒/.test(t)) return '交換婚戒象徵彼此承諾、環環相扣；長輩戴金飾象徵疼惜與富貴底氣（改用租借則保留儀式感與拍照紀念，拍完當場清點歸還）。';
-  if(/祭祖|喜餅退禮|退餅/.test(t)) return '台灣重視慎終追遠，向祖先稟告喜事祈求庇佑；只要有祭拜，保留雙數喜餅退禮（2～6 盒）象徵分享祖先福氣、有來有往不空盒。';
+  if(/祭祖|喜餅退禮|退餅/.test(t)) return '【台灣實務／近代轉化】台灣重視慎終追遠，向祖先稟告喜事祈求庇佑；只要有祭拜，保留雙數喜餅退禮（2～6 盒）象徵分享祖先福氣、有來有往不空盒。';
   if(/長輩祝福|舉杯/.test(t)) return '無祭祖信仰的家庭改請雙方父母輪流致詞祝福，同樣保有尊親敬長、見證良緣的珍貴儀式感。';
   if(/回禮|退禮/.test(t)) return '俗諺「有來有往、親情長久」：退回大聘與部分喜餅象徵不貪財且分享福氣；頭尾禮象徵「有頭有尾、從頭到腳圓滿」，免聘金時亦可簡化互免。';
   if(/換白紗|轉場/.test(t)) return '訂結同天在文定結束後由新娘換穿白紗進入迎娶，象徵從「定盟」正式邁入「迎娶成家」，轉場時記得把退禮喜餅與租借金飾清點交專人收妥。';
@@ -1205,7 +1205,7 @@ function inferStepOrigin(s){
   if(/火爐|瓦片|摸橘子|摸蘋果/.test(t)) return '台語「橘」近「吉」（大吉大利）、「蘋」近「平」（平平安安，非橘子產季常用紅蘋果）；古俗由男童端果，現代男女平等且少子化，由女童、家中晚輩或未婚親友端盤一樣吉祥圓滿。「過火爐」除晦氣越過越旺，「踩瓦片」破除厄運（瓦破人圓），跨過門檻不可踩（門檻代表門面）；現代大樓可依安全省略火爐瓦片。';
   if(/洞房|坐床|拜堂/.test(t)) return '「拜堂」向男方祖先稟告新娘進門；「坐床（坐財庫）」同坐鋪新郎長褲的雙椅／床沿象徵同穿一條褲、夫妻同心，吃甜湯圓象徵團圓甜蜜。';
   if(/下午空檔|類婚紗/.test(t)) return '古俗進洞房坐床吃湯圓約 15～30 分鐘後即可自由休息或外出拍類婚紗，不必整天關在婚房；只需忌穿婚紗直接躺床與外人亂坐新床即可。';
-  if(/訂婚宴|壓桌禮/.test(t)) return '訂婚宴是女方主場的大喜慶，男方於宴末致贈「壓桌禮」紅包補貼男方親友出席桌錢；離席忌說「再見」（避再嫁聯想），改以祝福道別。';
+  if(/訂婚宴|壓桌禮/.test(t)) return '【台灣實務／近代轉化】訂婚宴是女方主場的大喜慶，男方於宴末致贈「壓桌禮」紅包補貼男方親友出席桌錢；離席忌說「再見」（避再嫁聯想），改以祝福道別。';
   if(/晚宴|午宴|喜宴|送客|謝媒/.test(t)) return '喜宴向雙方親友正式宣告結為連理；「謝媒」致贈媒人雙數紅包（古俗另贈豬腳象徵踢走霉運、富足圓滿），感謝媒人促成良緣。';
   if(/聚餐|茶點|大合照|收尾/.test(t)) return '現代簡化版保留「兩家團圓祝福與合影」的核心價值，改以輕鬆茶點或家族聚餐代替繁瑣排場，兩家開心道別最圓滿。';
   return '此步驟源自台灣主流閩南婚俗並融入現代平權精神，媒人可先向雙方說明背景由來，讓長輩安心、新人輕鬆。';
@@ -1524,6 +1524,7 @@ function buildDynamicChecklists(){
   if(tMode==='trad') bEng.push(['tea_trad', `奉茶用甜茶（紅棗、桂圓、糖）與茶杯組（${ec.tea.val} 人喝茶，建議備 ${ec.tea.val+2} 個茶杯）`]);
   else if(tMode==='both') bEng.push(['tea_both', `雙向奉茶用甜茶（桂圓紅棗茶）與茶杯（共 ${ec.tea.val} 位父母長輩，建議多備 2 杯）`]);
   if(hasRing) bEng.push(['ring', '給男方的交換婚戒／對戒（含戒盒）']);
+  if(gold==='tbd'&&g.goldReturn) bEng.push(['gold_tbd','金飾件數未定，暫不計入回禮金額，待確認後連動']);
   if(!isEq&&(hasRing||hasGold||isRent)) bEng.push(['chair', '客廳中央高椅與小矮凳（戴戒指／戴金飾時新娘面朝外坐用）']);
   if(isRent) bEng.push(['rent_keep', '指定專人（伴娘或家人）保管租借金飾盒，拍完照立刻清點件數歸還銀樓']);
   if(!wNone) bEng.push(['worship', '祭祖供品與香燭（向祖先稟告婚事）'+(wOne?`，並備妥 ${retRange}雙數喜餅做「喜餅退禮」（${wSideTxt}）`:'，並預留雙數喜餅與部分香炮燭退回男方祭祖')]);
@@ -2503,9 +2504,12 @@ function getNoPinPrompts(g){
     const range=g.worship==='one'?`${g.cakeRetMin||2}～${g.cakeRetMax||6} 盒`:'2～6 盒';
     out.worship=[{id:'worship',t:`已啟用祭祖稟告：建議保留雙數喜餅退禮（${range}，視雙方協議），拜完後帶回與親友分享福氣。此安排與聘金金額無關，請事前確認盒數與由誰帶回即可。`,ackLbl:'已確認退餅盒數'}];
   }
+  if(g.gold==='tbd'&&g.goldReturn){
+    out.goldTbd=[{id:'goldTbd',t:'金飾件數未定，暫不計入回禮金額，待確認後連動。此為資金來源提醒、非強制共識：確認三金／四金／五金或租借／互免後，再決定回禮作法與預算來源即可。',ackLbl:'已了解待確認後連動'}];
+  }
   if(g.pin!=='none') return out;
   if(['3','4','5'].includes(g.gold)&&g.goldReturn){
-    out.gold=[{id:'gold',t:'目前是「免聘金」並安排金飾回禮，兩者可以並行。建議作法：雙方先約定相近預算或輕量金重；也可改兩邊一起租借，或互免金飾改交換婚戒，依雙方共識選擇即可。',fixes:[{fix:'gold:rent',lbl:'兩邊金飾一起用租的'},{fix:'gold:0',lbl:'兩邊互免金飾改換婚戒'}],ackLbl:'雙方已協調好作法'}];
+    out.gold=[{id:'gold',t:'目前是「免聘金」並安排金飾回禮。此為資金來源提醒、非強制共識，聘金與禮俗彼此獨立：可維持免聘金並約定相近預算或輕量金重；也可評估改為收小聘支應嫁妝與回禮金飾；或兩邊一起租借、互免金飾改交換婚戒、單純見面禮不互回，依雙方共識選擇即可。',fixes:[{fix:'pin:small',lbl:'改為收小聘（同步更新至聘金與清單）'},{fix:'gold:rent',lbl:'兩邊金飾一起用租的'},{fix:'gold:0',lbl:'兩邊互免金飾改換婚戒'}],ackLbl:'雙方已協調好作法'}];
   }
   if(g.set==='6'||g.set==='12'){
     const sn=g.set==='6'?'六禮':'十二禮';
@@ -2628,8 +2632,11 @@ function renderGiftOpts(){
       if(k==='gold'&&g.gold!=='0'&&g.gold!=='rent'){
         const isRet=!!g.goldReturn, isNoPinNow=(g.pin==='none');
         extra+=`<label class="chk-item ${isRet?'on':''}" style="margin-top:8px;padding:7px 10px"><input type="checkbox" data-gold-ret="1" ${isRet?'checked':''}><span><strong>⚖️ 收金飾需要回禮（例如：收三金回二金）</strong><small>若雙方協議收金需回禮請打勾，系統將自動顯示對應說明並同步至籌備清單</small></span></label>`;
-        if(isRet&&isNoPinNow){
-          extra+=`<div style="margin-top:6px;font-size:.84rem;font-weight:700;color:#8D4E00;background:#FFF8E1;border:1px solid #fcd34d;border-radius:8px;padding:7px 10px;line-height:1.55">目前為免聘金狀態。依古禮「禮尚往來」與拿聘備禮原則，若維持收金回禮，建議確認女方是否改為<strong>收小聘</strong>以支應嫁妝與回禮金飾。</div>`;
+        if(isRet&&g.gold==='tbd'){
+          extra+=`<div style="margin-top:6px;font-size:.84rem;font-weight:700;color:#8D4E00;background:#FFF8E1;border:1px solid #fcd34d;border-radius:8px;padding:7px 10px;line-height:1.55">金飾件數未定，暫不計入回禮金額，待確認後連動。</div>`;
+        }
+        if(isRet&&isNoPinNow&&['3','4','5'].includes(g.gold)){
+          extra+=`<div style="margin-top:6px;font-size:.84rem;font-weight:700;color:#8D4E00;background:#FFF8E1;border:1px solid #fcd34d;border-radius:8px;padding:7px 10px;line-height:1.55">目前為免聘金狀態。此為資金來源提醒、非強制共識：若維持收金回禮，請先確認回禮預算來源；可維持免聘金約定相近預算，也可評估改為<strong>收小聘</strong>以支應嫁妝與回禮金飾。</div>`;
         }
         if(isRet){
           if(isNoPinNow){
@@ -2639,8 +2646,9 @@ function renderGiftOpts(){
               <details style="margin-top:6px"><summary style="font-weight:800;color:#9a4400;cursor:pointer">典故與禮俗依據</summary>
               <div style="background:#FAF7F2;border-left:4px solid #C49A6C;border-radius:6px;padding:7px 10px;margin-top:6px">
               <ul>
-                <li>《禮記》「禮尚往來」：「往而不來，非禮也；來而不往，亦非禮也。」傳統金飾回禮（常見如三金回二金，四金、五金則無硬性公式，多回二至三金或以紅包替代）須搭配聘禮與嫁妝往來；免聘金卻單獨回禮有違互惠平衡。</li>
-                <li>「男方下聘、女方添妝」：早期沒有「免聘金卻要女方倒貼回金」的規矩。要照古禮回禮，通常會同步<strong>收小聘</strong>，以聘金備辦嫁妝與回禮金飾。</li>
+                <li><b>古籍典故</b>：《禮記·曲禮》「禮尚往來」：「往而不來，非禮也；來而不往，亦非禮也。」</li>
+                <li><b>台灣實務／近代轉化</b>：回禮件數依協議（常見二至三金或紅包；四金、五金無硬性公式），聘金與禮俗彼此獨立，免聘金提示僅為資金來源提醒、非禁忌或強制。</li>
+                <li><b>台灣實務／近代轉化</b>：「以聘備禮」「男方下聘、女方添妝」是地方習俗與實務安排，不是古籍典故；若雙方希望以聘金支應回禮，可同步<strong>收小聘</strong>備辦嫁妝與回禮金飾，也可維持免聘金另行約定預算來源。</li>
               </ul></div></details>
               <ul>
                 <li><span style="display:inline-block;background:#8B2E2E;color:#fff;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:4px">① 照古禮有收有回（改採<strong>收小聘</strong>支應）</span>同步調整為<strong>收小聘</strong>，以聘金籌備回禮金飾與嫁妝，資金平衡最圓滿。 <button type="button" class="btn ghost sm" data-fix="pin:small" title="同步更新至聘金與清單">改為<strong>收小聘</strong>（同步更新至聘金與清單）</button></li>
@@ -3251,9 +3259,12 @@ function renderGiftOut(){
      ${sayFoldHtml('古早奉茶是因為以前媒妁之言、訂婚才頭一擺見面認親；這馬兩家攏熟似閣講好男女平等，咱改做新人做伙向雙方爸母奉甜茶表感謝，兩邊長輩攏歡喜喔！','媒人說明奉茶典故與平權調整的話術','媒人奉茶溝通話術')}
    </details>`;
 
+  if(g.gold==='tbd'&&g.goldReturn){
+    conflicts.push('<b>金飾件數未定</b>：金飾件數未定，暫不計入回禮金額，待確認後連動。');
+  }
   if(['3','4','5'].includes(g.gold)&&g.goldReturn){
     if(isEq){
-      conflicts.push('<b>免聘金下「收金回禮」協調參考（避免預算落差）</b>：免聘金多採聘嫁兩免、雙方從簡，因現今金價高，同時走實物回金容易讓兩家產生預算壓力。實務建議：① 若照古禮有收有回，常見同步搭配<b>「收小聘」</b>方便回禮與嫁妝籌備；② 或兩邊金飾一起改租借；③ 或雙方互免金飾改交換婚戒，兩家都體面無壓力！');
+      conflicts.push('<b>免聘金下「收金回禮」協調參考（資金來源提醒、非強制共識）</b>：聘金與禮俗彼此獨立。可維持免聘金約定相近預算；或評估改為<strong>收小聘</strong>支應嫁妝與回禮金飾；或兩邊一起租借、互免改換婚戒、單純見面禮不互回，依雙方共識選擇。');
     }else{
       conflicts.push('<b>收聘金／小聘下「金飾互贈公平原則」（已勾選收金回禮）</b>：雙方照古禮有收有回、互贈祝福的心意很好，但現今金價高昂、兩家成本皆不低。建議：① 事前約定相近預算或輕量金重互贈（或改手錶／西裝等實用品替代）；② 或兩邊金飾一起改租借／互免改換婚戒，兩家對等又體面！');
     }
@@ -3654,7 +3665,14 @@ const EXPORT_TEXT_REPLACEMENTS=[
   [/省一次妝髮/g,'可合併妝髮安排'],
   [/不用破費/g,'無須額外負擔']
 ];
-function sanitizeExportText(str,audience){
+function exportGoldReturnAllowed(cd){
+  if(!cd) return true;
+  const gold=cd.gold, hasGold=['3','4','5'].includes(gold);
+  return !!(hasGold&&cd.goldReturn&&gold!=='rent');
+}
+function sanitizeExportText(str,audience,conditions){
+  const cd=conditions||(typeof giftState==='function'?giftState():null);
+  const goldReturnAllowed=exportGoldReturnAllowed(cd);
   let s=String(str==null?'':str);
   for(const [re,rep] of EXPORT_TEXT_REPLACEMENTS){
     s=s.replace(re,rep);
@@ -3677,6 +3695,9 @@ function sanitizeExportText(str,audience){
     if(/互免/.test(s)&&/無金額壓力|不設金額壓力/.test(s)){
       s=s.replace(/，?依心意[^。；）)]*(?:無金額壓力|不設金額壓力)/g,'');
     }
+  }
+  if(!goldReturnAllowed&&!/(免回|不需回|無須回|不互回|暫不計入)/.test(s)){
+    s=s.replace(/[^。；]*?(?:回禮金飾|回禮二金|回禮男方金飾|收金回禮|金飾互贈)[^。；]*?(?:。|；|$)/g,'').trim();
   }
   return s;
 }
@@ -3934,7 +3955,7 @@ function lintExportConfig(cfg){
   const negated=(t)=>/(免|不需|不用|無需|省略|不備|不準備|不祭拜|不奉茶)/.test(t);
   const shouldDropNote=(txt)=>{
     const t=String(txt||'');
-    if((!cd.hasGold||cd.isRent||!cd.goldReturn)&&/(回禮男方金飾|回禮二金|回買男方金|收金回禮|金飾互贈)/.test(t)&&!negated(t)) return true;
+    if(!exportGoldReturnAllowed(cd)&&/(回禮金飾|回禮男方金飾|回禮二金|回買男方金|收金回禮|金飾互贈)/.test(t)&&!negated(t)&&!/暫不計入回禮金額/.test(t)) return true;
     if(cd.pin==='none'&&sp.noDowry&&/(傳統嫁妝|壓箱|大聘退回前)/.test(t)&&!negated(t)) return true;
     if(cd.tea==='none'&&/(奉茶|壓茶甌)/.test(t)&&!negated(t)) return true;
     if(cd.worship==='none'&&/(祭祖|退餅|喜餅退禮)/.test(t)&&!negated(t)) return true;
@@ -3952,7 +3973,7 @@ function lintExportConfig(cfg){
   const cleanBack=filterList(cfg.gift.back);
   const cleanJudges=filterList(cfg.gift.budgetJudges);
   const cleanConflicts=cfg.gift.conflicts.filter(c=>{
-    if((!cd.hasGold||cd.isRent||!cd.goldReturn)&&/收金回禮/.test(c)&&!negated(c)){filteredCount++;return false;}
+    if(!exportGoldReturnAllowed(cd)&&/(回禮金飾|回禮二金|收金回禮)/.test(c)&&!negated(c)&&!/暫不計入回禮金額/.test(c)){filteredCount++;return false;}
     if(cd.pin==='none'&&sp.noDowry&&/嫁妝/.test(c)&&!/聘嫁兩免/.test(c)&&!negated(c)){filteredCount++;return false;}
     if(shouldDropNote(c)){filteredCount++;return false;}
     return true;
