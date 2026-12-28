@@ -273,6 +273,13 @@
   .live-warn b{color:#b3122b}
   .live-warn.acked{background:#edf7ed;border-color:#66bb6a;color:#1b5e20}
   .live-warn.acked b{color:#1b5e20}
+  /* v6.21 提親共識總覽三層顏色：膠囊中性／警告琥珀／系統判斷青藍（紅黃按鈕不變） */
+  .prop-overview .tag-chips span{background:#FFFFFF;border:1px solid #E2D6C8;color:#3B2A20}
+  .prop-overview .ack-warn{background:#FFF4E0;color:#8D4E00;border:1px solid #E8B86D;border-left:4px solid #D97706}
+  .prop-overview .ack-warn b{color:#8D4E00}
+  .prop-overview .sys-judge{background:#F0F7F9;border:1px solid #C5DDE3;border-left:4px solid #1E6B7B}
+  .prop-overview .sys-judge .sys-judge-title{color:#1E6B7B}
+  .prop-overview .sys-judge .sys-judge-amt{color:#8B2E2E}
   .lw-btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
   .lw-btns button{border:1.5px solid #d97706;background:#fff;color:#7c2d12;border-radius:99px;padding:3px 10px;font-size:.79rem;font-weight:800;cursor:pointer}
   .lw-btns button.pri{background:#b3122b;border-color:#b3122b;color:#fff}
@@ -430,7 +437,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.20</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.21</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -3628,14 +3635,14 @@ function renderGiftOut(){
     const unacked=allPrompts.filter(w=>!(g.ack&&g.ack[w.id]));
     const ackNote=isEq
       ?(unacked.length
-        ?`<div class="live-warn" style="margin-top:8px"><b>⚠️ 尚有 ${unacked.length} 項「免聘金回禮／花費提醒」未標記確認</b>：請向上查看橘框提醒，與雙方家長即時確認是否確定保留或改簡化！</div>`
+        ?`<div class="live-warn ack-warn" style="margin-top:8px"><b>⚠️ 尚有 ${unacked.length} 項「免聘金回禮／花費提醒」未標記確認</b>：請向上查看橘框提醒，與雙方家長即時確認是否確定保留或改簡化！</div>`
         :`<div class="live-warn acked" style="margin-top:8px"><b>✅ 免聘金各項回禮與對等條件皆已確認清楚</b>，沒有潛在回禮爭議！</div>`)
       :'';
-    propNextEl.innerHTML=`<div class="card">
+    propNextEl.innerHTML=`<div class="card prop-overview">
       <h3>✨ 提親共識總覽 → 進入訂婚日禮清單與流程</h3>
       <div class="tag-chips">${chipList.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
       ${ackNote}
-      <div class="conflict-box" style="margin-top:8px"><b>系統初步判斷</b>：合計概估約 <b>${fmtWan(estMin)}～${fmtWan(estMax)} 萬元</b>${!noBanquet&&tblAmt?'（已含壓桌禮）':''}；${isSameDay?`推薦走<b>「訂結同天（併入結婚日共 ${sFlow.steps.length} 步）」</b>，省一次禮服與妝髮！`:`推薦進入<b>「訂婚日禮清單」</b>核對細節，並直接套用推薦流程（共 ${cFlow.steps.length} 步）！`}</div>
+      <div class="conflict-box sys-judge" style="margin-top:8px"><b class="sys-judge-title">系統初步判斷：</b>合計概估約 <b class="sys-judge-amt">${fmtWan(estMin)}～${fmtWan(estMax)} 萬元</b>${!noBanquet&&tblAmt?'（已含壓桌禮）':''}；${isSameDay?`推薦走<b>「訂結同天（併入結婚日共 ${sFlow.steps.length} 步）」</b>，省一次禮服與妝髮！`:`推薦進入<b>「訂婚日禮清單」</b>核對細節，並直接套用推薦流程（共 ${cFlow.steps.length} 步）！`}</div>
       <div class="rec-actions">
         <button type="button" class="btn" data-pgo="gift">🎁 下一步：看「訂婚日禮清單與逐項判斷」</button>
         ${isSameDay
