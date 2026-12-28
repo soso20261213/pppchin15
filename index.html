@@ -430,7 +430,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.19</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.20</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1468,6 +1468,7 @@ function bindFlow(k){
         applyPinDefaults(g,val);
       }
       if(key==='banquet'){g.plan='';}
+      if(key==='gold'||key==='pin') forceNoPinReturnReminder(g);
       S.engMode='custom';
       save();renderGift();renderFlow('eng');renderFlow('wed');return;
     }
@@ -2738,7 +2739,11 @@ function renderLiveWarns(list,ack){
    高優先（pri1）：免聘金鐵律／免聘金+回禮資金來源／祝福金飾取消回禮／訂結同天隱藏訂婚宴。
    中優先（pri2）：金飾待定／聘金預設金額／簡化互斥與省略嫁妝／免聘金傳統奉茶／人數禮車解法。
    多個同時觸發時依優先序排隊逐一顯示。初次載入／切換 case 不自動彈（只建立快照）。 */
-let _remPrev=null, _remCaseId=null, _remQueue=[], _remOpen=null, _remCntTimer=null;
+let _remPrev=null, _remCaseId=null, _remQueue=[], _remOpen=null, _remCntTimer=null, _remForce=null;
+function clearReminderKeys(g,prefixes){g._remindersShown=g._remindersShown||{};Object.keys(g._remindersShown).forEach(k=>{if(prefixes.some(x=>k.startsWith(x)))delete g._remindersShown[k];});}
+function forceNoPinReturnReminder(g){ // v6.20 使用者主動切 gold／勾回禮／切免聘金：清舊去重鍵並強制重評（初載／切 case 不經此路徑）
+  if(g.pin==='none'&&['3','4','5'].includes(g.gold)){clearReminderKeys(g,['noPinReturn:']);_remForce='noPinReturn';}
+}
 function countsWarnList(g){return evalCounts(g).warns.filter(w=>w.tone==='warn');}
 function countsWarnSig(g){
   const ws=countsWarnList(g);
@@ -2855,16 +2860,25 @@ function openReminderById(id){ // 檢視提醒重開：不受已顯示紀錄限�
 function checkPropReminders(g){
   const cid=curCase().id;
   if(_remCaseId!==cid||!_remPrev){ // 初次載入／切換 case：只建快照，不自動彈
-    _remCaseId=cid; _remPrev=remSnapshot(g); _remQueue=[]; _pendingPinReminder=null;
+    _remCaseId=cid; _remPrev=remSnapshot(g); _remQueue=[]; _pendingPinReminder=null; _remForce=null;
     return;
   }
   const p=_remPrev, sp=g.sp||{};
-  if(p.gold!==g.gold||p.goldReturn!==!!g.goldReturn){g._remindersShown=g._remindersShown||{};Object.keys(g._remindersShown).forEach(k=>{if(k.startsWith('noPinReturn:')||k.startsWith('tbd:'))delete g._remindersShown[k];});} // v6.18 gold/goldReturn變更重算去重鍵，bless切回三四五金不被舊旗標擋
+  // v6.20 pin/gold/goldReturn 任一變更都重算去重鍵：舊版只清 gold/goldReturn，切聘金進免聘金時
+  // noPinReturn:none:3:1 舊鍵殘留被 queueReminder 擋掉；三金改四金時 noPinRet 前後皆 true 也沒觸發。
+  if(p.pin!==g.pin||p.gold!==g.gold||p.goldReturn!==!!g.goldReturn) clearReminderKeys(g,['noPinReturn:','tbd:']);
+  if(p.pin!=='none'&&g.pin==='none') clearReminderKeys(g,['iron:']);
   const noPinRet=x=>x.pin==='none'&&['3','4','5'].includes(x.gold)&&x.goldReturn;
   const tbdRet=x=>x.gold==='tbd'&&x.goldReturn;
   const teaCond=x=>x.pin==='none'&&x.tea==='trad';
   if(p.pin!=='none'&&g.pin==='none') queueReminder('iron',g);
-  if((!noPinRet(p)&&noPinRet(g))||(p.gold==='bless'&&['3','4','5'].includes(g.gold)&&g.pin==='none')) queueReminder('noPinReturn',g);
+  const goldActive=p.gold!==g.gold&&['3','4','5'].includes(g.gold)&&g.pin==='none'; // 主動切三／四／五金（含 bless 切回、三改四）
+  const retActive=!p.goldReturn&&!!g.goldReturn&&g.pin==='none'&&['3','4','5'].includes(g.gold); // 主動勾回禮
+  const pinActive=p.pin!=='none'&&g.pin==='none'&&noPinRet(g); // 主動切免聘金且已勾回禮
+  if(_remForce==='noPinReturn'||goldActive||retActive||pinActive||(!noPinRet(p)&&noPinRet(g))){
+    clearReminderKeys(g,['noPinReturn:']); queueReminder('noPinReturn',g);
+  }
+  _remForce=null;
   if(p.gold!=='bless'&&g.gold==='bless'&&p.goldReturn) queueReminder('bless',g);
   if(p.dayMode!=='sameDay'&&g.dayMode==='sameDay') queueReminder('sameDay',g);
   if(!tbdRet(p)&&tbdRet(g)) queueReminder('tbd',g);
@@ -2885,8 +2899,7 @@ function scheduleCountsReminder(g,delay){
     _remCntTimer=null;
     if(_remCaseId!==curCase().id) return;
     if(countsWarnSig(g)) queueReminder('counts',g);
-    if(_remPrev) _remPrev=remSnapshot(g);
-    openNextReminder();
+    openNextReminder(); // v6.20 不在此更新 _remPrev，避免計時器快照吞掉 gold/pin 轉換
   },delay===undefined?900:delay);
 }
 document.addEventListener('click',e=>{
@@ -3754,6 +3767,7 @@ document.getElementById('giftOpts').addEventListener('click',e=>{
       g[fk]=fv;
       if(fk==='gold'&&fv==='bless') g.goldReturn=false;
       if(fk==='pin'){applyPinDefaults(g,fv);}
+      if(fk==='gold'||fk==='pin') forceNoPinReturnReminder(g);
     }
     g.plan='';
     save();renderGift();renderFlow('eng');renderFlow('wed');return;
@@ -3823,6 +3837,7 @@ document.getElementById('giftOpts').addEventListener('click',e=>{
       applyPinDefaults(g,b.dataset.gv);
     }
     if(b.dataset.gk==='banquet'){g.plan='';}
+    if(b.dataset.gk==='gold'||b.dataset.gk==='pin') forceNoPinReturnReminder(g);
     save();renderGift();renderFlow('eng');renderFlow('wed');
   }
 });
@@ -3890,6 +3905,7 @@ document.getElementById('giftOpts').addEventListener('change',e=>{
   if(e.target.dataset.goldRet){
     const g=giftState();
     g.goldReturn=e.target.checked;
+    if(g.goldReturn) forceNoPinReturnReminder(g);
     save();renderGift();return;
   }
   const wk=e.target.dataset.wo;
