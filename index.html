@@ -325,7 +325,7 @@
   .case-banner b{color:var(--red)}
   @media (max-width:640px){.case-bar{padding:7px 10px}.case-in select{max-width:none}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px}
-  /* v6.16 prop 統一彈窗提醒 */
+  /* v6.17 全站彈窗精簡（1–2句、按鈕≤2）；v6.16 prop 統一彈窗提醒 */
   #remModal{position:fixed;inset:0;background:rgba(43,27,24,.62);z-index:95;display:none;align-items:center;justify-content:center;padding:16px}
   #remModal.on{display:flex}
   .rem-box{background:#fffdf8;border:2px solid #e6b87a;border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
@@ -430,7 +430,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.16</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.17</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1154,7 +1154,7 @@ function openImgModal(k){
   const p=CUSTOM_PICS[k]; if(!p) return;
   document.getElementById('imgModalImg').src=p.src;
   document.getElementById('imgModalImg').alt=p.t;
-  document.getElementById('imgModalCap').innerHTML=`<b>${esc(p.t.replace('（點圖放大）',''))}</b><br>${esc(p.d)}`;
+  document.getElementById('imgModalCap').innerHTML=`<b>${esc(p.t.replace('（點圖放大）',''))}</b>`; // v6.17 彈窗精簡：說明留在圖卡下方，彈窗只留標題
   document.getElementById('imgModal').classList.add('on');
 }
 document.getElementById('imgModalClose').onclick=()=>document.getElementById('imgModal').classList.remove('on');
@@ -2728,7 +2728,11 @@ function renderLiveWarns(list,ack){
   }).join('');
 }
 
-/* ================= v6.16 prop 統一彈窗提醒 =================
+/* ================= v6.17 全站彈窗精簡準則 =================
+   標題1行短標；正文1–2句約40–70字（動作結果＋關鍵數字）；按鈕最多2顆（主動作＋知道了／稍後再看）；
+   禁欄位／程式名稱、禁長免責括號（放區塊小字或頁尾）、禁多版本金額基準對照；Esc／遮罩關閉。
+   列印中心為作業面板、圖片彈窗只留標題，不受正文字數限。
+   ================= v6.16 prop 統一彈窗提醒 =================
    規則：同 case、同條件（key）只自動彈一次（紀錄存 gift._remindersShown，隨存檔保存）；
    對應區塊旁提供 [檢視提醒] 可隨時重開（重開不受已顯示紀錄限制）。
    高優先（pri1）：免聘金鐵律／免聘金+回禮資金來源／祝福金飾取消回禮／訂結同天隱藏訂婚宴。
@@ -2750,45 +2754,45 @@ function propReminderDef(id,g){
   const sp=g.sp||{}, ps=pinStats(g);
   const goldLbl={'3':'三金','4':'四金','5':'五金'}[g.gold]||'金飾';
   const D={
-    iron:{pri:1,block:'pin',key:'iron:pin-none',title:'⚠️ 提親鐵律：免聘金時，現場不當場喊回禮件數',
-      body:`許多長輩或男方會參考網路常見說法表示「現在都是三金回二金」，但網路懶人包多半省略了關鍵前提——「三金回二金」是建立在有收聘金與嫁妝往來的傳統架構上。若女方表明免聘金、只希望出嫁有婆家金飾祝福，媒人切忌當場套公式喊「回二金」，應先記下心意，留到會後私下確認預算與方案（改採<strong>收小聘</strong>支應／單純祝福不互回／租借／互免），避免現場僵局演變成家人爭執、甚至取消儀式。`,
+    iron:{pri:1,block:'pin',key:'iron:pin-none',title:'⚠️ 提親鐵律：不當場喊回禮',
+      body:`免聘金時，現場先記下金飾心意，不當場喊回禮件數。會後私下確認改採<strong>收小聘</strong>、祝福不互回、租借或互免。`,
       acts:[{l:'跳轉 ③ 金飾共識',a:'goto:gold',pri:1},{l:'知道了',a:'close'}],
       ok:()=>g.pin==='none'},
-    noPinReturn:{pri:1,block:'gold',key:`noPinReturn:${g.gold}`,title:'⚖️ 回禮資金來源提醒（免聘金＋收金回禮）',
-      body:`目前為免聘金，並勾選「收${goldLbl}需要回禮」。此為資金來源提醒、非強制共識：無聘金緩衝時，回禮金飾支出會全數落在女方，建議先確認預算來源再定案。可維持免聘金約定相近預算或輕量金重；也可改為<strong>收小聘</strong>支應嫁妝與回禮金飾；或兩邊一起租借、互免金飾改交換婚戒。`,
-      acts:[{l:'改為<strong>收小聘</strong>（同步更新至聘金與清單）',a:'fix:pin:small',pri:1},{l:'改租借金飾',a:'fix:gold:rent'},{l:'雙方互免金飾',a:'fix:gold:0'},{l:'稍後再決定',a:'close'}],
+    noPinReturn:{pri:1,block:'gold',key:`noPinReturn:${g.gold}`,title:'⚖️ 回禮資金來源提醒',
+      body:`免聘金又收${goldLbl}回禮，支出全由女方負擔。請先確認預算，或改為<strong>收小聘</strong>支應；租借、互免可在③調整。`,
+      acts:[{l:'改為<strong>收小聘</strong>',a:'fix:pin:small',pri:1},{l:'稍後再看',a:'close'}],
       ok:()=>g.pin==='none'&&['3','4','5'].includes(g.gold)&&!!g.goldReturn},
-    bless:{pri:1,block:'gold',key:'bless:cancel-return',title:'🎁 祝福金飾（免回禮）：已自動取消回禮',
-      body:`已改為「祝福金飾（免回禮）」：長輩單純贈禮表達祝福，不限件數、不列入傳統回禮計算。原先勾選的「收金飾需要回禮」已自動取消並隱藏，禮清單與流程不計入回禮待辦，也不觸發免聘金警告。`,
+    bless:{pri:1,block:'gold',key:'bless:cancel-return',title:'🎁 祝福金飾已設定',
+      body:`已改為祝福金飾（免回禮），回禮勾選已自動取消。禮清單不計入回禮待辦，也不觸發免聘金警告。`,
       acts:[{l:'知道了',a:'close',pri:1}],
       ok:()=>g.gold==='bless'},
-    sameDay:{pri:1,block:'dayMode',key:`sameDay:${g.banquet}:${Number(g.tableGift)||0}`,title:'📅 訂結同天：訂婚宴隱藏、壓桌禮不計入',
-      body:`已切換為訂結同天（合請喜宴）：第 ⑨ 題訂婚宴自動隱藏，原訂婚宴設定${g.banquet==='yes'?'（有訂婚宴）':''}與壓桌禮${Number(g.tableGift)?` ${fmtShort(g.tableGift)}`:''}不計入同天試算、清單與匯出，但原值保留不刪除；切回分開辦即可恢復。同天／簡化項目建議先與雙方長輩口頭確認。`,
+    sameDay:{pri:1,block:'dayMode',key:`sameDay:${g.banquet}:${Number(g.tableGift)||0}`,title:'📅 訂結同天已切換',
+      body:`訂婚宴已隱藏，壓桌禮${Number(g.tableGift)?` ${fmtShort(g.tableGift)}`:''}不計入同天試算，原值保留。切回分開辦即可恢復，請先與長輩確認。`,
       acts:[{l:'知道了',a:'close',pri:1}],
       ok:()=>g.dayMode==='sameDay'&&(g.banquet==='yes'||Number(g.tableGift)>0)},
-    tbd:{pri:2,block:'gold',key:'tbd:goldReturn',title:'💍 金飾尚未決定：回禮暫不計入金額',
-      body:`金飾件數未定，暫不計入回禮金額，待確認後連動。確認三金／四金／五金、祝福金飾、租借或互免後，再決定回禮作法與預算來源即可；禮清單顯示「待定」，不會默默當 0。`,
+    tbd:{pri:2,block:'gold',key:'tbd:goldReturn',title:'💍 金飾尚未決定',
+      body:`金飾件數未定，回禮暫不計入金額，禮清單顯示「待定」。確認件數後，再決定回禮與預算來源。`,
       acts:[{l:'知道了',a:'close',pri:1}],
       ok:()=>g.gold==='tbd'&&!!g.goldReturn},
-    pinDefaults:{pri:2,block:'pin',key:`pinDefaults:${g.pin}:${ps.big}:${ps.small}`,title:'💰 聘金預設金額基準（請確認）',
-      body:`已套用「${{small:'<strong>收小聘</strong>、退大聘',smallOnly:'僅<strong>收小聘</strong>',all:'大小聘全收'}[g.pin]||g.pin}」：大聘 <b>${esc(ps.bTxt)}</b>、小聘 <b>${esc(ps.sTxt)}</b>。範本基準為小聘 16 萬／大聘 36 萬（精簡小聘範本小聘 12 萬，基準不同），只補缺值、不覆蓋已填金額，金額可直接在 ② 聘金共識修改。同時已清空原推薦流程（plan），請重新確認推薦步驟。${esc(MARKET_DISCLAIMER)}。`,
+    pinDefaults:{pri:2,block:'pin',key:`pinDefaults:${g.pin}:${ps.big}:${ps.small}`,title:'💰 聘金預設已更新',
+      body:`已套用${{small:'<strong>收小聘</strong>、退大聘',smallOnly:'僅<strong>收小聘</strong>',all:'大小聘全收'}[g.pin]||''}：大聘 <b>${esc(ps.bTxt)}</b>、小聘 <b>${esc(ps.sTxt)}</b>，可在②修改。推薦流程已清空，請重新確認。`,
       acts:[{l:'知道了',a:'close',pri:1}],
       ok:()=>g.pin!=='none'},
     'sp-simpleWear':{pri:2,block:'set',key:'sp:simpleWear',title:'🧧 頭尾禮改包紅包',
-      body:`頭尾禮改包同額紅包，免挑尺寸；與「頭尾禮互免」互斥，已自動切換為改包紅包。建議先與長輩確認雙方同額金額再定案。`,
+      body:`頭尾禮已改包同額紅包，免挑尺寸，與「互免」互斥已自動切換。請先與長輩確認雙方金額再定案。`,
       acts:[{l:'知道了',a:'close',pri:1}],ok:()=>!!sp.simpleWear},
     'sp-wearWaived':{pri:2,block:'set',key:'sp:wearWaived',title:'🤝 頭尾禮互免',
-      body:`頭尾禮互免：不買也不包；與「頭尾禮改包紅包」互斥，已自動切換為互免。建議先與長輩確認雙方都同意再定案。`,
+      body:`頭尾禮已改互免，不買也不包，與「改包紅包」互斥已自動切換。請先與長輩確認雙方都同意再定案。`,
       acts:[{l:'知道了',a:'close',pri:1}],ok:()=>!!sp.wearWaived},
     'sp-noDowry':{pri:2,block:'pin',key:'sp:noDowry',title:'🏠 省略嫁妝與壓箱',
-      body:`不另備傳統嫁妝與壓箱，預算可留給新人成家。建議先與長輩確認雙方共識再定案，清單與流程已同步省略。`,
+      body:`已省略嫁妝與壓箱，清單與流程同步更新，預算留給新人成家。請先與長輩確認雙方共識再定案。`,
       acts:[{l:'知道了',a:'close',pri:1}],ok:()=>!!sp.noDowry},
-    teaTrad:{pri:2,block:'tea',key:'tea:pin-none-trad',title:'🍵 免聘金＋傳統奉茶：請確認共識',
-      body:`目前免聘金並安排傳統奉茶（新娘敬男方長輩＋壓茶甌）。這是雙方共識的選擇即可；若想讓兩家長輩同等受感謝，也可改為雙向奉茶（新人一起敬雙方父母），或先與長輩確認保留傳統作法。`,
+    teaTrad:{pri:2,block:'tea',key:'tea:pin-none-trad',title:'🍵 奉茶方式請確認',
+      body:`免聘金加傳統奉茶，請先確認雙方共識。可改雙向奉茶，讓兩家長輩同等受感謝，或保留傳統作法。`,
       acts:[{l:'改雙向奉茶',a:'fix:tea:both',pri:1},{l:'保留傳統奉茶',a:'close'}],
       ok:()=>g.pin==='none'&&g.tea==='trad'},
     counts:{pri:2,block:'counts',key:`counts:${countsWarnSig(g)}`,title:'🔢 人數／禮車台數解法',
-      body:`<ul>${countsWarnList(g).map(w=>`<li><b>${esc(w.k)}</b>：${esc(w.t)}</li>`).join('')}</ul>調整 ⑬ 人數與禮車台數後，清單與流程會即時同步。`,
+      body:`有 ${countsWarnList(g).length} 項人數／禮車提醒，解法已列在⑬該區。調整人數或台數後，清單與流程即時同步。`,
       acts:[{l:'知道了',a:'close',pri:1}],
       ok:()=>!!countsWarnSig(g)}
   };
@@ -2912,7 +2916,10 @@ document.addEventListener('click',e=>{
   if(e.target.id==='remModal') closeReminder();
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&_remOpen) closeReminder();
+  if(e.key!=='Escape') return;
+  if(_remOpen){closeReminder();return;}
+  const im=document.getElementById('imgModal'); if(im&&im.classList.contains('on')){im.classList.remove('on');return;}
+  const pm=document.getElementById('printModal'); if(pm&&pm.classList.contains('on')) closePrintModal();
 });
 function pill(h,t){
   const c={keep:'keep',back:'back',half:'half',rent:'rent',custom:'custom'}[h]||'';
@@ -4005,7 +4012,7 @@ document.getElementById('btnDelCase').onclick=()=>{
 };
 document.getElementById('btnExportDb').onclick=()=>{
   save();
-  if(!confirm('匯出前個資檢查（全部存檔 JSON）：檔案含所有喜事的姓名、電話、地址與備忘，請確認保存／傳送對象適合收到這些資料。確定匯出？')) return;
+  if(!confirm('檔案含全部喜事的姓名、電話與地址。請確認收件人適合收到，確定匯出？')) return;
   const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
   const a=document.createElement('a');
   const d=new Date();
@@ -4029,7 +4036,7 @@ document.getElementById('importDbInp').onchange=e=>{
       S=curCase().state;
       save();renderAll();renderCaseUi(true);
       alert(`已成功匯入 ${DB.cases.length} 組喜事存檔！`);
-    }catch(err){alert('匯入失敗：檔案不是有效的媒人喜事資料庫 JSON。');}
+    }catch(err){alert('匯入失敗：請選正確的喜事備份檔。');}
     e.target.value='';
   };
   rd.readAsText(file);
@@ -4081,7 +4088,7 @@ function confirmExportPrivacy(cfg,label){
   if(c.groomPhone||c.bridePhone) parts.push('電話');
   if(c.groomAddr||c.brideAddr||c.venueAddr) parts.push('地址');
   if(!parts.length) return true;
-  return confirm(`匯出前個資檢查（${label||'匯出'}）：本份含${parts.join('、')}。請確認姓名、電話、地址欄位正確，且收件人適合收到這些資料；不需要的欄位請先回喜事資料刪除或遮蔽。確定繼續匯出？`);
+  return confirm(`本份含${parts.join('、')}。請確認收件人適合收到這些資料，確定匯出？`);
 }
 function sanitizeExportText(str,audience,conditions){
   const cd=conditions||(typeof giftState==='function'?giftState():null);
@@ -4888,7 +4895,7 @@ document.getElementById('btnExportHtml').onclick=()=>{
   const cfg=buildExportConfig();
   const lint=lintExportConfig(cfg);
   if(lint.errors.length){
-    alert('匯出一致性檢查未通過，請先補齊以下必填項目再匯出：\n• '+lint.errors.join('\n• '));
+    alert('尚缺必填項目，補齊後再匯出：\n• '+lint.errors.join('\n• '));
     return;
   }
   if(!confirmExportPrivacy(cfg,'匯出整份 HTML')) return;
@@ -4909,7 +4916,7 @@ document.getElementById('btnDoPrint').onclick=()=>{
   const cfg=buildExportConfig();
   const lint=lintExportConfig(cfg);
   if(lint.errors.length){
-    alert('匯出一致性檢查未通過，請先補齊以下必填項目再列印：\n• '+lint.errors.join('\n• '));
+    alert('尚缺必填項目，補齊後再列印：\n• '+lint.errors.join('\n• '));
     return;
   }
   if(!confirmExportPrivacy(cfg,'列印／存 PDF')) return;
