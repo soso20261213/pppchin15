@@ -416,7 +416,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.8</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.9</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -2629,24 +2629,24 @@ function renderGiftOpts(){
         const isRet=!!g.goldReturn, isNoPinNow=(g.pin==='none');
         extra+=`<label class="chk-item ${isRet?'on':''}" style="margin-top:8px;padding:7px 10px"><input type="checkbox" data-gold-ret="1" ${isRet?'checked':''}><span><strong>⚖️ 收金飾需要回禮（例如：收三金回二金）</strong><small>若雙方協議收金需回禮請打勾，系統將自動顯示對應說明並同步至籌備清單</small></span></label>`;
         if(isRet&&isNoPinNow){
-          extra+=`<div style="margin-top:6px;font-size:.84rem;font-weight:700;color:#b45309;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:7px 10px;line-height:1.55">系統偵測目前為免聘金狀態。依《禮記》『禮尚往來』與拿聘備禮邏輯，若維持收金回禮，建議確認女方是否改為收小聘以支應嫁妝與二金。</div>`;
+          extra+=`<div style="margin-top:6px;font-size:.84rem;font-weight:700;color:#8D4E00;background:#FFF8E1;border:1px solid #fcd34d;border-radius:8px;padding:7px 10px;line-height:1.55">目前為免聘金狀態。依古禮「禮尚往來」與拿聘備禮原則，若維持收金回禮，建議確認女方是否改為<strong>收小聘</strong>以支應嫁妝與回禮金飾。</div>`;
         }
         if(isRet){
           if(isNoPinNow){
             const noPinGoldTalk='現在金價真高，既然兩家講好免聘金輕鬆辦，咱就以雙方攏無壓力為主！若長輩歡喜照古禮有收有回，實務上常會搭個小聘方便籌備；抑是兩邊金飾一起用租的、或攏免買改換婚戒，兩家攏體面又省心喔！';
             extra+=`<div class="tea-tip" style="border-color:#e8c28a;background:#fffcf7">
               <div style="font-weight:800;color:#9a4400">💡 免聘金下「收金回禮」協調參考（避免預算落差）</div>
-              <details open style="margin-top:6px"><summary style="font-weight:800;color:#9a4400;cursor:pointer">典故與禮俗依據（點此展開／預設顯示）</summary>
+              <details style="margin-top:6px"><summary style="font-weight:800;color:#9a4400;cursor:pointer">典故與禮俗依據</summary>
+              <div style="background:#FAF7F2;border-left:4px solid #C49A6C;border-radius:6px;padding:7px 10px;margin-top:6px">
               <ul>
-                <li>《禮記·曲禮》「禮尚往來」：原意為「往而不來，非禮也；來而不往，亦非禮也。」古禮「送三金、回二金」之所以成立，前提是兩家有完整的「聘禮與嫁妝」往來；在傳統裡，男方下聘（大聘、小聘）本質上是給女方籌備嫁妝與回禮金飾（二金）的資金支持，因此「有收有回」才是完整禮數。若免聘金卻單獨要求回二金，反而失去原本「互敬互惠、資源平衡」的本意。</li>
-                <li>「男方下聘、女方添妝（拿聘備禮）」：早期農業社會沒有「免聘金卻要女方倒貼回金」的規矩。通常免收聘金代表「聘嫁兩免、一切從簡」；反之，若希望照古禮走「送三金、回二金」，實務與古禮上都是同步「收小聘」，讓女方得以順理成章用聘金添購嫁妝與二金，這才是古禮讓兩家都有面子、也不傷荷包的智慧。</li>
-              </ul></details>
+                <li>《禮記》「禮尚往來」：「往而不來，非禮也；來而不往，亦非禮也。」傳統金飾回禮（常見如三金回二金，四金、五金則無硬性公式，多回二至三金或以紅包替代）須搭配聘禮與嫁妝往來；免聘金卻單獨回禮有違互惠平衡。</li>
+                <li>「男方下聘、女方添妝」：早期沒有「免聘金卻要女方倒貼回金」的規矩。要照古禮回禮，通常會同步<strong>收小聘</strong>，以聘金備辦嫁妝與回禮金飾。</li>
+              </ul></div></details>
               <ul>
-                <li><b>實務與古禮提醒</b>：古禮講究《禮記》所說的「禮尚往來」，傳統「送三金、回二金」能成立，前提是兩家本有「聘禮與嫁妝」的雙向往來——男方所下之聘，原意就是讓女方統籌籌備嫁妝與回禮金飾（二金）。若原定「免聘金」，卻單獨要求「收三金回二金」，反而失去了古禮互惠平衡的本意，回禮支出也會全數落在女方身上。因此在實務上，女方常會因此評估改收聘禮（如小聘），以聘金支應嫁妝與回禮。</li>
-                <li><b>① 照古禮有收有回（改採收小聘支應）</b>：若雙方長輩都希望完整遵循「送三金、回二金」的禮數，最符合古禮的做法是同步調整為「收小聘」，讓女方能循古禮「以聘備禮」準備二金與些許嫁妝，兩家資金進出平衡、儀式也最圓滿。 <button type="button" class="btn ghost sm" data-fix="pin:small" title="同步更新至聘金與清單">改為收小聘（同步更新至聘金與清單）</button></li>
-                <li><b>② 兩邊一起改「租借」</b>：維持免聘金，新娘三金與新郎金飾一同向銀樓租借，儀式完清點歸還，既有互戴拍照的氣派畫面，兩家都能省下大筆現金。</li>
-                <li><b>③ 雙方互免金飾（只交換婚戒）</b>：維持免聘金與現代「聘嫁兩免」精神，兩邊都不另買金飾，改以交換婚戒留念，把預算留給新人生活。</li>
-                <li><b>④ 單純見面禮不互回</b>：維持免聘金，長輩若只想準備金飾表達祝福心意，事前講明為單純贈禮、無須回購二金，雙方都輕鬆沒壓力。</li>
+                <li><span style="display:inline-block;background:#8B2E2E;color:#fff;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:4px">① 照古禮有收有回（改採<strong>收小聘</strong>支應）</span>同步調整為<strong>收小聘</strong>，以聘金籌備回禮金飾與嫁妝，資金平衡最圓滿。 <button type="button" class="btn ghost sm" data-fix="pin:small" title="同步更新至聘金與清單">改為<strong>收小聘</strong>（同步更新至聘金與清單）</button></li>
+                <li><span style="display:inline-block;background:#1E6B7B;color:#fff;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:4px">② 兩邊一起改「租借」</span>維持免聘金，雙方金飾一同租借，省下大筆現金。</li>
+                <li><span style="display:inline-block;background:#2F6F4E;color:#fff;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:4px">③ 雙方互免金飾</span>維持免聘金，只交換婚戒留念，預算留給新人生活。</li>
+                <li><span style="display:inline-block;background:#5C544D;color:#fff;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:4px">④ 單純見面禮不互回</span>維持免聘金，講明為長輩單純祝福、無須回購金飾。</li>
               </ul>
               ${sayFoldHtml(noPinGoldTalk,'媒人現場圓融協調話術','媒人免聘金金飾協調話術','font-size:.9rem')}
             </div>`;
