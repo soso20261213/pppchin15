@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>媒人模擬工作｜提親・訂婚日・結婚日</title>
-<link rel="manifest" href="manifest.webmanifest?v=2">
-<link rel="icon" href="icon-192-v2.png" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
+<title>明媒正娶｜提親・訂婚日・結婚日</title>
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<link rel="icon" href="icon-192-v3.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon-v3.svg">
 <meta name="theme-color" content="#b3122b">
 <style>
   :root{
@@ -416,7 +416,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>媒人<span>模擬工作</span><span class="ver">v6.4</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.5</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1372,7 +1372,7 @@ function closeSim(){
 function quizCount(k){return getFlow(k).steps.filter(s=>s.q).length;}
 function drawSim(){
   const F=getFlow(sim.k), n=F.steps.length, body=document.getElementById('simBody');
-  document.getElementById('simTitle').textContent=`${F.icon} ${F.name} 媒人模擬`;
+  document.getElementById('simTitle').textContent=`${F.icon} 明媒正娶｜${F.name}`;
   document.getElementById('simScore').textContent=`⭐ ${sim.score} / ${quizCount(sim.k)}`;
   document.getElementById('simProg').style.width=(Math.min(sim.i,n)/n*100)+'%';
   const prev=document.getElementById('simPrev'), next=document.getElementById('simNext');

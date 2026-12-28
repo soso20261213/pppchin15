@@ -1,14 +1,29 @@
 {
-  "name": "媒人模擬工作",
-  "short_name": "媒人模擬",
+  "name": "明媒正娶",
+  "short_name": "明媒正娶",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fff8ef",
   "theme_color": "#b3122b",
   "icons": [
-    { "src": "icon-192-v2.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192-v3.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-v3.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-v3.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
   ]
 }
