@@ -444,7 +444,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.38</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.39</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -549,6 +549,12 @@
     <div class="card" data-role="groom"><h3 id="h-cl-groom-wed">🤵 結婚日 男方要準備的東西</h3><div class="cl" id="cl-groom-wed"></div></div>
     <div class="card" data-role="bride"><h3 id="h-cl-bride-wed">👰 結婚日 女方要準備的東西</h3><div class="cl" id="cl-bride-wed"></div></div>
     <div class="card" data-role="mm"><h3 id="h-cl-ask">📞 事前要跟雙方確認</h3><div class="cl" id="cl-ask"></div></div>
+    <div class="card" data-role="mm"><h3 id="h-cl-team">🎬 專業團隊與檔期窗口</h3><div class="cl" id="cl-team"></div></div>
+    <div class="card" data-role="mm"><h3 id="h-cl-guest">💌 賓客、喜帖與喜餅管理</h3><div class="cl" id="cl-guest"></div></div>
+    <div class="card" data-role="mm"><h3 id="h-cl-banquet">🍽️ 宴客與收禮台作業</h3><div class="cl" id="cl-banquet"></div></div>
+    <div class="card" data-role="mm"><h3 id="h-cl-register">📝 登記結婚與文件</h3><div class="cl" id="cl-register"></div></div>
+    <div class="card" data-role="bride"><h3 id="h-cl-bag">👜 新人隨身包與換裝檢核</h3><div class="cl" id="cl-bag"></div></div>
+    <div class="card" data-role="mm"><h3 id="h-cl-after">🧾 婚後對帳與結案</h3><div class="cl" id="cl-after"></div></div>
     <div class="card" data-role="mm"><h3>🧧 媒人禮（謝媒）給幾次與行情參考</h3>
       <ul>
         <li><b>訂結分開辦（通常給 2 次）</b>：訂婚當天答謝訂婚辛勞、結婚當天完工正式謝媒，男女方各給一次；也可事前講好訂婚先贈喜餅或小紅包，<b>正式大包謝媒留結婚喜宴結束一次給</b>。若媒人只出席其中一天，則給出席那天 1 次即可。</li>
@@ -1002,7 +1008,13 @@ const CHECKLISTS = {
     '紅包（事前貼標籤分裝）：伴娘紅包（每人 1,200～3,600 元）、女方花童紅包（每人 600～1,200 元）、好命婆紅包、幫忙親友紅包、媒人禮',
     '壓箱行李（通常 2 只行李箱，內放新娘衣物與吉利小物）'
   ],
-  'cl-ask':['訂婚／結婚吉時（含出發、抵達、進門時間）','聘金收多少、退多少，大小聘如何處理','六禮／十二禮要準備哪些','禮車車隊數量（若遇單數或 4 台，哪幾台不結彩當工作車）與座位安排','伴郎、伴娘與花童人數，以及各份紅包由男方、女方或新人統一準備','女方回禮（頭尾）內容','是否有闖關、潑水、丟扇、過火爐踩瓦片等儀式','好命婆、端橘子／蘋果的長輩或孩童（男女童皆可）是誰','喜宴桌次、午宴或晚宴（晚宴空檔安排）、媒人座位與是否上台致詞']
+  'cl-ask':['訂婚／結婚吉時（含出發、抵達、進門時間）','聘金收多少、退多少，大小聘如何處理','六禮／十二禮要準備哪些','禮車車隊數量（若遇單數或 4 台，哪幾台不結彩當工作車）與座位安排','伴郎、伴娘與花童人數，以及各份紅包由男方、女方或新人統一準備','女方回禮（頭尾）內容','是否有闖關、潑水、丟扇、過火爐踩瓦片等儀式','好命婆、端橘子／蘋果的長輩或孩童（男女童皆可）是誰','喜宴桌次、午宴或晚宴（晚宴空檔安排）、媒人座位與是否上台致詞'],
+  'cl-team':['新秘：報到時間、聯絡電話、尾款金額、餐盒／飲水安排', '婚攝／錄影：報到時間、聯絡電話、尾款金額、餐盒／飲水安排', '主持人：報到時間、聯絡電話、尾款金額、流程表確認', '音控／婚企：報到時間、聯絡電話、尾款金額、音樂清單確認', '場佈：進場時間、聯絡電話、尾款金額、撤場時間確認', '各團隊紅包與紅包速查對照（金額、由誰給）'],
+  'cl-guest':['喜帖寄送名單與回收追蹤（已寄／已回覆出席）', '素食／過敏／兒童椅統計回報餐廳', '喜餅發放方式確認：現場領／宅配／分批取餅', '喜餅備份盒數確認（多備 2～6 盒）', '賓客桌次表與座位牌核對'],
+  'cl-banquet':['禮金簿與簽名筆（多備一支）', '收禮人員分工（收禮、記帳、保管三人）', '找零備用金（百元鈔與零錢）', '主桌／敬酒動線確認', '送客喜糖與謝卡盤點'],
+  'cl-register':['結婚書約（雙方與證人簽名）', '雙方身分證與戶口名簿', '證人兩位簽名確認', '戶政預約時段確認', '換證檢核：新身分證照片、規費'],
+  'cl-bag':['隨身急難包：NuBra／胸貼／膠帶、防滑鞋', 'ok蹦、胃藥、吸管杯、濕紙巾', '換裝禮服與鞋子核對', '飾品歸還核對（租借金飾、頭飾清點）', '手機充電線與行動電源'],
+  'cl-after':['禮金雙人覆核（禮金簿與現金核對）', '廠商尾款結清（新秘、婚攝、場佈等）', '退餅／回禮實際核銷', '發票／收據留存', '感謝訊息傳送（長輩、團隊、幫忙親友）']
 };
 
 /* ================= 多組喜事／雙備案資料庫與狀態 ================= */
@@ -1955,7 +1967,7 @@ function buildDynamicChecklists(){
   ];
 
   return {
-    lists:{'cl-eng':eng,'cl-wed':wed,'cl-groom-eng':gEng,'cl-bride-eng':bEng,'cl-groom-wed':gWed,'cl-bride-wed':bWed,'cl-ask':ask},
+    lists:Object.assign({'cl-eng':eng,'cl-wed':wed,'cl-groom-eng':gEng,'cl-bride-eng':bEng,'cl-groom-wed':gWed,'cl-bride-wed':bWed,'cl-ask':ask},Object.fromEntries(['cl-team','cl-guest','cl-banquet','cl-register','cl-bag','cl-after'].filter(id=>id!=='cl-banquet'||(g.wedMeal&&g.wedMeal!=='none')).map(id=>[id,CHECKLISTS[id].map((t,i)=>['x'+i,t])]))),
     skipped, chips, isSameDay
   };
 }
