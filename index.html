@@ -444,7 +444,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.39</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.40</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -3184,7 +3184,7 @@ function renderGiftOpts(){
           <div class="amt-row"><input type="number" id="bigPinInp" min="0" step="10000" value="${ps.big}" placeholder="輸入大聘金額（元）"><span>元</span><span id="bigPinHint" style="font-size:.82rem;color:var(--muted);font-weight:700">（${esc(ps.bTxt)}）</span></div>
           <div class="qchips">${qBig.map(v=>`<button type="button" data-qbig="${v}" class="${ps.big===v?'on':''}">${v===0?'0（免大聘）':fmtShort(v)}</button>`).join('')}</div>
           <div style="font-weight:800;font-size:.86rem;margin:10px 0 4px;color:var(--oc)">🧧 小聘金額${smallRole}</div>
-          <div class="amt-row"><input type="number" id="smallPinInp" min="0" step="10000" value="${ps.small}" placeholder="輸入小聘金額（元）"><span>元</span><span id="smallPinHint" style="font-size:.82rem;color:var(--muted);font-weight:700">（${esc(ps.sTxt)}）</span></div>${g._pinAmtNote?`<div style="font-size:.8rem;color:var(--muted);margin-top:2px">💡 ${esc(g._pinAmtNote)}；改聘金後標記為「自訂調整中」，你的設定都還在、沒有遺失。</div>`:}
+          <div class="amt-row"><input type="number" id="smallPinInp" min="0" step="10000" value="${ps.small}" placeholder="輸入小聘金額（元）"><span>元</span><span id="smallPinHint" style="font-size:.82rem;color:var(--muted);font-weight:700">（${esc(ps.sTxt)}）</span></div>${g._pinAmtNote?`<div style="font-size:.8rem;color:var(--muted);margin-top:2px">💡 ${esc(g._pinAmtNote)}；改聘金後標記為「自訂調整中」，你的設定都還在、沒有遺失。</div>`:''}
           <div class="qchips">${qSmall.map(v=>`<button type="button" data-qsmall="${v}" class="${ps.small===v?'on':''}">${fmtShort(v)}</button>`).join('')}</div>
           <div id="pinBoxSum" style="margin-top:8px;padding-top:6px;border-top:1px dashed #e2be86;font-size:.83rem;color:var(--ink)">💡 ${ps.boxSum}</div>
           <div style="margin-top:4px;font-size:.78rem;color:var(--muted)">金額可直接輸入，或點常用金額快速帶入。預設為範本基準（小聘 16 萬／大聘 36 萬；精簡小聘範本為 12 萬，基準不同），皆可改；切換聘金模式不覆蓋已填金額。${esc(MARKET_DISCLAIMER)}。</div>
