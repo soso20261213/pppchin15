@@ -453,6 +453,28 @@
   body[data-theme="eng"]{background:#F8F2FB} body[data-theme="eng"] header{background:linear-gradient(135deg,#7D3C98,#9B59B6)}
   body[data-theme="wed"]{background:#FDF2F2} body[data-theme="wed"] header{background:linear-gradient(135deg,#8B2E2E,#B3543F)}
   body[data-theme="prop"] .card{border-color:#C5DDE3} body[data-theme="eng"] .card{border-color:#DEC9E8} body[data-theme="wed"] .card{border-color:#E8C6C6}
+
+  /* v6.44 Step1 粉紅三階段 */
+  body[data-theme]{background:#FFF9F0}
+  body[data-theme] header{background:linear-gradient(135deg,#8B2E2E,#7d0b1d)}
+  nav button[data-tab="prop"].on{background:#B84A62;border-color:#B84A62}
+  nav button[data-tab="eng"].on{background:#A33B5C;border-color:#A33B5C}
+  nav button[data-tab="wed"].on{background:#8B2E2E;border-color:#8B2E2E}
+  #p-prop .card{background:#fff;border-color:#F2CFD7;border-left:5px solid #B84A62} #p-prop h3{color:#B84A62}
+  #p-eng .card{background:#fff;border-color:#EBBEC9;border-left:5px solid #A33B5C} #p-eng h3{color:#A33B5C}
+  #p-wed .card{background:#fff;border-color:#E6C2C2;border-left:5px solid #8B2E2E} #p-wed h3{color:#8B2E2E}
+  #h-cl-eng,#h-cl-groom-eng,#h-cl-bride-eng{border-left-color:#A33B5C}
+  #h-cl-wed,#h-cl-groom-wed,#h-cl-bride-wed{border-left-color:#8B2E2E}
+
+  /* v6.45 Step2+3 */
+  #p-eng .timeline:before{background:#EBBEC9} #p-wed .timeline:before{background:#E6C2C2}
+  #p-eng .step-h .tag{background:#FCEEF2;color:#A33B5C;border:1px solid #EBBEC9}
+  #p-wed .step-h .tag{background:#FDF1F1;color:#8B2E2E;border:1px solid #E6C2C2}
+  #imgModal img{border:2px solid #E6C2C2} #imgModal .mdesc{font-size:.95rem}
+  .card{line-height:1.7} .card p{margin:8px 0} .card ul,.card ol{padding-left:20px;margin:8px 0}
+  #p-prop details,#p-prop .btn.ghost{border-color:#F2CFD7;color:#B84A62}
+  #p-eng details,#p-eng .btn.ghost{border-color:#EBBEC9;color:#A33B5C}
+  #p-wed details,#p-wed .btn.ghost{border-color:#E6C2C2;color:#8B2E2E}
   @media print{
     body > :not(#printSheet){display:none!important}
     body{background:#fff!important;margin:0;padding:0}
@@ -467,7 +489,7 @@
 <body data-theme="prop">
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.43</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.46</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
