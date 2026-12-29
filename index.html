@@ -444,7 +444,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.34</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.35</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -513,7 +513,7 @@
       </ul>
       <div id="propIronRule" style="display:none;background:#FFF8E1;border:1px solid #fcd34d;border-left:5px solid #8B2E2E;border-radius:8px;padding:9px 12px;margin:8px 0;line-height:1.65">
         <div style="font-weight:900;color:#8B2E2E">⚠️ 提親鐵律：免聘金時，金飾討吉利、不當場喊回禮件數</div>
-        <div style="font-size:.92rem;color:#8D4E00">「三金回二金」是網路常見說法，前提多半是有收聘金、嫁妝往來的傳統架構。若兩家講好免聘金，仍備三金、四金或五金，多半是長輩想討個吉利、給新娘一份婆家祝福，件數與金額以心意和預算為準，不是拿來套公式喊「回幾金」的。媒人現場先記下心意、講吉祥話就好；回禮怎麼安排，留到會後私下確認資金與對等作法，三種方案並列選一即可：A 維持免聘金、雙方互免回禮（僅交換婚戒或單純長輩祝福不互回）；B 維持免聘金、雙方租借金飾或約定等值輕量預算／紅包折抵；C 改為<strong>收小聘</strong>支應嫁妝與回禮金飾（選項之一），避免現場僵局演變成家人爭執、甚至取消儀式。</div>
+        <div style="font-size:.92rem;color:#8D4E00">「三金回二金」是網路常見說法，前提多半是有收聘金、嫁妝往來的傳統架構。若兩家講好免聘金，仍備三金、四金或五金，多半是長輩想討個吉利、給新娘一份婆家祝福，件數與金額以心意和預算為準，不是拿來套公式喊「回幾金」的。媒人現場先記下心意、講吉祥話就好；回禮怎麼安排，留到會後私下確認資金與對等作法，三種方案並列選一即可：A <strong>收小聘</strong>支應嫁妝與回禮金飾（選項之一）；B 維持免聘金、雙方租借金飾或約定等值輕量預算／紅包折抵；C 維持免聘金、雙方互免回禮（僅交換婚戒或單純長輩祝福不互回），避免現場僵局演變成家人爭執、甚至取消儀式。</div>
         <div style="margin-top:7px"><button type="button" class="info-pill" style="--oc:#8B2E2E" data-remind="iron" title="提親鐵律：免聘金時，金飾討吉利、不當場喊回禮件數">檢視提醒</button></div>
       </div>
       <div id="propIntroSay"></div>
@@ -2839,11 +2839,11 @@ function getNoPinPrompts(g){
     out.worship=[{id:'worship',t:`已啟用祭祖稟告：建議保留雙數喜餅退禮（${range}，視雙方協議），拜完後帶回與親友分享福氣。此安排與聘金金額無關，請事前確認盒數與由誰帶回即可。`,ackLbl:'已確認退餅盒數'}];
   }
   if(g.gold==='tbd'&&g.goldReturn){
-    out.goldTbd=[{id:'goldTbd',t:'金飾件數未定，暫不計入回禮金額，待確認後連動。此為資金與對等確認提醒、非強制共識：確認三金／四金／五金後，再從 A 互免回禮、B 租借或輕量預算、C 改為收小聘（選項之一）三方案選一即可。',ackLbl:'已了解待確認後連動'}];
+    out.goldTbd=[{id:'goldTbd',t:'金飾件數未定，暫不計入回禮金額，待確認後連動。此為資金與對等確認提醒、非強制共識：確認三金／四金／五金後，再從 A 改為收小聘（選項之一）、B 租借或輕量預算、C 互免回禮三方案選一即可。',ackLbl:'已了解待確認後連動'}];
   }
   if(g.pin!=='none') return out;
   if(['3','4','5'].includes(g.gold)&&g.goldReturn){
-    out.gold=[{id:'gold',t:'目前是「免聘金」並安排金飾回禮。此為資金與對等確認提醒、非強制共識，聘金與禮俗彼此獨立，三種方案並列：A 維持免聘金，雙方互免回禮（僅交換婚戒或單純長輩祝福不互回）；B 維持免聘金，雙方租借金飾或約定等值輕量預算／紅包折抵；C 改為收小聘支應嫁妝與回禮金飾（選項之一）。依雙方共識選擇即可。',fixes:[{fix:'gold:0',lbl:'A 互免回禮改換婚戒'},{fix:'gold:rent',lbl:'B 兩邊金飾一起用租的'},{fix:'pin:small',lbl:'C 改為收小聘（選項之一）'}],ackLbl:'雙方已協調好作法'}];
+    out.gold=[{id:'gold',t:'目前是「免聘金」並安排金飾回禮。此為資金與對等確認提醒、非強制共識，聘金與禮俗彼此獨立，三種方案並列：A 維持免聘金，雙方互免回禮（僅交換婚戒或單純長輩祝福不互回）；B 維持免聘金，雙方租借金飾或約定等值輕量預算／紅包折抵；C 改為收小聘支應嫁妝與回禮金飾（選項之一）。依雙方共識選擇即可。',fixes:[{fix:'pin:small',lbl:'A 改為收小聘（選項之一）'},{fix:'gold:rent',lbl:'B 兩邊金飾一起用租的'},{fix:'gold:0',lbl:'C 互免回禮改換婚戒'}],ackLbl:'雙方已協調好作法'}];
   }
   if(g.set==='6'||g.set==='12'){
     const sn=g.set==='6'?'六禮':'十二禮';
@@ -2915,11 +2915,11 @@ function propReminderDef(id,g){
   const goldLbl={'3':'三金','4':'四金','5':'五金'}[g.gold]||'金飾';
   const D={
     iron:{pri:1,block:'pin',key:'iron:pin-none',title:'⚠️ 提親鐵律：不當場喊回禮',
-      body:`免聘金時，三金／四金／五金多為討吉利與長輩祝福。現場不當場套公式喊回禮件數，會後再私下確認預算與方案（A 互免回禮／B 租借或輕量預算／C 改為<strong>收小聘</strong>，選項之一）。`,
+      body:`免聘金時，三金／四金／五金多為討吉利與長輩祝福。現場不當場套公式喊回禮件數，會後再私下確認預算與方案（A 改為<strong>收小聘</strong>，選項之一／B 租借或輕量預算／C 互免回禮）。`,
       acts:[{l:'跳轉 ③ 金飾共識',a:'goto:gold',pri:1},{l:'知道了',a:'close'}],
       ok:()=>g.pin==='none'},
     noPinReturn:{pri:1,block:'gold',key:`noPinReturn:${g.pin}:${g.gold}:${g.goldReturn?1:0}`,title:'⚖️ 資金與對等確認提醒',
-      body:g.goldReturn?`免聘金又安排${goldLbl}回禮，請確認資金與對等作法，三種方案並列：A 維持免聘金互免回禮（僅交換婚戒或祝福不互回）；B 維持免聘金租借或等值輕量預算／紅包折抵；C 改為<strong>收小聘</strong>支應（選項之一）。可在③金飾共識調整。`:`免聘金改選${goldLbl}，請確認是否需要回禮與資金作法：A 互免回禮、B 租借或輕量預算、C 改為<strong>收小聘</strong>（選項之一），三種並列選一即可。`,
+      body:g.goldReturn?`免聘金又安排${goldLbl}回禮，請確認資金與對等作法，三種方案並列：A <strong>收小聘</strong>支應（選項之一）；B 維持免聘金租借或等值輕量預算／紅包折抵；C 維持免聘金互免回禮（僅交換婚戒或祝福不互回）。可在③金飾共識調整。`:`免聘金改選${goldLbl}，請確認是否需要回禮與資金作法：A <strong>收小聘</strong>（選項之一）、B 租借或輕量預算、C 互免回禮，三種並列選一即可。`,
       acts:[{l:'跳轉 ③ 金飾共識',a:'goto:gold',pri:1},{l:'稍後再看',a:'close'}],
       ok:()=>g.pin==='none'&&['3','4','5'].includes(g.gold)},
     bless:{pri:1,badge:'已更新',block:'gold',key:'bless:cancel-return',title:'🎁 祝福金飾已設定',
@@ -2931,7 +2931,7 @@ function propReminderDef(id,g){
       acts:[{l:'知道了',a:'close',pri:1}],
       ok:()=>g.dayMode==='sameDay'&&(g.banquet==='yes'||Number(g.tableGift)>0)},
     tbd:{pri:2,block:'gold',key:'tbd:goldReturn',title:'💍 金飾尚未決定',
-      body:`金飾件數未定，回禮暫不計入金額，禮清單顯示「待定」。確認件數後，再從 A 互免／B 租借輕量／C <strong>收小聘</strong>（選項之一）選一即可。`,
+      body:`金飾件數未定，回禮暫不計入金額，禮清單顯示「待定」。確認件數後，再從 A <strong>收小聘</strong>（選項之一）／B 租借輕量／C 互免選一即可。`,
       acts:[{l:'知道了',a:'close',pri:1}],
       ok:()=>g.gold==='tbd'&&!!g.goldReturn},
     pinDefaults:{pri:2,block:'pin',key:`pinDefaults:${g.pin}:${ps.big}:${ps.small}`,title:'💰 聘金預設已更新',
@@ -3189,11 +3189,11 @@ function renderGiftOpts(){
           extra+=`<div style="margin-top:6px;font-size:.84rem;font-weight:700;color:#8D4E00;background:#FFF8E1;border:1px solid #fcd34d;border-radius:8px;padding:7px 10px;line-height:1.55">金飾件數未定，暫不計入回禮金額，待確認後連動。</div>`;
         }
         if(isRet&&isNoPinNow&&['3','4','5'].includes(g.gold)){
-          extra+=`<div style="margin-top:6px;font-size:.84rem;font-weight:700;color:#8D4E00;background:#FFF8E1;border:1px solid #fcd34d;border-radius:8px;padding:7px 10px;line-height:1.55">目前為免聘金狀態。此為資金與對等確認提醒、非強制共識，三種方案並列：A 維持免聘金互免回禮；B 維持免聘金租借或約定等值輕量預算／紅包折抵；C 改為<strong>收小聘</strong>支應嫁妝與回禮金飾（選項之一）。</div>`;
+          extra+=`<div style="margin-top:6px;font-size:.84rem;font-weight:700;color:#8D4E00;background:#FFF8E1;border:1px solid #fcd34d;border-radius:8px;padding:7px 10px;line-height:1.55">目前為免聘金狀態。此為資金與對等確認提醒、非強制共識，三種方案並列：A <strong>收小聘</strong>支應嫁妝與回禮金飾（選項之一）；B 維持免聘金租借或約定等值輕量預算／紅包折抵；C 維持免聘金互免回禮。</div>`;
         }
         if(isRet&&['3','4','5'].includes(g.gold)){
           if(isNoPinNow){
-            const noPinGoldTalk='現在金價真高，既然兩家講好免聘金輕鬆辦，咱就以雙方攏無壓力為主！作法有三種攏體面：兩邊互免回禮只換婚戒、或金飾一起用租的／約定輕量預算、或改搭小聘方便籌備，兩家講好選一種就好，攏無壓力喔！';
+            const noPinGoldTalk='現在金價真高，既然兩家講好免聘金輕鬆辦，咱就以雙方攏無壓力為主！作法有三種攏體面：改搭小聘方便籌備、或金飾一起用租的／約定輕量預算、或兩邊互免回禮只換婚戒，兩家講好選一種就好，攏無壓力喔！';
             extra+=`<div class="tea-tip">
               <div style="font-weight:800;color:#9a4400">💡 免聘金下「收金回禮」資金與對等確認（三方案並列）</div>
               <details open style="margin-top:6px"><summary style="display:inline-block;background:#FFFFFF;color:#5B2C6F;border:1px solid #C9B2D9;border-radius:999px;padding:2px 12px;font-weight:800;cursor:pointer">典故與禮俗依據</summary>
@@ -3201,15 +3201,15 @@ function renderGiftOpts(){
               <ul>
                 <li><b>古籍典故：</b>《禮記·曲禮》「禮尚往來」：「往而不來，非禮也；來而不往，亦非禮也。」</li>
                 <li><b>台灣實務／近代轉化：</b>回禮件數依協議（常見二至三金或紅包；四金、五金無硬性公式），聘金與禮俗彼此獨立，免聘金提示僅為資金與對等確認提醒、非禁忌或強制。</li>
-                <li><b>台灣實務／近代轉化：</b>「以聘備禮」「男方下聘、女方添妝」是地方習俗與實務安排，不是古籍典故；資金作法三種並列：維持免聘金互免回禮、維持免聘金租借或輕量預算、或改為<strong>收小聘</strong>備辦嫁妝與回禮金飾（選項之一），依雙方協議選一即可。</li>
+                <li><b>台灣實務／近代轉化：</b>「以聘備禮」「男方下聘、女方添妝」是地方習俗與實務安排，不是古籍典故；資金作法三種並列：改為<strong>收小聘</strong>備辦嫁妝與回禮金飾（選項之一）、維持免聘金租借或輕量預算、或維持免聘金互免回禮，依雙方協議選一即可。</li>
                 <li><b>關於網路常見「三金回二金」說法：</b>網路常見說法「收三金回二金」，通常預設雙方「有收聘金、有辦嫁妝」；現代免聘金仍備三金、四金或五金，多半是討吉利與長輩祝福；若直接套用「必須回二金」，容易忽略<b>資金對等前提</b>。婚俗本無單一硬性公式，一切以雙方家長協議為準。</li>
               </ul></div></details>
               <ul>
-                <li><span style="display:inline-block;background:#2F6F4E;color:#fff;font-weight:800;border-radius:999px;padding:1px 8px;margin-right:4px;font-size:.82rem">方案 A 維持免聘金・互免回禮</span>雙方互免回禮，僅交換婚戒留念，或講明為長輩單純祝福不互回，預算留給新人生活。</li>
+                <li><span style="display:inline-block;background:#8B2E2E;color:#fff;font-weight:800;border-radius:999px;padding:1px 8px;margin-right:4px;font-size:.82rem">方案 A <strong>收小聘</strong>支應（選項之一）</span>同步調整為<strong>收小聘</strong>，以聘金籌備回禮金飾與嫁妝。 <button type="button" class="btn ghost sm" data-fix="pin:small" title="同步更新至聘金與清單">改為<strong>收小聘</strong>（選項之一，同步更新至聘金與清單）</button></li>
                 <li><span style="display:inline-block;background:#1E6B7B;color:#fff;font-weight:800;border-radius:999px;padding:1px 8px;margin-right:4px;font-size:.82rem">方案 B 維持免聘金・租借／輕量預算</span>雙方金飾一同租借，或約定等值輕量預算／紅包折抵，省下大筆現金。</li>
-                <li><span style="display:inline-block;background:#8B2E2E;color:#fff;font-weight:800;border-radius:999px;padding:1px 8px;margin-right:4px;font-size:.82rem">方案 C 改為<strong>收小聘</strong>支應（選項之一）</span>同步調整為<strong>收小聘</strong>，以聘金籌備回禮金飾與嫁妝。 <button type="button" class="btn ghost sm" data-fix="pin:small" title="同步更新至聘金與清單">改為<strong>收小聘</strong>（選項之一，同步更新至聘金與清單）</button></li>
+                <li><span style="display:inline-block;background:#2F6F4E;color:#fff;font-weight:800;border-radius:999px;padding:1px 8px;margin-right:4px;font-size:.82rem">方案 C 維持免聘金・互免回禮</span>雙方互免回禮，僅交換婚戒留念，或講明為長輩單純祝福不互回，預算留給新人生活。</li>
               </ul>
-              <details class="say-fold"><summary>🗣️ 媒人免聘金金飾協調話術（點此展開）</summary>${sayCardHtml(noPinGoldTalk,'媒人現場圓融協調話術','font-size:.9rem')}<div class="say" style="font-size:.9rem"><div class="txt">「我們也有看到網路上寫『三金回二金』，那個說法通常是在有收聘金、互相備禮的前提下成立的。今天女方家已經決定免收聘金、想把流程簡化，如果在沒有聘金的情況下還要照回二金，兩邊其實會不對等。不如我們先不急著今天定案，回去兩家私下討論三種作法選一種：維持免聘金互免回禮當長輩祝福、或租借／輕量預算、或改為<strong>收小聘</strong>來備禮（選項之一），這樣兩邊都輕鬆又圓滿。」<small>媒人回應網路常見說法「三金回二金」的圓融話術</small></div></div></details>
+              <details class="say-fold"><summary>🗣️ 媒人免聘金金飾協調話術（點此展開）</summary>${sayCardHtml(noPinGoldTalk,'媒人現場圓融協調話術','font-size:.9rem')}<div class="say" style="font-size:.9rem"><div class="txt">「我們也有看到網路上寫『三金回二金』，那個說法通常是在有收聘金、互相備禮的前提下成立的。今天女方家已經決定免收聘金、想把流程簡化，如果在沒有聘金的情況下還要照回二金，兩邊其實會不對等。不如我們先不急著今天定案，回去兩家私下討論三種作法選一種：改為<strong>收小聘</strong>來備禮（選項之一）、或租借／輕量預算、或維持免聘金互免回禮當長輩祝福，這樣兩邊都輕鬆又圓滿。」<small>媒人回應網路常見說法「三金回二金」的圓融話術</small></div></div></details>
             </div>`;
           }else{
             const goldFairTalk='既然兩家有收聘金照傳統走，收三金回二金代表雙方長輩互贈祝福的心意都真好！現在金價比較高，咱事前先講好相近的預算範圍或輕量金重互贈，抑是兩邊金飾一起用租的、改實用等值禮，兩家公平又體面喔！';
