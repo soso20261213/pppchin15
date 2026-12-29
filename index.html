@@ -444,7 +444,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.29</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.30</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1163,8 +1163,10 @@ function fmt(start,off){
 const CUSTOM_PICS={
   fruit:{src:'img/fruit-tray.jpg',t:'🍊🍎 兩顆橘子／蘋果裝飾紅盤示範（點圖放大）',d:'左：兩顆新鮮橘子貼金「囍」字貼紙＋綁紅緞帶蝴蝶結（大吉大利）｜右：兩顆紅蘋果貼「囍」字＋紅緞帶放紅圓盤，旁備開門紅包（平平安安，非橘子產季常用）'},
   chicken:{src:'img/chicken-guide.jpg',t:'🐓 帶路雞：傳統紅線布偶版 vs 現代電子發聲花籃版（點圖放大）',d:'左：傳統紅白布偶公母雞＋9 尺紅線綁腳＋小雞與金蛋｜右：現代精緻藤編花籃陶瓷公母雞（附旺來鳳梨、好彩頭菜頭），前方白色小盒即為電子發聲按鈕（進門前按一下「咕咕叫」添喜氣）'},
-  fire:{src:'img/fire-tile.jpg',t:'☂️ 米篩／黑傘 ＆ 🔥 過火爐・踩瓦片實景（點圖放大）',d:'左：竹編八卦米篩（一般新娘遮頭避邪）與黑傘（懷孕改黑傘防沖胎神）｜右：紅磚炭火爐（跨過除晦氣）與門前紅布上紅瓦片（踩破象徵瓦破人圓），跨過門檻不可踩'},
+  fire:{src:'img/fire-tile.jpg',t:'☂️ 米篩／黑傘 ＆ 🔥 過火爐・踩瓦片實景（點圖放大）',d:'左：竹編八卦米篩與黑傘——新娘當天最大不能大過天，上下禮車遮頭敬天公、防煞，台語「篩」近「胎」祝福早生貴子；北部多黑傘（帶把生男孩），中南部多米篩，有身孕改黑傘｜右：炭火爐跨過除晦氣、火代表旺興旺夫家；紅瓦片一腳踩破，瓦破人無破，把不好留在門外。先踩瓦或先過爐都可以，跨門檻不可踩'},
   cards:{src:'img/cards-date.jpg',t:'📜 紅紙日課表（送日頭）＆ 💌 親家帖（十二版帖）（點圖放大）',d:'左：送日頭用的紅紙日課表（金線綁妥）＋覆課紅包＋圓形橘子蘋果伴手禮｜右：迎娶遞交給女方父母的傳統摺頁「十二版帖（親家帖）」與紅信封'},
+  fan:{src:'img/term-diusan.svg',t:'🪭 丟扇：把壞脾氣留在娘家（點圖放大）',d:'媽媽把扇子交給新娘，上禮車敲三下車窗再大力丟出（不要滑落）。台語「扇」諧音「性」，放下壞脾氣；傳統兩把：安心扇留娘家「留善」、姻緣扇帶去夫家。紅紙紅絲巾代表和娘家感情不散，綁紅包不貪娘家財、綁香菸取好緣分；撿回後不要讓新娘再看到'},
+  poshui:{src:'img/term-poshui.svg',t:'💦 潑水：媽媽的祝福（點圖放大）',d:'新娘上禮車後媽媽潑水向車身，不是傷感是祝福：消災、和娘家不斷聯繫。臉盆潑水祝福不被挖苦欺負；飯碗裝水代表娘家重擔不用再扛；茶壺加緣錢繞車倒一圈敲四角，祝福婚姻不缺角。水裡加緣錢好人緣、白米五穀不愁吃、竹葉婆家疼惜'},
   tea:{src:'img/tea-ring.jpg',t:'🍵 訂婚奉茶甜茶・壓茶甌紅包 ＆ 🪑 高椅矮凳實景（點圖放大）',d:'左前：紅圓茶盤裝雙數杯桂圓紅棗甜茶，喝完將紅包捲入杯中即「壓茶甌」｜右後：傳統戴戒高椅配小矮凳（新娘面朝外坐），旁備戒盒'}
 };
 function picCardHtml(k){
@@ -2000,7 +2002,7 @@ function renderCL(){
   });
   const pg=document.getElementById('prepPicGrid');
   if(pg&&!pg.innerHTML){
-    pg.innerHTML=['fruit','chicken','fire','cards','tea'].map(picCardHtml).join('');
+    pg.innerHTML=['fruit','chicken','fire','fan','poshui','cards','tea'].map(picCardHtml).join('');
   }
   termifyLists();
 }
