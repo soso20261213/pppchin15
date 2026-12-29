@@ -444,7 +444,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.22</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.23</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -511,9 +511,9 @@
         <li><b>媒人任務</b>：先讓雙方輕鬆認識，再逐項確認下方各題共識——勾選完成後，系統會直接幫您逐項判斷並產出<b>「🎁 禮清單」</b>、<b>「💍 訂婚日／🎎 結婚日」</b>專屬流程與<b>「🧧 準備清單」</b>！</li>
       </ul>
       <div id="propIronRule" style="display:none;background:#FFF8E1;border:1px solid #fcd34d;border-left:5px solid #8B2E2E;border-radius:8px;padding:9px 12px;margin:8px 0;line-height:1.65">
-        <div style="font-weight:900;color:#8B2E2E">⚠️ 提親鐵律：免聘金時，現場不當場喊回禮件數</div>
-        <div style="font-size:.92rem;color:#8D4E00">許多長輩或男方會參考網路常見說法表示「現在都是三金回二金」，但網路懶人包多半省略了關鍵前提——「三金回二金」是建立在有收聘金與嫁妝往來的傳統架構上。若女方表明免聘金、只希望出嫁有婆家金飾祝福，媒人切忌當場套公式喊「回二金」，應先記下心意，留到會後私下確認預算與方案（改採<strong>收小聘</strong>支應／單純祝福不互回／租借／互免），避免現場僵局演變成家人爭執、甚至取消儀式。</div>
-        <div style="margin-top:7px"><button type="button" class="info-pill" style="--oc:#8B2E2E" data-remind="iron" title="提親鐵律：免聘金時，現場不當場喊回禮件數">檢視提醒</button></div>
+        <div style="font-weight:900;color:#8B2E2E">⚠️ 提親鐵律：免聘金時，金飾討吉利、不當場喊回禮件數</div>
+        <div style="font-size:.92rem;color:#8D4E00">「三金回二金」是網路常見說法，前提多半是有收聘金、嫁妝往來的傳統架構。若兩家講好免聘金，仍備三金、四金或五金，多半是長輩想討個吉利、給新娘一份婆家祝福，件數與金額以心意和預算為準，不是拿來套公式喊「回幾金」的。媒人現場先記下心意、講吉祥話就好；回禮怎麼安排，留到會後私下確認預算與方案（改採<strong>收小聘</strong>支應／單純祝福不互回／租借／互免），避免現場僵局演變成家人爭執、甚至取消儀式。</div>
+        <div style="margin-top:7px"><button type="button" class="info-pill" style="--oc:#8B2E2E" data-remind="iron" title="提親鐵律：免聘金時，金飾討吉利、不當場喊回禮件數">檢視提醒</button></div>
       </div>
       <div id="propIntroSay"></div>
     </div>
@@ -2891,7 +2891,7 @@ function propReminderDef(id,g){
   const goldLbl={'3':'三金','4':'四金','5':'五金'}[g.gold]||'金飾';
   const D={
     iron:{pri:1,block:'pin',key:'iron:pin-none',title:'⚠️ 提親鐵律：不當場喊回禮',
-      body:`免聘金時，現場先記下金飾心意，不當場喊回禮件數。會後私下確認改採<strong>收小聘</strong>、祝福不互回、租借或互免。`,
+      body:`免聘金時備三金、四金或五金，多半是討吉利、長輩祝福。現場先記下心意，不當場喊回禮件數；會後私下確認改採<strong>收小聘</strong>、祝福不互回、租借或互免。`,
       acts:[{l:'跳轉 ③ 金飾共識',a:'goto:gold',pri:1},{l:'知道了',a:'close'}],
       ok:()=>g.pin==='none'},
     noPinReturn:{pri:1,block:'gold',key:`noPinReturn:${g.pin}:${g.gold}:${g.goldReturn?1:0}`,title:'⚖️ 回禮資金來源提醒',
@@ -3178,7 +3178,7 @@ function renderGiftOpts(){
                 <li><b>古籍典故：</b>《禮記·曲禮》「禮尚往來」：「往而不來，非禮也；來而不往，亦非禮也。」</li>
                 <li><b>台灣實務／近代轉化：</b>回禮件數依協議（常見二至三金或紅包；四金、五金無硬性公式），聘金與禮俗彼此獨立，免聘金提示僅為資金來源提醒、非禁忌或強制。</li>
                 <li><b>台灣實務／近代轉化：</b>「以聘備禮」「男方下聘、女方添妝」是地方習俗與實務安排，不是古籍典故；若雙方希望以聘金支應回禮，可同步<strong>收小聘</strong>備辦嫁妝與回禮金飾，也可維持免聘金另行約定預算來源。</li>
-                <li><b>關於網路常見「三金回二金」說法：</b>網路常見說法「收三金回二金」，通常預設雙方「有收聘金、有辦嫁妝」；現代免聘金若仍直接套用「必須回二金」，容易忽略<b>資金對等前提</b>。婚俗本無單一硬性公式，一切以雙方家長協議為準。</li>
+                <li><b>關於網路常見「三金回二金」說法：</b>網路常見說法「收三金回二金」，通常預設雙方「有收聘金、有辦嫁妝」；現代免聘金仍備三金、四金或五金，多半是討吉利與長輩祝福；若直接套用「必須回二金」，容易忽略<b>資金對等前提</b>。婚俗本無單一硬性公式，一切以雙方家長協議為準。</li>
               </ul></div></details>
               <ul>
                 <li><span style="display:inline-block;background:#8B2E2E;color:#fff;font-weight:800;border-radius:999px;padding:1px 8px;margin-right:4px;font-size:.82rem">① 照傳統有收有回（改採<strong>收小聘</strong>支應）</span>同步調整為<strong>收小聘</strong>，以聘金籌備回禮金飾與嫁妝，資金平衡最圓滿。 <button type="button" class="btn ghost sm" data-fix="pin:small" title="同步更新至聘金與清單">改為<strong>收小聘</strong>（同步更新至聘金與清單）</button></li>
