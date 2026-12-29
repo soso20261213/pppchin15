@@ -444,7 +444,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.36</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.37</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1545,6 +1545,14 @@ function renderEngSetupHtml(){
     :`<div style="font-size:.84rem;color:var(--muted)">目前（同步自提親）：${g.dayMode==='sameDay'?'訂結同天':'分開辦'}・${isEq?'免聘金':'收聘金'}・${g.gold==='rent'?'租借金飾':(g.gold==='bless'?'祝福金飾（免回禮）':(isGold?'實體金飾':(g.gold==='0'?'不準備金飾':'金飾尚未決定')))}・${g.ring!=='no'?'有婚戒':'無婚戒'}・${tMode==='both'?'雙向奉茶':(tMode==='none'?'不奉茶':'傳統奉茶')}・${wMode==='one'?'單方祭拜退餅':(wMode==='none'?'不祭拜':'雙方祭拜')}・${g.dayMode==='sameDay'?'合請喜宴':(g.banquet==='no'?'無訂婚宴':'有訂婚宴')}</div>`}
   </div>`;
 }
+function dateWarnHtml(){
+  const c=curCase(), g=giftState();
+  if(c.engDate&&c.wedDate&&c.engDate!==c.wedDate){
+    if(g.dayMode==='sameDay') return '<div class="live-warn" style="margin-bottom:8px">⚠️ 訂結同天將以結婚日為準，或同步更新訂婚日（目前兩日期不同）。</div>';
+    if(c.engDate>c.wedDate) return '<div class="live-warn" style="margin-bottom:8px">⚠️ 訂婚日晚於結婚日，請確認日期是否填反。</div>';
+  }
+  return '';
+}
 function renderFlow(k){
   const fk=(k==='eng')?engKey():(k==='wed'?wedKey():k);
   const F=getFlow(fk), start=S.start[fk]||F.defStart, el=document.getElementById('p-'+k);
@@ -1572,12 +1580,12 @@ function renderFlow(k){
   const wedGuideCard=(k==='wed')?renderWedGuideHtml():'';
   const caseBanner=renderCaseBannerHtml();
   el.innerHTML=`
-   ${caseBanner}
+   ${caseBanner}${dateWarnHtml()}${(k==='eng'&&giftState().dayMode==='sameDay')?'<div class="live-warn acked" style="margin-bottom:8px">💍 目前已設為訂結同天，完整合併流程請見「結婚日」分頁（此頁僅供參考／文定段預覽）。</div>':''}
    ${k==='eng'?renderEngSetupHtml():''}
    ${wedGuideCard}
    <div class="bar">
      ${modeHtml}
-     <label>${F.icon} ${(fk==='eng_eq'||fk==='eng_custom'||fk==='wed_sameday')?'會合／開場時間':'出發吉時'}</label><input type="time" value="${start}" data-k="${fk}" class="st">
+     <label>${F.icon} ${fk==='wed_sameday'?'文定開始時間（同天以文定起算）':((fk==='eng_eq'||fk==='eng_custom')?'會合／開場時間':'出發吉時')}</label><input type="time" value="${start}" data-k="${fk}" class="st">
      <button class="btn" data-sim="${fk}">▶ 開始模擬</button>
      <button class="btn gold sm" data-open="${k}">全部展開</button>
      <button type="button" class="btn gold sm" data-print-open="${k==='eng'?'eng_detail:couple':'wed_detail:couple'}">🖨️ 列印給新人</button>
