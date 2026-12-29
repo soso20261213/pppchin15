@@ -430,6 +430,23 @@
   .ps-chk-list .sq{font-family:monospace;font-size:.95rem;line-height:1.3;color:#555}
   .ps-ft{margin-top:12px;padding-top:6px;border-top:1px solid #ddd;font-size:.76rem;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
   @page{margin:12mm}
+
+  /* v6.42 分頁主題色 */
+  :root{--prop:#1E6B7B;--prop-bg:#F0F7F9;--prop-bd:#C5DDE3;--eng:#7D3C98;--eng-bg:#F8F2FB;--eng-bd:#DEC9E8;--wed:#8B2E2E;--wed-bg:#FDF2F2;--wed-bd:#E8C6C6;--same-bg:#FFF5EB;--same-bd:#D9A441}
+  nav button[data-tab="prop"].on{background:var(--prop);border-color:var(--prop)}
+  nav button[data-tab="eng"].on{background:var(--eng);border-color:var(--eng)}
+  nav button[data-tab="wed"].on{background:var(--wed);border-color:var(--wed)}
+  #p-prop .card{border-left:5px solid var(--prop)}
+  #p-eng .card{border-left:5px solid var(--eng)}
+  #p-wed .card{border-left:5px solid var(--wed)}
+  #p-prop h3{color:var(--prop)} #p-eng h3{color:var(--eng)} #p-wed h3{color:var(--wed)}
+  #p-eng .tag,#p-eng .pill{background:var(--eng-bg);border:1px solid var(--eng-bd);color:var(--eng)}
+  #p-wed .tag,#p-wed .pill{background:var(--wed-bg);border:1px solid var(--wed-bd);color:var(--wed)}
+  #p-prop .tag,#p-prop .pill{background:var(--prop-bg);border:1px solid var(--prop-bd);color:var(--prop)}
+  #h-cl-eng,#h-cl-groom-eng,#h-cl-bride-eng{border-left:5px solid #7D3C98;padding-left:8px}
+  #h-cl-wed,#h-cl-groom-wed,#h-cl-bride-wed{border-left:5px solid #8B2E2E;padding-left:8px}
+  .same-day-head{background:linear-gradient(135deg,#B3543F,#8B2E2E);color:#fff;border:1px solid var(--same-bd)}
+  @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
   @media print{
     body > :not(#printSheet){display:none!important}
     body{background:#fff!important;margin:0;padding:0}
@@ -444,7 +461,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.41</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.42</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 

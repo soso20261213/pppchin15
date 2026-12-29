@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>明媒正娶（pppchin15）架構與說明 v6.41</title><style>body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;max-width:960px;margin:0 auto;padding:24px 18px 60px;background:#FFF9F0;color:#3B2A20;line-height:1.75}
+<title>明媒正娶（pppchin15）架構與說明 v6.42</title><style>body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;max-width:960px;margin:0 auto;padding:24px 18px 60px;background:#FFF9F0;color:#3B2A20;line-height:1.75}
 h1{color:#8B2E2E;border-bottom:4px solid #C49A6C;padding-bottom:10px}
 h2{color:#fff;background:linear-gradient(90deg,#8B2E2E,#B3543F);padding:8px 14px;border-radius:8px;margin-top:36px}
 h3{color:#8B2E2E;border-left:6px solid #C49A6C;padding-left:10px;margin-top:26px}
@@ -21,11 +21,11 @@ li.options{background:#fff;border:1px solid #E5D5C3;border-radius:8px;padding:12
 .chip{display:inline-block;color:#fff;font-weight:bold;border-radius:999px;padding:1px 10px;margin:0 4px}
 @media print{body{background:#fff}h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}li.warn,li.allusion,th,.chip{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head>
-<body><h1>明媒正娶（pppchin15）架構與說明 v6.41</h1>
+<body><h1>明媒正娶（pppchin15）架構與說明 v6.42</h1>
 <blockquote>用途：給 AI 媒人／檢查者快速理解整個系統，找出邏輯、文案、流程、清單、匯出之間不一致之處。</blockquote>
 <blockquote>來源：本機 <code>~/workspace/ming-mei-zheng-qu-pwa/index.html</code>（單檔約 375KB）+ <code>sw.js</code> + <code>manifest.webmanifest</code>，GitHub Pages PWA：<a href="https://soso20261213.github.io/pppchin15/">https://soso20261213.github.io/pppchin15/</a></blockquote>
-<blockquote>版本：頁首膠囊 v6.41；SW 快取 <code>pppchin15-v6.41</code>（本機預覽，未上傳）；匯出 schema <code>EXPORT_SCHEMA_VER=2</code>。</blockquote>
-<h2>現行規格與單一規則表（v6.41）</h2><table><tr><th>項目</th><th>現行規則</th></tr>
+<blockquote>版本：頁首膠囊 v6.42；SW 快取 <code>pppchin15-v6.42</code>（本機預覽，未上傳）；匯出 schema <code>EXPORT_SCHEMA_VER=2</code>。</blockquote>
+<h2>現行規格與單一規則表（v6.42）</h2><table><tr><th>項目</th><th>現行規則</th></tr>
 <tr><td>提親鐵律</td><td>僅 pin=none 顯示；免聘金三四五金多為討吉利祝福，現場不套公式喊回禮件數，會後私下確認預算與方案</td></tr>
 <tr><td>免聘金＋金飾回禮</td><td>中立「資金與對等確認提醒」，A收小聘（選項之一）／B租借輕量／C互免三方案並列</td></tr>
 <tr><td>提醒彈窗</td><td>1行短標、正文1–2句、最多2鈕、檢視提醒重開、同條件只自動彈一次</td></tr>
@@ -33,7 +33,7 @@ li.options{background:#fff;border:1px solid #E5D5C3;border-radius:8px;padding:12
 <tr><td>訂結同天</td><td>隱藏訂婚宴、壓桌禮隔離為0；順序文定奉茶→祭祖→迎娶→進門→午晚宴，段間緩衝10–15分（限同場地／同社區；跨區須另加車程緩衝）</td></tr>
 <tr><td>典故標示</td><td>僅《禮記·曲禮》「禮尚往來」為古籍典故，其餘台灣實務／民間習俗／近代轉化</td></tr>
 <tr><td>隱私</td><td>無密碼門、資料僅存本機；匯出含姓名電話地址，傳送前確認收件人</td></tr>
-<tr><td>PWA</td><td>頁首膠囊 v6.41＝SW快取 pppchin15-v6.41，activate 清舊快取</td></tr></table><h2>1. 定位與原則</h2>
+<tr><td>PWA</td><td>頁首膠囊 v6.42＝SW快取 pppchin15-v6.42，activate 清舊快取</td></tr></table><h2>1. 定位與原則</h2>
 <ul>
 <li>台灣閩南主流通版＋現代平權簡化版的提親／訂婚／結婚流程模擬與媒人工作工具。</li>
 <li>核心設計：<strong>提親逐項談妥 → 全系統自動連動</strong>。提親 12 題共識是唯一事實來源（single source of truth），禮清單、訂婚日、結婚日、準備清單、列印匯出全部由它推導。</li>
@@ -43,7 +43,7 @@ li.options{background:#fff;border:1px solid #E5D5C3;border-radius:8px;padding:12
 <li>共識旗標單一來源（v6.13）：<code>consensusFlags(g)</code>／<code>effectiveTableGift(g)</code>／<code>consensusTextConflict(txt,g)</code> 供清單、預算、流程、匯出共用，旗標為主、關鍵字為輔。</li><li>免聘金金飾防呆（v6.13）：prop 提親現場重點新增醒目「提親鐵律：免聘金時，現場不當場喊回禮件數」——網路「三金回二金」省略有收聘金與嫁妝往來前提，媒人先記下心意、會後私下確認預算與方案（改採<strong>收小聘</strong>支應／單純祝福不互回／租借／互免），避免現場僵局。③典故與禮俗依據預設展開，補第 3 點網路說法（預設有收聘金、有辦嫁妝；免聘金套用易忽略資金對等；無單一硬性公式，以雙方家長協議為準）；「媒人免聘金金飾協調話術」新增回應網路常見說法的圓融話術（<strong>收小聘</strong>粗體）。</li><li>提親鐵律卡條件顯示（v6.14）：prop「提親鐵律：免聘金時，現場不當場喊回禮件數」僅在 ② 聘金為免聘金（<code>pin=none</code>）時顯示，收小退大／僅收小聘／全收時隱藏（<code>#propIronRule</code>，<code>renderGiftOpts</code> 依 pin 切換）；內文改中性說法「參考網路常見說法表示」，不提搜尋引擎品牌，<strong>收小聘</strong>粗體保留。</li><li>簡化選項拆回（v6.15）：移除「其他簡化情境勾選」大框與技術字眼；頭尾禮改包紅包／互免移至 ⑥ 禮數規模下頭尾禮設定區（二選一互斥），省略嫁妝與壓箱移至 ② 聘金共識下，每項一句短說明，原連動保留。</li><li>統一彈窗提醒（v6.16）：prop 同 case 同條件只自動彈一次（紀錄存 <code>gift._remindersShown</code>，套範本不重置），對應區塊旁 [檢視提醒] 可重開，多個觸發依優先序排隊，初次載入／切換 case 不自動彈。高優先：pin=none 提親鐵律（中性「網路常見說法」、跳轉③金飾）、pin=none＋goldReturn 回禮資金來源（改為<strong>收小聘</strong>快捷／租借／互免／稍後）（v6.18 已精簡為「改為<strong>收小聘</strong>／稍後再看」2 顆按鈕，租借與互免於 ③ 三方案調整）、gold 切 bless 且原勾回禮自動取消提示、sameDay 且原含訂婚宴／壓桌禮提示隱藏不計入但保留原值。中優先：gold=tbd＋goldReturn 待定不計入、applyPinDefaults／pin:small 明示金額基準與 plan 清空、sp 互斥（simpleWear／wearWaived）與 noDowry 提示先與長輩確認、pin=none＋tea=trad 提示改雙向或確認、evalCounts 單數／避 4／禮車 4 台等 warn 顯示解法（人數輸入停筆 0.9 秒後彈）。③典故色票改白底 #FFFFFF、紫字 #5B2C6F、左邊 4px #7D3C98、邊框 #E5D5C3（v6.19 已改為白底紫字小膠囊，展開為一般說明格式＋重點粗體）；全文搜尋引擎品牌說法改「網路常見說法」（地圖連結除外），所有<strong>收小聘</strong>維持粗體。</li>
 </ul>
 <h2>2. 頁面架構（6 分頁）</h2>
-<p>頂部：標題（明媒正娶 v6.41）→ 主導航 6 分頁 → 喜事存檔列（切換存檔／喜事資料抽屜／列印中心／快速導航連結：撥號、Google Maps 導航）。</p>
+<p>頂部：標題（明媒正娶 v6.42）→ 主導航 6 分頁 → 喜事存檔列（切換存檔／喜事資料抽屜／列印中心／快速導航連結：撥號、Google Maps 導航）。</p>
 <table>
 <tr><th>分頁</th><th>data-tab</th><th>內容</th></tr>
 <tr><td>🤝 提親</td><td>prop</td><td>提親現場重點、媒人話術、12 題共識設定（giftOpts）、下一步導引</td></tr>
@@ -139,11 +139,11 @@ li.options{background:#fff;border:1px solid #E5D5C3;border-radius:8px;padding:12
 <h2>9. PWA</h2>
 <ul>
 <li>manifest：明媒正娶、standalone、紅金圖示 icon-*-v3.svg。</li>
-<li>sw.js：network-first、快取 pppchin15-v6.41，預快取 index/manifest/圖示/5 張婚俗圖。更新關掉重開即新版，不用重裝（圖示／名稱變更才需重裝）。v6.41 為本機預覽，尚未上傳。</li>
+<li>sw.js：network-first、快取 pppchin15-v6.42，預快取 index/manifest/圖示/5 張婚俗圖。更新關掉重開即新版，不用重裝（圖示／名稱變更才需重裝）。v6.42 為本機預覽，尚未上傳。</li>
 </ul>
-<h2>10. v6.41 驗收對照表（12 項候選逐項狀態）</h2>
+<h2>10. v6.42 驗收對照表（12 項候選逐項狀態）</h2>
 <table>
-<tr><th>#</th><th>候選項目</th><th>v6.41 狀態</th><th>說明</th></tr>
+<tr><th>#</th><th>候選項目</th><th>v6.42 狀態</th><th>說明</th></tr>
 <tr><td>1</td><td>免聘金回禮語氣張力</td><td>✅ 已修正</td><td>警告條／典故／三方案／getNoPinPrompts／禮清單／匯出統一「資金來源提醒、非強制共識」，prompts 含改為<strong>收小聘</strong>選項</td></tr>
 <tr><td>2</td><td>gold=tbd 時 goldReturn</td><td>✅ 已修正</td><td>勾選保留、暫不計入回禮金額待確認連動；三方案不顯示；提示掛③金飾題</td></tr>
 <tr><td>3</td><td>金額預設不一致（12萬 vs 16萬）</td><td>✅ 已修正</td><td>標範本基準／可改；不覆蓋已填金額，smallOnly 不歸 0 已填大聘</td></tr>
@@ -156,7 +156,7 @@ li.options{background:#fff;border:1px solid #E5D5C3;border-radius:8px;padding:12
 
 <tr><td>11</td><td>話術與金額行情</td><td>◐ 部分修正，待媒人核對</td><td>已加行情免責；金額待媒人核對</td></tr>
 <tr><td>12</td><td>典故正確性</td><td>◐ 已分層，細節待媒人核對</td><td>古籍僅《禮記·曲禮》，其餘標台灣實務／民間習俗</td></tr>
-<tr><td>＋</td><td>v6.31–v6.41 中立三方案（A收小聘選項之一／B租借輕量／C互免）</td><td>已完成</td><td>警告條、彈窗、③金飾區、話術、匯出一致</td></tr><tr><td>＋</td><td>金額保留／自訂調整中</td><td>已完成</td><td>小字提示已保留／已套用範本基準</td></tr><tr><td>＋</td><td>訂結同天順序緩衝</td><td>已完成</td><td>10–15分限同場地／同社區，跨區另加車程</td></tr><tr><td>＋</td><td>高爭議習俗替代註記</td><td>已完成</td><td>吊豬肉、丟扇潑水米篩黑傘火爐瓦片現代替代</td></tr><tr><td>＋</td><td>6類實務清單</td><td>✅ 已完成（v6.39）</td><td>團隊檔期、賓客喜帖喜餅、宴客收禮台、登記文件、隨身包換裝、婚後對帳；匯出勾選保留</td></tr><tr><td>10</td><td>無密碼門</td><td>⏸ 未改，維持現狀（待決策）</td><td>不在本輪範圍，補密碼需另行允許；資料僅存本機，匯出隱私提醒已加</td></tr></table>
+<tr><td>＋</td><td>v6.31–v6.42 中立三方案（A收小聘選項之一／B租借輕量／C互免）</td><td>已完成</td><td>警告條、彈窗、③金飾區、話術、匯出一致</td></tr><tr><td>＋</td><td>金額保留／自訂調整中</td><td>已完成</td><td>小字提示已保留／已套用範本基準</td></tr><tr><td>＋</td><td>訂結同天順序緩衝</td><td>已完成</td><td>10–15分限同場地／同社區，跨區另加車程</td></tr><tr><td>＋</td><td>高爭議習俗替代註記</td><td>已完成</td><td>吊豬肉、丟扇潑水米篩黑傘火爐瓦片現代替代</td></tr><tr><td>＋</td><td>6類實務清單</td><td>✅ 已完成（v6.39）</td><td>團隊檔期、賓客喜帖喜餅、宴客收禮台、登記文件、隨身包換裝、婚後對帳；匯出勾選保留</td></tr><tr><td>10</td><td>無密碼門</td><td>⏸ 未改，維持現狀（待決策）</td><td>不在本輪範圍，補密碼需另行允許；資料僅存本機，匯出隱私提醒已加</td></tr></table>
 <h2>11. 主要函式地圖</h2>
 <ul>
 <li>狀態：newCaseObj / curCase / save / switchCaseById / renderCaseUi</li>
@@ -165,4 +165,4 @@ li.options{background:#fff;border:1px solid #E5D5C3;border-radius:8px;padding:12
 <li>清單：buildDynamicChecklists / filteredStaticChecklists / cleanStaticChecklistText / renderCL</li>
 <li>匯出：buildExportConfig / lintExportConfig / sanitizeExportText / confirmExportPrivacy / buildFullExportHtml / renderPrintPreview</li>
 <li>其他：speak（語音）/ renderWords（吉祥話）/ renderAll（全域重繪）</li>
-<li>免聘金回禮彈窗修復（v6.20）：主動切三／四／五金（含 bless 切回、三改四）、主動勾「收金飾需要回禮」、或切聘金進免聘金且已勾回禮時，清舊去重鍵並強制重評回禮資金來源提醒（含改為<strong>收小聘</strong>快捷），不再被 <code>gift._remindersShown</code> 舊鍵擋掉；初次載入／切換 case 仍不自動彈，[檢視提醒] 可隨時重開。卡點在 <code>checkPropReminders</code>／<code>queueReminder</code>：舊版只在 gold/goldReturn 變更時清鍵、且三改四金前後皆符合條件不算轉換。</li><li>提親共識總覽三層顏色（v6.21）：共識小膠囊中性白底 #FFFFFF、邊框 #E2D6C8、文字 #3B2A20；「尚有 X 項免聘金回禮／花費提醒未標記確認」警告條琥珀底 #FFF4E0、文字 #8D4E00、邊框 #E8B86D、左粗邊 4px #D97706；「系統初步判斷」青藍底 #F0F7F9、邊框 #C5DDE3、左邊條 4px #1E6B7B、標題 #1E6B7B、金額深紅粗體 #8B2E2E；下方紅／黃按鈕不變。</li></ul><details><summary><b>修訂歷程附錄（v6.13–v6.41）</b></summary><p>v6.41：純文件同步（6類清單寫入第2/6/7/10節、驗收表列序、歷史條文入附錄）；v6.40：修復金額提示語法錯誤造成頁面卡死；v6.39：準備清單補6類婚禮實務清單（團隊檔期、賓客喜帖喜餅、宴客收禮台、登記文件、隨身包換裝、婚後對帳），匯出同步勾選；v6.38：文件瑕疵修正（驗收表第10列、段落歸位、舊版改動入附錄）；v6.37：日期合理性檢查、訂結同天分頁提示與匯出合併標示、起始時間基準；v6.36：文件文字清理（第5節A/B/C、驗收表合併、附錄歸位）；v6.35：三方案排序改A收小聘（選項之一）／B租借輕量／C互免，文件與UI收斂，訂結同天緩衝註記；金額保留／範本基準小字提示與「自訂調整中」標記；訂結同天順序緩衝與行程緊湊提醒；吊豬肉／丟扇潑水米篩黑傘火爐瓦片現代替代與南北差異、金飾回禮紅包折抵部分回禮說明。</p><p>v6.32：鐵律與全站提醒彈窗規格統一核對（僅 pin=none 顯示、1行短標、正文1–2句、最多2鈕、檢視提醒重開、同條件只彈一次）。</p><p>v6.31：免聘金＋金飾回禮改中立「資金與對等確認提醒」，A收小聘（選項之一）／B租借輕量／C互免三方案並列，警告條、彈窗、③金飾區、話術一致。</p><p>v6.30：圖解區米篩黑傘火爐瓦片說明補齊，新增丟扇、潑水圖解卡。</p><p>v6.29：禮肉改現代版禮車吊豬肉情境，新增「吊豬肉」詞彙。</p><p>v6.28：禮炮改傳統鞭炮＋環保電子禮炮兩種同圖，六禮/十二禮/禮香/頭尾改自繪漂亮版。</p><p>v6.27：親家帖/十二版帖與送日子單改外表封面＋內容範例同圖；全詞彙重查情境圖：敬茶/摸橘子蘋果/米篩黑傘/跨火爐/踩瓦片/安床/坐床/探房/帶路雞上車/壓桌禮/聘金/媒人禮改情境，其餘物件圖（禮品食品金飾等）維持。</p><p>v6.26：三金/四金/五金意象圖分開（三金項鍊手鐲戒指、四金加耳環、五金再加腳鍊）；日課表/覆課改三樣同圖（紅紙日課表＋覆課紅包＋伴手禮）；帶根青竹改綁豬肉情境圖、開門禮改新郎塞紅包情境圖、丟扇改新娘上禮車丟扇情境圖。</p><p>v6.25：送日子單/送日頭/送日課/日課表/覆課改紅紙自製範例圖（雙方生辰、訂婚結婚吉日、迎娶時辰、沖生肖），親家帖/十二版帖改紅紙親家帖範例，取代喜帖封面照。</p><p>v6.24：清單生僻物件彈窗改真實圖片（Wikimedia Commons 免費授權真照片＋AI 繪製示意圖，img/term-*.svg 內嵌圖檔，彈窗附來源標示；點開才載入並快取）。</p><p>v6.23：提親鐵律說詞改版，免聘金備三金四金五金多半是討吉利與長輩祝福，不套公式喊回禮件數（卡片、彈窗、典故同步）。</p><p>v6.22：清單生僻物件加粗可點，跳圖片＋白話說明，「知道了」回原地。</p><p>v6.21：提親共識總覽三層顏色（膠囊中性白、警告琥珀、系統判斷青藍），紅黃按鈕不變。</p><p>v6.20：免聘金回禮彈窗去重修復，主動切金飾／勾回禮／切免聘金強制重評，初載切 case 不彈。</p><p>v6.19：協調參考視覺降噪，典故小膠囊（白底紫字），展開為一般說明格式＋重點粗體。</p><p>v6.18：免聘金＋三四五金回禮提示修復，僅bless跳過，gold/goldReturn變更重算去重鍵；祝福彈窗角標「已更新」。</p></details></body>
+<li>免聘金回禮彈窗修復（v6.20）：主動切三／四／五金（含 bless 切回、三改四）、主動勾「收金飾需要回禮」、或切聘金進免聘金且已勾回禮時，清舊去重鍵並強制重評回禮資金來源提醒（含改為<strong>收小聘</strong>快捷），不再被 <code>gift._remindersShown</code> 舊鍵擋掉；初次載入／切換 case 仍不自動彈，[檢視提醒] 可隨時重開。卡點在 <code>checkPropReminders</code>／<code>queueReminder</code>：舊版只在 gold/goldReturn 變更時清鍵、且三改四金前後皆符合條件不算轉換。</li><li>提親共識總覽三層顏色（v6.21）：共識小膠囊中性白底 #FFFFFF、邊框 #E2D6C8、文字 #3B2A20；「尚有 X 項免聘金回禮／花費提醒未標記確認」警告條琥珀底 #FFF4E0、文字 #8D4E00、邊框 #E8B86D、左粗邊 4px #D97706；「系統初步判斷」青藍底 #F0F7F9、邊框 #C5DDE3、左邊條 4px #1E6B7B、標題 #1E6B7B、金額深紅粗體 #8B2E2E；下方紅／黃按鈕不變。</li></ul><details><summary><b>修訂歷程附錄（v6.13–v6.42）</b></summary><p>v6.42：提親青藍/訂婚梅紫/結婚朱紅主題色、訂結同天紅金漸層、列印保色；v6.41：純文件同步（6類清單寫入第2/6/7/10節、驗收表列序、歷史條文入附錄）；v6.40：修復金額提示語法錯誤造成頁面卡死；v6.39：準備清單補6類婚禮實務清單（團隊檔期、賓客喜帖喜餅、宴客收禮台、登記文件、隨身包換裝、婚後對帳），匯出同步勾選；v6.38：文件瑕疵修正（驗收表第10列、段落歸位、舊版改動入附錄）；v6.37：日期合理性檢查、訂結同天分頁提示與匯出合併標示、起始時間基準；v6.36：文件文字清理（第5節A/B/C、驗收表合併、附錄歸位）；v6.35：三方案排序改A收小聘（選項之一）／B租借輕量／C互免，文件與UI收斂，訂結同天緩衝註記；金額保留／範本基準小字提示與「自訂調整中」標記；訂結同天順序緩衝與行程緊湊提醒；吊豬肉／丟扇潑水米篩黑傘火爐瓦片現代替代與南北差異、金飾回禮紅包折抵部分回禮說明。</p><p>v6.32：鐵律與全站提醒彈窗規格統一核對（僅 pin=none 顯示、1行短標、正文1–2句、最多2鈕、檢視提醒重開、同條件只彈一次）。</p><p>v6.31：免聘金＋金飾回禮改中立「資金與對等確認提醒」，A收小聘（選項之一）／B租借輕量／C互免三方案並列，警告條、彈窗、③金飾區、話術一致。</p><p>v6.30：圖解區米篩黑傘火爐瓦片說明補齊，新增丟扇、潑水圖解卡。</p><p>v6.29：禮肉改現代版禮車吊豬肉情境，新增「吊豬肉」詞彙。</p><p>v6.28：禮炮改傳統鞭炮＋環保電子禮炮兩種同圖，六禮/十二禮/禮香/頭尾改自繪漂亮版。</p><p>v6.27：親家帖/十二版帖與送日子單改外表封面＋內容範例同圖；全詞彙重查情境圖：敬茶/摸橘子蘋果/米篩黑傘/跨火爐/踩瓦片/安床/坐床/探房/帶路雞上車/壓桌禮/聘金/媒人禮改情境，其餘物件圖（禮品食品金飾等）維持。</p><p>v6.26：三金/四金/五金意象圖分開（三金項鍊手鐲戒指、四金加耳環、五金再加腳鍊）；日課表/覆課改三樣同圖（紅紙日課表＋覆課紅包＋伴手禮）；帶根青竹改綁豬肉情境圖、開門禮改新郎塞紅包情境圖、丟扇改新娘上禮車丟扇情境圖。</p><p>v6.25：送日子單/送日頭/送日課/日課表/覆課改紅紙自製範例圖（雙方生辰、訂婚結婚吉日、迎娶時辰、沖生肖），親家帖/十二版帖改紅紙親家帖範例，取代喜帖封面照。</p><p>v6.24：清單生僻物件彈窗改真實圖片（Wikimedia Commons 免費授權真照片＋AI 繪製示意圖，img/term-*.svg 內嵌圖檔，彈窗附來源標示；點開才載入並快取）。</p><p>v6.23：提親鐵律說詞改版，免聘金備三金四金五金多半是討吉利與長輩祝福，不套公式喊回禮件數（卡片、彈窗、典故同步）。</p><p>v6.22：清單生僻物件加粗可點，跳圖片＋白話說明，「知道了」回原地。</p><p>v6.21：提親共識總覽三層顏色（膠囊中性白、警告琥珀、系統判斷青藍），紅黃按鈕不變。</p><p>v6.20：免聘金回禮彈窗去重修復，主動切金飾／勾回禮／切免聘金強制重評，初載切 case 不彈。</p><p>v6.19：協調參考視覺降噪，典故小膠囊（白底紫字），展開為一般說明格式＋重點粗體。</p><p>v6.18：免聘金＋三四五金回禮提示修復，僅bless跳過，gold/goldReturn變更重算去重鍵；祝福彈窗角標「已更新」。</p></details></body>
