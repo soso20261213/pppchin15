@@ -444,7 +444,7 @@
 <body>
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.26</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.27</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -1183,26 +1183,26 @@ document.getElementById('imgModalClose').onclick=()=>document.getElementById('im
 document.getElementById('imgModal').onclick=e=>{if(e.target.id==='imgModal') e.currentTarget.classList.remove('on');};
 /* ===== v6.22 清單生僻物件圖解：粗體可點，跳圖片＋白話，按「知道了」回原地 ===== */
 const TERM_PICS={
- '帶路雞':{pic:'chicken',e:'🐓',img:'img/term-chicken.svg',cr:'圖：AI 繪製示意',d:'女方準備的一對雞（現在多用布偶或金雞擺飾），放上禮車帶到男方家。台語「雞」同「家」，象徵起家興旺。'},
- '米篩':{pic:'fire',e:'☂️',img:'img/term-sieve.svg',cr:'圖：AI 繪製示意',d:'竹編的圓形篩子，上面常畫八卦。新娘出門時撐在頭上遮天避邪，代表新娘當天最大、不可直接見天。'},
- '黑傘':{pic:'fire',e:'☂️',img:'img/term-umbrella.svg',cr:'圖：Wikimedia Commons（Shixart1985，CC BY 2.0）',d:'新娘有身孕時，出門改撐黑傘代替米篩，避免米篩的八卦沖到胎神，一樣是遮頭避邪。'},
- '火爐':{pic:'fire',e:'🔥',img:'img/term-stove.svg',cr:'圖：AI 繪製示意',d:'門口放的小炭爐，新娘進男方家門前跨過去，象徵把晦氣燒掉、越過越旺。旁邊要有人扶，小心婚紗裙襬。'},
- '炭爐':{pic:'fire',e:'🔥',img:'img/term-stove.svg',cr:'圖：AI 繪製示意',d:'就是過火爐用的小爐子，裡面放木炭。新娘跨過去除晦氣、興旺家運。'},
- '瓦片':{pic:'fire',e:'🧱',img:'img/term-tile.svg',cr:'圖：Wikimedia Commons（W.carter，CC0）',d:'放在男方家門檻前的紅瓦片，新娘一腳踩破，象徵把不好的運勢踩碎留在門外，俗稱「瓦破人圓」。門檻本身不可踩，要跨過去。'},
- '送日子單':{pic:'cards',e:'📜',img:'img/term-songri.svg',cr:'圖：紅紙自製範例，內容僅供參考',d:'就是「送日頭」：媒人把紅紙日課表送到女方家確認，內容如圖範例——雙方姓名生辰、訂婚與結婚吉日、迎娶時辰、當日沖的生肖。'},
- '送日頭':{pic:'cards',e:'📜',img:'img/term-songri.svg',cr:'圖：紅紙自製範例，內容僅供參考',d:'媒人把紅紙日課表（訂婚、結婚吉日）送到女方家確認，常在中午前送達，附覆課紅包與伴手禮。'},
- '送日課':{pic:'cards',e:'📜',img:'img/term-songri.svg',cr:'圖：紅紙自製範例，內容僅供參考',d:'同「送日頭」，把寫好吉日的紅紙日課表送到女方家，請女方確認日期。'},
+ '帶路雞':{pic:'chicken',e:'🐓',img:'img/term-chicken-scene.svg',cr:'圖：AI 繪製示意（情境）',d:'女方準備的一對雞（現在多用布偶或金雞擺飾），放上禮車帶到男方家。台語「雞」同「家」，象徵起家興旺。'},
+ '米篩':{pic:'fire',e:'☂️',img:'img/term-sieve-umbrella.svg',cr:'圖：AI 繪製示意（情境）',d:'竹編的圓形篩子，上面常畫八卦。新娘出門時撐在頭上遮天避邪，代表新娘當天最大、不可直接見天。'},
+ '黑傘':{pic:'fire',e:'☂️',img:'img/term-sieve-umbrella.svg',cr:'圖：AI 繪製示意（情境）',d:'新娘有身孕時，出門改撐黑傘代替米篩，避免米篩的八卦沖到胎神，一樣是遮頭避邪。'},
+ '火爐':{pic:'fire',e:'🔥',img:'img/term-stove-scene.svg',cr:'圖：AI 繪製示意（情境）',d:'門口放的小炭爐，新娘進男方家門前跨過去，象徵把晦氣燒掉、越過越旺。旁邊要有人扶，小心婚紗裙襬。'},
+ '炭爐':{pic:'fire',e:'🔥',img:'img/term-stove-scene.svg',cr:'圖：AI 繪製示意（情境）',d:'就是過火爐用的小爐子，裡面放木炭。新娘跨過去除晦氣、興旺家運。'},
+ '瓦片':{pic:'fire',e:'🧱',img:'img/term-tile-scene.svg',cr:'圖：AI 繪製示意（情境）',d:'放在男方家門檻前的紅瓦片，新娘一腳踩破，象徵把不好的運勢踩碎留在門外，俗稱「瓦破人圓」。門檻本身不可踩，要跨過去。'},
+ '送日子單':{pic:'cards',e:'📜',img:'img/term-songri.svg',cr:'圖：外表 AI 繪製示意＋紅紙自製內容範例',d:'就是「送日頭」：媒人把紅紙日課表送到女方家確認，內容如圖範例——雙方姓名生辰、訂婚與結婚吉日、迎娶時辰、當日沖的生肖。'},
+ '送日頭':{pic:'cards',e:'📜',img:'img/term-songri.svg',cr:'圖：外表 AI 繪製示意＋紅紙自製內容範例',d:'媒人把紅紙日課表（訂婚、結婚吉日）送到女方家確認，常在中午前送達，附覆課紅包與伴手禮。'},
+ '送日課':{pic:'cards',e:'📜',img:'img/term-songri.svg',cr:'圖：外表 AI 繪製示意＋紅紙自製內容範例',d:'同「送日頭」，把寫好吉日的紅紙日課表送到女方家，請女方確認日期。'},
  '日課表':{pic:'cards',e:'📜',img:'img/term-rike.svg',cr:'圖：AI 繪製示意（日課表＋覆課紅包＋伴手禮）',d:'紅紙寫的吉日單，上面寫訂婚、結婚的日期與吉時，由媒人送到女方家確認。'},
  '覆課':{pic:'cards',e:'🧧',img:'img/term-rike.svg',cr:'圖：AI 繪製示意（日課表＋覆課紅包＋伴手禮）',d:'女方收到日課表後，可請自家信任的老師再核對一次吉日，叫「覆課」；覆課紅包是謝謝對方核對的心意。'},
- '親家帖':{pic:'cards',e:'💌',img:'img/term-qinjiatie.svg',cr:'圖：紅紙自製範例，內容僅供參考',d:'迎娶時新郎親手交給女方父母的帖子，正式敬邀岳父母出席喜宴坐主桌。'},
- '十二版帖':{pic:'cards',e:'💌',img:'img/term-qinjiatie.svg',cr:'圖：紅紙自製範例，內容僅供參考',d:'傳統親家帖的摺頁形式，摺起來有十二面，所以叫十二版帖，迎娶時交給女方父母。'},
- '壓茶甌':{pic:'tea',e:'🍵',img:'img/term-tea.svg',cr:'圖：Wikimedia Commons（Pauloleong2002，CC BY-SA 4.0）',d:'奉茶時長輩喝完甜茶，把紅包捲起來放進茶杯裡回贈新人，這個紅包就叫壓茶甌（甌就是杯子）。'},
- '甜茶':{pic:'tea',e:'🍵',img:'img/term-tea.svg',cr:'圖：Wikimedia Commons（Pauloleong2002，CC BY-SA 4.0）',d:'用桂圓、紅棗加糖煮的甜茶，訂婚奉茶時端給長輩喝，象徵甜甜蜜蜜、早生貴子。'},
- '高椅':{pic:'tea',e:'🪑',d:'訂婚戴戒指時，新娘坐在客廳中央的高椅上、腳踩小矮凳，面朝外讓男方戴戒指。'},
- '小矮凳':{pic:'tea',e:'🪑',d:'配高椅用的小凳子，新娘坐高椅時腳踩著，象徵步步高升。'},
- '矮凳':{pic:'tea',e:'🪑',d:'配高椅用的小凳子，新娘坐高椅戴戒指時腳踩著，象徵步步高升。'},
- '摸橘子':{pic:'fruit',e:'🍊',img:'img/term-orangeplate.svg',cr:'圖：AI 繪製示意',d:'晚輩端紅盤放兩顆橘子請新娘摸一下，台語「橘」近「吉」，大吉大利；新娘再回贈紅包。'},
- '摸蘋果':{pic:'fruit',e:'🍎',d:'非橘子產季改用紅蘋果，台語「蘋」近「平」，平平安安；新娘摸一下再回贈紅包。'},
+ '親家帖':{pic:'cards',e:'💌',img:'img/term-qinjiatie.svg',cr:'圖：外表 AI 繪製示意＋紅紙自製內容範例',d:'迎娶時新郎親手交給女方父母的帖子，正式敬邀岳父母出席喜宴坐主桌。'},
+ '十二版帖':{pic:'cards',e:'💌',img:'img/term-qinjiatie.svg',cr:'圖：外表 AI 繪製示意＋紅紙自製內容範例',d:'傳統親家帖的摺頁形式，摺起來有十二面，所以叫十二版帖，迎娶時交給女方父母。'},
+ '壓茶甌':{pic:'tea',e:'🍵',img:'img/term-tea-scene.svg',cr:'圖：AI 繪製示意（情境）',d:'奉茶時長輩喝完甜茶，把紅包捲起來放進茶杯裡回贈新人，這個紅包就叫壓茶甌（甌就是杯子）。'},
+ '甜茶':{pic:'tea',e:'🍵',img:'img/term-tea-scene.svg',cr:'圖：AI 繪製示意（情境）',d:'用桂圓、紅棗加糖煮的甜茶，訂婚奉茶時端給長輩喝，象徵甜甜蜜蜜、早生貴子。'},
+ '高椅':{pic:'tea',e:'🪑',img:'img/term-tea-scene.svg',cr:'圖：AI 繪製示意（情境）',d:'訂婚戴戒指時，新娘坐在客廳中央的高椅上、腳踩小矮凳，面朝外讓男方戴戒指。'},
+ '小矮凳':{pic:'tea',e:'🪑',img:'img/term-tea-scene.svg',cr:'圖：AI 繪製示意（情境）',d:'配高椅用的小凳子，新娘坐高椅時腳踩著，象徵步步高升。'},
+ '矮凳':{pic:'tea',e:'🪑',img:'img/term-tea-scene.svg',cr:'圖：AI 繪製示意（情境）',d:'配高椅用的小凳子，新娘坐高椅戴戒指時腳踩著，象徵步步高升。'},
+ '摸橘子':{pic:'fruit',e:'🍊',img:'img/term-fruit-scene.svg',cr:'圖：AI 繪製示意（情境）',d:'晚輩端紅盤放兩顆橘子請新娘摸一下，台語「橘」近「吉」，大吉大利；新娘再回贈紅包。'},
+ '摸蘋果':{pic:'fruit',e:'🍎',img:'img/term-fruit-scene.svg',cr:'圖：AI 繪製示意（情境）',d:'非橘子產季改用紅蘋果，台語「蘋」近「平」，平平安安；新娘摸一下再回贈紅包。'},
  '六禮':{e:'🎁',img:'img/term-gifts.svg',cr:'圖：Wikimedia Commons（Bluechoc，CC BY-SA 4.0）',d:'男方訂婚要備的六樣禮品，常見是喜餅、禮香禮炮禮燭、四色糖、福圓等，各家組合略有不同，數量取雙數。'},
  '十二禮':{e:'🎁',img:'img/term-gifts.svg',cr:'圖：Wikimedia Commons（Bluechoc，CC BY-SA 4.0）',d:'比六禮更完整的十二樣禮品，多了米香、麵線、豬腳、酒、布料、雞鴨等，象徵豐盛圓滿。'},
  '四色糖':{e:'🍬',img:'img/term-candy.svg',cr:'圖：Wikimedia Commons（Pauloleong2002，CC BY-SA 4.0）',d:'冬瓜糖、冰糖、桔餅、糖果四種甜食，象徵新人甜甜蜜蜜。'},
@@ -1218,23 +1218,23 @@ const TERM_PICS={
  '嫁妝':{e:'🛏️',img:'img/term-dowry.svg',cr:'圖：AI 繪製示意',d:'女方陪嫁帶去新家的東西，以前是家具、家電、金飾，現在多依雙方協議簡化或改現金。'},
  '好命婆':{e:'👵',img:'img/term-granny.svg',cr:'圖：AI 繪製示意',d:'請一位婚姻幸福、子孫滿堂的長輩女性來牽新娘、講吉祥話，象徵把好命傳給新人。'},
  '開門禮':{e:'🧧',img:'img/term-kaimen.svg',cr:'圖：AI 繪製示意（新郎塞開門紅包）',d:'迎娶到女方家時，給開門的人（或伴娘）的紅包，討個喜氣才開門。'},
- '壓桌禮':{e:'🧧',img:'img/term-hongbao.svg',cr:'圖：Wikimedia Commons（AH-LOD，CC BY-SA 4.0）',d:'訂婚宴上男方包的紅包，補貼男方出席親友的桌錢，是台灣常見的實務做法。'},
+ '壓桌禮':{e:'🧧',img:'img/term-yazhuo.svg',cr:'圖：AI 繪製示意（情境）',d:'訂婚宴上男方包的紅包，補貼男方出席親友的桌錢，是台灣常見的實務做法。'},
  '退餅':{e:'🥮',img:'img/term-cakebox.svg',cr:'圖：AI 繪製示意',d:'女方把喜餅退回雙數幾盒（常見 2～6 盒）給男方帶回拜祖先、分享福氣。'},
- '聘金':{e:'🧧',img:'img/term-hongbao.svg',cr:'圖：Wikimedia Commons（AH-LOD，CC BY-SA 4.0）',d:'男方給女方的禮金，分大聘和小聘，金額取吉利雙數；收多少、退多少都由雙方事先講好。'},
- '大聘':{e:'🧧',img:'img/term-hongbao.svg',cr:'圖：Wikimedia Commons（AH-LOD，CC BY-SA 4.0）',d:'聘金裡金額較大的那包，台灣最常見是當場原封退回給男方，只收小聘。'},
- '小聘':{e:'🧧',img:'img/term-hongbao.svg',cr:'圖：Wikimedia Commons（AH-LOD，CC BY-SA 4.0）',d:'聘金裡金額較小的那包，通常女方收下，用來辦訂婚宴、補貼籌備。'},
+ '聘金':{e:'🧧',img:'img/term-pinjin.svg',cr:'圖：AI 繪製示意（情境）',d:'男方給女方的禮金，分大聘和小聘，金額取吉利雙數；收多少、退多少都由雙方事先講好。'},
+ '大聘':{e:'🧧',img:'img/term-pinjin.svg',cr:'圖：AI 繪製示意（情境）',d:'聘金裡金額較大的那包，台灣最常見是當場原封退回給男方，只收小聘。'},
+ '小聘':{e:'🧧',img:'img/term-pinjin.svg',cr:'圖：AI 繪製示意（情境）',d:'聘金裡金額較小的那包，通常女方收下，用來辦訂婚宴、補貼籌備。'},
  '結彩':{e:'🎀',img:'img/term-carribbon.svg',cr:'圖：AI 繪製示意',d:'禮車車頭綁彩帶、花球裝飾。正式禮車取雙數，若車數不吉利，多出的車不結彩、改當工作車。'},
  '帶根青竹':{e:'🎋',img:'img/term-bamboo-pork.svg',cr:'圖：AI 繪製示意（帶根青竹綁豬肉）',d:'主禮車頭掛一支帶根帶葉的青竹，象徵有頭有尾；綁豬肉是傳統說法餵迎娶路上的白虎煞。'},
  '青竹':{e:'🎋',img:'img/term-bamboo.svg',cr:'圖：Wikimedia Commons（Kaviya Rajendran，CC BY-SA 4.0）',d:'掛在主禮車頭的竹子，要帶根帶葉，象徵有頭有尾、節節高升。'},
  '丟扇':{e:'🪭',img:'img/term-diusan.svg',cr:'圖：AI 繪製示意（新娘上禮車丟扇）',d:'新娘上禮車、車開動後把扇子丟出窗外，台語「扇」諧音「性」，象徵把壞脾氣留在娘家。'},
  '潑水':{e:'💦',img:'img/term-water.svg',cr:'圖：AI 繪製示意',d:'新娘出門後女方家人潑一盆水，古意是祝福女兒自立；現在很多家庭怕聯想不好，已省略。'},
- '安床':{e:'🛏️',img:'img/term-bed.svg',cr:'圖：AI 繪製示意',d:'結婚前把新床鋪好、佈置新房，常請好命的人幫忙，象徵夫妻和好、早生貴子。'},
- '坐床':{e:'🛏️',img:'img/term-bed.svg',cr:'圖：AI 繪製示意',d:'新人進新房後坐在床邊吃甜湯圓，象徵圓滿甜蜜；床邊常放長凳或套新郎長褲的椅子。'},
- '探房':{e:'🧧',img:'img/term-hongbao.svg',cr:'圖：Wikimedia Commons（AH-LOD，CC BY-SA 4.0）',d:'親友到新房看新娘、討喜氣，新娘回贈的小紅包叫探房紅包。'},
+ '安床':{e:'🛏️',img:'img/term-anchuang.svg',cr:'圖：AI 繪製示意（情境）',d:'結婚前把新床鋪好、佈置新房，常請好命的人幫忙，象徵夫妻和好、早生貴子。'},
+ '坐床':{e:'🛏️',img:'img/term-zuochuang.svg',cr:'圖：AI 繪製示意（情境）',d:'新人進新房後坐在床邊吃甜湯圓，象徵圓滿甜蜜；床邊常放長凳或套新郎長褲的椅子。'},
+ '探房':{e:'🧧',img:'img/term-tanfang.svg',cr:'圖：AI 繪製示意（情境）',d:'親友到新房看新娘、討喜氣，新娘回贈的小紅包叫探房紅包。'},
  '三金':{e:'💍',img:'img/term-gold3.svg',cr:'圖：AI 繪製示意',d:'如圖三件：金項鍊、金手鐲、金戒指。各家組合略有不同。'},
  '四金':{e:'💍',img:'img/term-gold4.svg',cr:'圖：AI 繪製示意',d:'如圖四件：三金（項鍊、手鐲、戒指）再加一對金耳環。'},
  '五金':{e:'💍',img:'img/term-gold5.svg',cr:'圖：AI 繪製示意',d:'如圖五件：四金再加金腳鍊（也有用金條或胸針），是比較完整的組合，依雙方協議。'},
- '媒人禮':{e:'🧧',img:'img/term-hongbao.svg',cr:'圖：Wikimedia Commons（AH-LOD，CC BY-SA 4.0）',d:'謝謝媒人牽線奔走的紅包，訂婚、結婚時由雙方家長致贈。'},
+ '媒人禮':{e:'🧧',img:'img/term-meiren.svg',cr:'圖：AI 繪製示意（情境）',d:'謝謝媒人牽線奔走的紅包，訂婚、結婚時由雙方家長致贈。'},
  '扛禮':{e:'🎁',img:'img/term-carry.svg',cr:'圖：AI 繪製示意',d:'幫忙搬聘禮、禮品的親友，傳統取雙數人數，事後給紅包致謝。'}
 };
 const TERM_KEYS=Object.keys(TERM_PICS).sort((a,b)=>b.length-a.length);
