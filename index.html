@@ -446,6 +446,113 @@
   #h-cl-eng,#h-cl-groom-eng,#h-cl-bride-eng{border-left:5px solid #C23B68;padding-left:8px}
   #h-cl-wed,#h-cl-groom-wed,#h-cl-bride-wed{border-left:5px solid #8B2E2E;padding-left:8px}
   .same-day-head{background:linear-gradient(135deg,#B3543F,#8B2E2E);color:#fff;border:1px solid var(--same-bd)}
+  /* v6.55 全站互動化元件樣式 */
+  @keyframes fadeSlideIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .panel.on{animation:fadeSlideIn .22s ease-out}
+  .btn,nav button,.seg button,.qchips button,.filter button,.plan-opt{transition:transform .12s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
+  .btn:active,.seg button:active,.qchips button:active,.filter button:active{transform:scale(.97)}
+  /* 全域互動總覽儀表板 */
+  .dash-bar{background:#fffdf9;border-bottom:1.5px solid #f0dcc0;padding:8px 20px}
+  .dash-in{width:100%;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media (max-width:760px){.dash-bar{padding:8px 10px}.dash-in{grid-template-columns:repeat(2,1fr);gap:6px}}
+  .dash-card{background:#FFF5F7;border:1.5px solid #F2B8C6;border-radius:12px;padding:8px 11px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px;color:#3a1d12;transition:transform .14s,box-shadow .15s,border-color .15s}
+  .dash-card:hover{transform:translateY(-1px);border-color:#C23B68;box-shadow:0 3px 10px rgba(194,59,104,.14)}
+  .dash-card .dlbl{font-size:.76rem;font-weight:800;color:#8a6d5d;display:flex;align-items:center;justify-content:space-between;gap:4px}
+  .dash-card .dval{font-size:1.02rem;font-weight:900;color:#7A1F2B;line-height:1.25}
+  .dash-card .dsub{font-size:.74rem;color:#78553a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dash-mini-prog{height:5px;background:#f5d5de;border-radius:99px;overflow:hidden;margin-top:2px}
+  .dash-mini-prog i{display:block;height:100%;background:linear-gradient(90deg,#e8b64c,#C23B68);transition:width .35s}
+  /* 互動 Toast */
+  .toast-box{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:rgba(122,31,43,.95);color:#fff;padding:9px 18px;border-radius:999px;font-size:.88rem;font-weight:800;z-index:95;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+  .toast-box.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* 提親逐題引導模式 */
+  .wiz-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:8px 10px;background:#FFF5F7;border:1.5px solid #F2B8C6;border-radius:12px}
+  .wiz-mode-grp{display:flex;gap:6px;flex-wrap:wrap}
+  .wiz-mode-grp button{border:1.5px solid #F2B8C6;background:#fff;color:#7A1F2B;border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:800;cursor:pointer}
+  .wiz-mode-grp button.on{background:#FCE4EC;border-color:#C23B68;color:#7A1F2B;box-shadow:0 2px 6px rgba(194,59,104,.16)}
+  .wiz-dots{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 10px}
+  .wiz-dot{border:1.5px solid #F2B8C6;background:#fff;color:#7A1F2B;border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:800;cursor:pointer;transition:.15s}
+  .wiz-dot.cur{background:#C23B68;border-color:#C23B68;color:#fff;box-shadow:0 2px 8px rgba(194,59,104,.28)}
+  .wiz-dot:hover:not(.cur){background:#FCE4EC}
+  .wiz-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1.5px dashed #f0dcc0}
+  .wiz-nav button{flex:1;padding:11px 14px;border-radius:12px;font-size:.96rem;font-weight:900;cursor:pointer}
+  .wiz-float{position:sticky;bottom:10px;z-index:20;margin-top:10px;background:rgba(255,253,249,.96);backdrop-filter:blur(6px);border:2px solid #C23B68;border-radius:14px;padding:9px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 6px 20px rgba(122,31,43,.16)}
+  .wiz-float .wf-info{font-size:.86rem;font-weight:800;color:#7A1F2B}
+  .wiz-float .wf-info b{color:#b3122b;font-size:.98rem}
+  /* 提親現場快檢核 */
+  .prop-quick-chk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .prop-quick-chk label{display:inline-flex;align-items:center;gap:6px;background:#FFF5F7;border:1.5px solid #F2B8C6;border-radius:999px;padding:5px 12px;font-size:.84rem;font-weight:800;color:#7A1F2B;cursor:pointer;transition:.15s}
+  .prop-quick-chk label.on{background:#e6f4ea;border-color:#52b788;color:#1b5e20;text-decoration:line-through}
+  .prop-quick-chk input{accent-color:#1b5e20;width:16px;height:16px;margin:0}
+  /* 禮清單互動預算條與篩選 */
+  .bchart{margin:10px 0 12px;background:#fff;border:1.5px solid #efd69b;border-radius:12px;padding:11px 12px}
+  .bchart-bar{display:flex;height:18px;border-radius:999px;overflow:hidden;background:#f6e6cf;margin:8px 0}
+  .bchart-seg{height:100%;transition:width .35s ease;cursor:pointer}
+  .bchart-seg:hover{filter:brightness(1.08)}
+  .bchart-leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.82rem;font-weight:700}
+  .bchart-leg span{display:inline-flex;align-items:center;gap:5px;cursor:pointer;padding:2px 6px;border-radius:6px}
+  .bchart-leg span:hover{background:#fff8e6}
+  .bchart-leg i{display:inline-block;width:11px;height:11px;border-radius:3px}
+  .gift-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+  .gift-filter button{border:1.5px solid #c7dbfb;background:#fff;color:#1e3a8a;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:800;cursor:pointer}
+  .gift-filter button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+  /* 流程頁互動元件：步驟跳轉、子清單、場控計時 */
+  .step-jump-strip{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;margin-bottom:8px;scrollbar-width:thin}
+  .step-jump-btn{flex:0 0 auto;border:1.5px solid #F2B8C6;background:#FFF5F7;color:#7A1F2B;border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:800;cursor:pointer;white-space:nowrap}
+  .step-jump-btn.done{background:#e6f4ea;border-color:#81c784;color:#1b5e20}
+  .step-jump-btn.next-up{background:#C23B68;border-color:#C23B68;color:#fff;box-shadow:0 2px 8px rgba(194,59,104,.25)}
+  .sub-todo{list-style:none;padding-left:0!important;margin:4px 0 0}
+  .sub-todo li{margin:4px 0}
+  .sub-todo label{display:flex;align-items:flex-start;gap:8px;padding:5px 8px;border-radius:8px;background:#fffaf5;border:1px solid #f2e0cb;cursor:pointer;font-size:.92rem;transition:.15s}
+  .sub-todo label:hover{background:#fff3e6}
+  .sub-todo label.done{background:#f3faf5;border-color:#cde8d5;color:#6b7280;text-decoration:line-through}
+  .sub-todo input{width:18px;height:18px;accent-color:#C23B68;margin-top:2px;flex-shrink:0}
+  .live-timer-bar{display:inline-flex;align-items:center;gap:6px;background:#FFF5F7;border:1.5px solid #C23B68;border-radius:999px;padding:4px 11px;font-size:.84rem;font-weight:900;color:#7A1F2B}
+  .live-timer-bar.running{background:#C23B68;color:#fff}
+  /* 搜尋列與控制列 */
+  .search-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .search-inp{flex:1 1 200px;padding:9px 13px;border:2px solid #F2B8C6;border-radius:999px;font-size:.95rem;background:#fff;color:var(--ink);font-family:inherit}
+  .search-inp:focus{outline:none;border-color:#C23B68;box-shadow:0 0 0 3px rgba(194,59,104,.12)}
+  .toggle-pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #F2B8C6;background:#FFF5F7;color:#7A1F2B;border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:800;cursor:pointer;user-select:none}
+  .toggle-pill.on{background:#C23B68;border-color:#C23B68;color:#fff}
+  /* 互動紅包計算機 */
+  .rp-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+  @media (min-width:640px){.rp-grid{grid-template-columns:1fr 1fr}}
+  .rp-row{background:#fffaf5;border:1.5px solid #f0dcc0;border-radius:11px;padding:9px 11px;display:flex;flex-direction:column;gap:5px}
+  .rp-row .rp-hd{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:.9rem;color:#7A1F2B}
+  .rp-row .rp-sub{font-size:.78rem;color:var(--muted)}
+  .rp-ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .rp-ctrl input[type=number]{width:78px;padding:5px 7px;border:1.5px solid #e6c99f;border-radius:8px;font-weight:800;font-size:.92rem;text-align:center;color:var(--ink)}
+  .rp-ctrl .rp-amt{width:96px}
+  .rp-total{margin-top:10px;background:linear-gradient(135deg,#fff5f7,#fff8e6);border:2px solid #C23B68;border-radius:12px;padding:10px 13px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+  .rp-total b{font-size:1.18rem;color:#b3122b}
+  /* 自訂準備項目 */
+  .custom-add-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .custom-add-row input{flex:1 1 180px;padding:8px 11px;border:1.5px solid #F2B8C6;border-radius:10px;font-size:.92rem;font-family:inherit}
+  .custom-add-row select{padding:8px 10px;border:1.5px solid #F2B8C6;border-radius:10px;font-size:.88rem;font-weight:700;background:#fff;color:var(--ink)}
+  .custom-del{border:none;background:#fde8e8;color:#b91c1c;border-radius:6px;padding:2px 7px;font-size:.78rem;font-weight:800;cursor:pointer;margin-left:auto}
+  /* 吉祥話大字提詞卡 Modal */
+  #cueModal{position:fixed;inset:0;background:linear-gradient(155deg,#6f0a19,#a8182e 55%,#7d0b1d);color:#fff;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
+  #cueModal.on{display:flex}
+  .cue-top{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cue-top .cue-tag{background:rgba(255,244,214,.2);border:1px solid rgba(232,182,76,.6);color:#fff4d6;border-radius:999px;padding:5px 14px;font-size:.88rem;font-weight:800}
+  .cue-top button{background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:999px;padding:8px 15px;font-weight:800;cursor:pointer}
+  .cue-card{width:100%;max-width:860px;text-align:center;background:rgba(255,255,255,.1);border:2px solid rgba(232,182,76,.45);border-radius:22px;padding:28px 22px;margin:auto 0}
+  .cue-zh{font-size:clamp(1.65rem,5vw,2.75rem);font-weight:900;line-height:1.45;color:#fff4d6;letter-spacing:1px}
+  .cue-phon{margin-top:14px;font-size:clamp(1rem,2.6vw,1.35rem);font-weight:700;color:#ffdca8}
+  .cue-ctx{margin-top:10px;font-size:.92rem;color:rgba(255,255,255,.82)}
+  .cue-acts{width:100%;max-width:860px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .cue-acts button{flex:1 1 130px;padding:13px 16px;border-radius:14px;border:none;font-size:1rem;font-weight:900;cursor:pointer}
+  .cue-acts .c-spk{background:#e8b64c;color:#3a1d12}
+  .cue-acts .c-next{background:#fff;color:#8B2E2E}
+  .cue-acts .c-fav{background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  /* 吉祥話卡片互動小按鈕 */
+  .say-acts{display:flex;gap:4px;flex-shrink:0;align-items:center}
+  .say-ico-btn{border:1.5px solid #e6c99f;background:#fff;color:#7A1F2B;border-radius:999px;padding:4px 8px;font-size:.78rem;font-weight:800;cursor:pointer;line-height:1.1}
+  .say-ico-btn.fav-on{background:#fff3c4;border-color:#e8b64c;color:#9a5200}
+  /* 喜慶撒花粒子 */
+  .confetti-p{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:120;pointer-events:none;animation:confFall 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+  @keyframes confFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(96vh) rotate(540deg);opacity:0}}
   @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
   /* v6.43 整頁主題 */
@@ -528,6 +635,113 @@
   /* v6.54 膠囊全面淺粉 */
   nav button,nav button[data-tab]{background:#FFF5F7!important;border:2px solid #F2B8C6!important;color:#7A1F2B!important;font-weight:900}
   nav button.on,nav button[data-tab].on{background:#FCE4EC!important;border-color:#C23B68!important;color:#7A1F2B!important}
+  /* v6.55 全站互動化元件樣式 */
+  @keyframes fadeSlideIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .panel.on{animation:fadeSlideIn .22s ease-out}
+  .btn,nav button,.seg button,.qchips button,.filter button,.plan-opt{transition:transform .12s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
+  .btn:active,.seg button:active,.qchips button:active,.filter button:active{transform:scale(.97)}
+  /* 全域互動總覽儀表板 */
+  .dash-bar{background:#fffdf9;border-bottom:1.5px solid #f0dcc0;padding:8px 20px}
+  .dash-in{width:100%;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media (max-width:760px){.dash-bar{padding:8px 10px}.dash-in{grid-template-columns:repeat(2,1fr);gap:6px}}
+  .dash-card{background:#FFF5F7;border:1.5px solid #F2B8C6;border-radius:12px;padding:8px 11px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px;color:#3a1d12;transition:transform .14s,box-shadow .15s,border-color .15s}
+  .dash-card:hover{transform:translateY(-1px);border-color:#C23B68;box-shadow:0 3px 10px rgba(194,59,104,.14)}
+  .dash-card .dlbl{font-size:.76rem;font-weight:800;color:#8a6d5d;display:flex;align-items:center;justify-content:space-between;gap:4px}
+  .dash-card .dval{font-size:1.02rem;font-weight:900;color:#7A1F2B;line-height:1.25}
+  .dash-card .dsub{font-size:.74rem;color:#78553a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dash-mini-prog{height:5px;background:#f5d5de;border-radius:99px;overflow:hidden;margin-top:2px}
+  .dash-mini-prog i{display:block;height:100%;background:linear-gradient(90deg,#e8b64c,#C23B68);transition:width .35s}
+  /* 互動 Toast */
+  .toast-box{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:rgba(122,31,43,.95);color:#fff;padding:9px 18px;border-radius:999px;font-size:.88rem;font-weight:800;z-index:95;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+  .toast-box.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* 提親逐題引導模式 */
+  .wiz-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:8px 10px;background:#FFF5F7;border:1.5px solid #F2B8C6;border-radius:12px}
+  .wiz-mode-grp{display:flex;gap:6px;flex-wrap:wrap}
+  .wiz-mode-grp button{border:1.5px solid #F2B8C6;background:#fff;color:#7A1F2B;border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:800;cursor:pointer}
+  .wiz-mode-grp button.on{background:#FCE4EC;border-color:#C23B68;color:#7A1F2B;box-shadow:0 2px 6px rgba(194,59,104,.16)}
+  .wiz-dots{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 10px}
+  .wiz-dot{border:1.5px solid #F2B8C6;background:#fff;color:#7A1F2B;border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:800;cursor:pointer;transition:.15s}
+  .wiz-dot.cur{background:#C23B68;border-color:#C23B68;color:#fff;box-shadow:0 2px 8px rgba(194,59,104,.28)}
+  .wiz-dot:hover:not(.cur){background:#FCE4EC}
+  .wiz-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1.5px dashed #f0dcc0}
+  .wiz-nav button{flex:1;padding:11px 14px;border-radius:12px;font-size:.96rem;font-weight:900;cursor:pointer}
+  .wiz-float{position:sticky;bottom:10px;z-index:20;margin-top:10px;background:rgba(255,253,249,.96);backdrop-filter:blur(6px);border:2px solid #C23B68;border-radius:14px;padding:9px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 6px 20px rgba(122,31,43,.16)}
+  .wiz-float .wf-info{font-size:.86rem;font-weight:800;color:#7A1F2B}
+  .wiz-float .wf-info b{color:#b3122b;font-size:.98rem}
+  /* 提親現場快檢核 */
+  .prop-quick-chk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .prop-quick-chk label{display:inline-flex;align-items:center;gap:6px;background:#FFF5F7;border:1.5px solid #F2B8C6;border-radius:999px;padding:5px 12px;font-size:.84rem;font-weight:800;color:#7A1F2B;cursor:pointer;transition:.15s}
+  .prop-quick-chk label.on{background:#e6f4ea;border-color:#52b788;color:#1b5e20;text-decoration:line-through}
+  .prop-quick-chk input{accent-color:#1b5e20;width:16px;height:16px;margin:0}
+  /* 禮清單互動預算條與篩選 */
+  .bchart{margin:10px 0 12px;background:#fff;border:1.5px solid #efd69b;border-radius:12px;padding:11px 12px}
+  .bchart-bar{display:flex;height:18px;border-radius:999px;overflow:hidden;background:#f6e6cf;margin:8px 0}
+  .bchart-seg{height:100%;transition:width .35s ease;cursor:pointer}
+  .bchart-seg:hover{filter:brightness(1.08)}
+  .bchart-leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.82rem;font-weight:700}
+  .bchart-leg span{display:inline-flex;align-items:center;gap:5px;cursor:pointer;padding:2px 6px;border-radius:6px}
+  .bchart-leg span:hover{background:#fff8e6}
+  .bchart-leg i{display:inline-block;width:11px;height:11px;border-radius:3px}
+  .gift-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+  .gift-filter button{border:1.5px solid #c7dbfb;background:#fff;color:#1e3a8a;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:800;cursor:pointer}
+  .gift-filter button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+  /* 流程頁互動元件：步驟跳轉、子清單、場控計時 */
+  .step-jump-strip{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;margin-bottom:8px;scrollbar-width:thin}
+  .step-jump-btn{flex:0 0 auto;border:1.5px solid #F2B8C6;background:#FFF5F7;color:#7A1F2B;border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:800;cursor:pointer;white-space:nowrap}
+  .step-jump-btn.done{background:#e6f4ea;border-color:#81c784;color:#1b5e20}
+  .step-jump-btn.next-up{background:#C23B68;border-color:#C23B68;color:#fff;box-shadow:0 2px 8px rgba(194,59,104,.25)}
+  .sub-todo{list-style:none;padding-left:0!important;margin:4px 0 0}
+  .sub-todo li{margin:4px 0}
+  .sub-todo label{display:flex;align-items:flex-start;gap:8px;padding:5px 8px;border-radius:8px;background:#fffaf5;border:1px solid #f2e0cb;cursor:pointer;font-size:.92rem;transition:.15s}
+  .sub-todo label:hover{background:#fff3e6}
+  .sub-todo label.done{background:#f3faf5;border-color:#cde8d5;color:#6b7280;text-decoration:line-through}
+  .sub-todo input{width:18px;height:18px;accent-color:#C23B68;margin-top:2px;flex-shrink:0}
+  .live-timer-bar{display:inline-flex;align-items:center;gap:6px;background:#FFF5F7;border:1.5px solid #C23B68;border-radius:999px;padding:4px 11px;font-size:.84rem;font-weight:900;color:#7A1F2B}
+  .live-timer-bar.running{background:#C23B68;color:#fff}
+  /* 搜尋列與控制列 */
+  .search-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .search-inp{flex:1 1 200px;padding:9px 13px;border:2px solid #F2B8C6;border-radius:999px;font-size:.95rem;background:#fff;color:var(--ink);font-family:inherit}
+  .search-inp:focus{outline:none;border-color:#C23B68;box-shadow:0 0 0 3px rgba(194,59,104,.12)}
+  .toggle-pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #F2B8C6;background:#FFF5F7;color:#7A1F2B;border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:800;cursor:pointer;user-select:none}
+  .toggle-pill.on{background:#C23B68;border-color:#C23B68;color:#fff}
+  /* 互動紅包計算機 */
+  .rp-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+  @media (min-width:640px){.rp-grid{grid-template-columns:1fr 1fr}}
+  .rp-row{background:#fffaf5;border:1.5px solid #f0dcc0;border-radius:11px;padding:9px 11px;display:flex;flex-direction:column;gap:5px}
+  .rp-row .rp-hd{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:.9rem;color:#7A1F2B}
+  .rp-row .rp-sub{font-size:.78rem;color:var(--muted)}
+  .rp-ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .rp-ctrl input[type=number]{width:78px;padding:5px 7px;border:1.5px solid #e6c99f;border-radius:8px;font-weight:800;font-size:.92rem;text-align:center;color:var(--ink)}
+  .rp-ctrl .rp-amt{width:96px}
+  .rp-total{margin-top:10px;background:linear-gradient(135deg,#fff5f7,#fff8e6);border:2px solid #C23B68;border-radius:12px;padding:10px 13px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+  .rp-total b{font-size:1.18rem;color:#b3122b}
+  /* 自訂準備項目 */
+  .custom-add-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .custom-add-row input{flex:1 1 180px;padding:8px 11px;border:1.5px solid #F2B8C6;border-radius:10px;font-size:.92rem;font-family:inherit}
+  .custom-add-row select{padding:8px 10px;border:1.5px solid #F2B8C6;border-radius:10px;font-size:.88rem;font-weight:700;background:#fff;color:var(--ink)}
+  .custom-del{border:none;background:#fde8e8;color:#b91c1c;border-radius:6px;padding:2px 7px;font-size:.78rem;font-weight:800;cursor:pointer;margin-left:auto}
+  /* 吉祥話大字提詞卡 Modal */
+  #cueModal{position:fixed;inset:0;background:linear-gradient(155deg,#6f0a19,#a8182e 55%,#7d0b1d);color:#fff;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
+  #cueModal.on{display:flex}
+  .cue-top{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cue-top .cue-tag{background:rgba(255,244,214,.2);border:1px solid rgba(232,182,76,.6);color:#fff4d6;border-radius:999px;padding:5px 14px;font-size:.88rem;font-weight:800}
+  .cue-top button{background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:999px;padding:8px 15px;font-weight:800;cursor:pointer}
+  .cue-card{width:100%;max-width:860px;text-align:center;background:rgba(255,255,255,.1);border:2px solid rgba(232,182,76,.45);border-radius:22px;padding:28px 22px;margin:auto 0}
+  .cue-zh{font-size:clamp(1.65rem,5vw,2.75rem);font-weight:900;line-height:1.45;color:#fff4d6;letter-spacing:1px}
+  .cue-phon{margin-top:14px;font-size:clamp(1rem,2.6vw,1.35rem);font-weight:700;color:#ffdca8}
+  .cue-ctx{margin-top:10px;font-size:.92rem;color:rgba(255,255,255,.82)}
+  .cue-acts{width:100%;max-width:860px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .cue-acts button{flex:1 1 130px;padding:13px 16px;border-radius:14px;border:none;font-size:1rem;font-weight:900;cursor:pointer}
+  .cue-acts .c-spk{background:#e8b64c;color:#3a1d12}
+  .cue-acts .c-next{background:#fff;color:#8B2E2E}
+  .cue-acts .c-fav{background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  /* 吉祥話卡片互動小按鈕 */
+  .say-acts{display:flex;gap:4px;flex-shrink:0;align-items:center}
+  .say-ico-btn{border:1.5px solid #e6c99f;background:#fff;color:#7A1F2B;border-radius:999px;padding:4px 8px;font-size:.78rem;font-weight:800;cursor:pointer;line-height:1.1}
+  .say-ico-btn.fav-on{background:#fff3c4;border-color:#e8b64c;color:#9a5200}
+  /* 喜慶撒花粒子 */
+  .confetti-p{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:120;pointer-events:none;animation:confFall 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+  @keyframes confFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(96vh) rotate(540deg);opacity:0}}
   @media print{
     body > :not(#printSheet){display:none!important}
     body{background:#fff!important;margin:0;padding:0}
@@ -542,7 +756,7 @@
 <body data-theme="prop">
 <header>
   <span class="xi l" aria-hidden="true">囍</span><span class="xi r" aria-hidden="true">囍</span>
-  <h1>明媒<span>正娶</span><span class="ver">v6.54</span></h1>
+  <h1>明媒<span>正娶</span><span class="ver">v6.55</span></h1>
   <p class="sub"><span>提親・訂婚日・結婚日</span><span class="sep" aria-hidden="true">｜</span><span>台灣最常見的閩南主流通版＋現代平權簡化版</span></p>
 </header>
 
@@ -565,7 +779,9 @@
     <span id="quickNavLinks" style="display:inline-flex;gap:5px;flex-wrap:wrap"></span>
   </div>
 </div>
+<div class="dash-bar" id="dashBar" aria-label="籌備互動總覽"></div>
 <div class="voice-st" id="voiceStatus" aria-live="polite"></div>
+<div class="toast-box" id="toastBox" role="status" aria-live="polite"></div>
 
 <main>
   <div class="print-case" id="printCaseInfo"></div>
@@ -609,6 +825,7 @@
         <li><b>時間與禮數</b>：通常安排在<b>中午前完成</b>（傳統提親不留吃午飯，談完即圓滿告辭）；男方伴手禮帶<b>圓形水果</b>（蘋果、柑橘，象徵圓滿，避開梨子）或圓形蛋糕。</li>
         <li><b>媒人任務</b>：先讓雙方輕鬆認識，再逐項確認下方各題共識——勾選完成後，系統會直接幫您逐項判斷並產出<b>「🎁 禮清單」</b>、<b>「💍 訂婚日／🎎 結婚日」</b>專屬流程與<b>「🧧 準備清單」</b>！</li>
       </ul>
+      <div class="prop-quick-chk" id="propQuickChk" aria-label="提親出發前快檢核"></div>
       <div id="propIronRule" style="display:none;background:#FFF8E1;border:1px solid #fcd34d;border-left:5px solid #8B2E2E;border-radius:8px;padding:9px 12px;margin:8px 0;line-height:1.65">
         <div style="font-weight:900;color:#8B2E2E">⚠️ 提親鐵律：免聘金時，金飾討吉利、不當場喊回禮件數</div>
         <div style="font-size:.92rem;color:#8D4E00">「三金回二金」是網路常見說法，前提多半是有收聘金、嫁妝往來的傳統架構。若兩家講好免聘金，仍備三金、四金或五金，多半是長輩想討個吉利、給新娘一份婆家祝福，件數與金額以心意和預算為準，不是拿來套公式喊「回幾金」的。媒人現場先記下心意、講吉祥話就好；回禮怎麼安排，留到會後私下確認資金與對等作法，三種方案並列選一即可：A <strong>收小聘</strong>支應嫁妝與回禮金飾（選項之一）；B 維持免聘金、雙方租借金飾或約定等值輕量預算／紅包折抵；C 維持免聘金、雙方互免回禮（僅交換婚戒或單純長輩祝福不互回），避免現場僵局演變成家人爭執、甚至取消儀式。</div>
@@ -634,11 +851,28 @@
 
   <section class="panel" id="p-prep">
     <div id="prepSummary"></div>
+    <div class="search-row">
+      <input type="search" id="prepSearch" class="search-inp" placeholder="🔍 搜尋準備項目（例：紅包、米篩、喜餅、金飾…）" autocomplete="off">
+      <button type="button" class="toggle-pill" id="prepOnlyUndone">⬜ 只看未完成</button>
+    </div>
     <div class="filter" id="pfilter">
       <button data-pf="all" class="on">全部</button>
       <button data-pf="mm">🧑‍🤝‍🧑 媒人準備</button>
       <button data-pf="groom">🤵 男方準備</button>
       <button data-pf="bride">👰 女方準備</button>
+    </div>
+    <div class="card" id="customPrepCard">
+      <h3>➕ 自訂備忘清單（專屬這組喜事）</h3>
+      <div class="custom-add-row">
+        <input type="text" id="customPrepInp" placeholder="輸入自訂要準備的物品或待辦（例：備用高跟鞋、找舅舅開車）">
+        <select id="customPrepRole" aria-label="負責角色">
+          <option value="mm">🧑‍🤝‍🧑 媒人</option>
+          <option value="groom">🤵 男方</option>
+          <option value="bride">👰 女方</option>
+        </select>
+        <button type="button" class="btn sm" id="btnAddCustomPrep">＋ 加入清單</button>
+      </div>
+      <div class="cl" id="cl-custom" style="margin-top:6px"></div>
     </div>
     <div class="card" data-role="mm"><h3 id="h-cl-eng">💍 訂婚日 媒人要帶的東西</h3><div class="cl" id="cl-eng"></div></div>
     <div class="card" data-role="mm"><h3 id="h-cl-wed">🎎 結婚日 媒人要帶的東西</h3><div class="cl" id="cl-wed"></div></div>
@@ -653,44 +887,30 @@
     <div class="card" data-role="mm"><h3 id="h-cl-register">📝 登記結婚與文件</h3><div class="cl" id="cl-register"></div></div>
     <div class="card" data-role="bride"><h3 id="h-cl-bag">👜 新人隨身包與換裝檢核</h3><div class="cl" id="cl-bag"></div></div>
     <div class="card" data-role="mm"><h3 id="h-cl-after">🧾 婚後對帳與結案</h3><div class="cl" id="cl-after"></div></div>
-    <div class="card" data-role="mm"><h3>🧧 媒人禮（謝媒）給幾次與行情參考</h3>
-      <ul>
-        <li><b>訂結分開辦（通常給 2 次）</b>：訂婚當天答謝訂婚辛勞、結婚當天完工正式謝媒，男女方各給一次；也可事前講好訂婚先贈喜餅或小紅包，<b>正式大包謝媒留結婚喜宴結束一次給</b>。若媒人只出席其中一天，則給出席那天 1 次即可。</li>
-        <li><b>訂結同天（通常給 1 次）</b>：當天儀式或喜宴結束後，直接<b>合併包 1 大包足額紅包</b>最常見（少數長輩會同天分文定、迎娶兩包）。</li>
-        <li><b>提親／送日頭當天</b>：通常<b>不另給正式媒人禮</b>（致贈伴手禮或小車馬費即可），正式謝媒留待訂婚／結婚當天。</li>
-        <li><b>誰包＆金額原則</b>：<b>男女雙方原則上都要包</b>，台灣禮貌默契是<b>男方包的要比女方多</b>（例：女方約 <b>2,000～3,600 元</b>、男方約 <b>3,600～6,600 元以上</b>；若從提親、送日頭到訂結全程操心或專業媒人常見 <b>6,000～12,000 元</b>，金額取雙數；女方可先私下打聽男方金額再配合調整）。</li>
-        <li><b>行情免責</b>：以下金額為行情參考、依地區／家庭協議為準，非固定行情或強制標準，請事前與雙方確認。</li>
-        <li><b>傳統謝媒與交付時機</b>：民間習俗另送豬腳（蹄膀）或雞酒，現在多以紅包＋伴手禮代替（未來第一胎滿月再分享油飯向媒人報喜）；多在喜宴結束、送客前後由家長私下交付，收下時說：「多謝！祝恁兩家親情好、新人幸福美滿。」</li>
-      </ul>
-    </div>
-    <div class="card" data-role="mm"><h3>🧧 伴郎・伴娘・花童・工作車紅包事前速查</h3>
-      <ul>
-        <li><b>🤵 伴郎紅包</b>：通常由<b>男方（或新人）</b>準備，每人約 <b>1,200～3,600 元</b>（雙數），感謝協助迎娶、搬運與擋酒；多於迎娶完成或喜宴後私下致贈。</li>
-        <li><b>👰 伴娘紅包</b>：通常由<b>女方（或新人）</b>準備，每人約 <b>1,200～3,600 元</b>（雙數），感謝早起陪嫁、幫顧婚紗與保管小物（如租借金飾）；男方亦可另包討喜小紅包（600～1,200 元）更體面。</li>
-        <li><b>👧👦 花童紅包</b>：依花童所屬親友由該方或<b>新人統一準備</b>，每人約 <b>600～1,200 元</b>（雙數），可加贈小玩具或糖果禮盒，進場後交給花童家長。</li>
-        <li><b>🚗 禮車與工作車司機紅包</b>：禮車司機約 <b>1,200～3,600 元</b>；因車數不吉利而<b>「不結彩」改當工作車／攝影車</b>的司機，同樣要預備雙數紅包（約 1,200～2,000 元）致謝！</li>
-        <li><b>行情免責</b>：以上金額為行情參考、依地區／家庭協議為準，非固定行情或強制標準。</li>
-        <li><b>💡 媒人事前提醒</b>：所有紅包袋務必提前貼上小便利貼註明對象並分袋裝好，交給專人（總召或伴郎）保管發放，避免當天手忙腳亂。</li>
-      </ul>
+    <div class="card" data-role="mm" id="redPackCard">
+      <h3>🧮 互動紅包試算＆便利貼分袋清單（媒人禮・伴郎伴娘・花童・司機）</h3>
+      <p class="progtxt" style="margin:0 0 6px">調整人數與單包金額（建議取吉利雙數、避開 4），即時試算總預算，並可一鍵複製便利貼清單貼在紅包袋背面！</p>
+      <div id="redPackCalc"></div>
+      <details class="origin-fold" style="margin-top:10px"><summary>📖 展開查看：媒人禮與工作人員紅包行情參考說明</summary>
+        <ul style="margin-top:6px">
+          <li><b>訂結分開辦（通常給 2 次）</b>：訂婚與結婚各給一次，或訂婚先贈喜餅／小紅包，正式大包留結婚喜宴結束一次給。<b>訂結同天（通常給 1 次）</b>合併包 1 大包。</li>
+          <li><b>誰包＆金額原則</b>：男女雙方原則上都要包，禮貌默契是男方比女方多（女方約 2,000～3,600 元、男方約 3,600～6,600 元以上；全程專業媒人常見 6,000～12,000 元）。</li>
+          <li><b>伴郎／伴娘</b>：每人約 1,200～3,600 元；<b>花童</b>：每人約 600～1,200 元；<b>禮車與工作車司機</b>：每台約 1,200～3,600 元（不結彩的工作車同樣要包雙數紅包）。</li>
+          <li><b>行情免責</b>：以上金額為行情參考、依地區／家庭協議為準，非固定行情或強制標準。</li>
+        </ul>
+      </details>
     </div>
     <div class="card" data-role="mm">
       <h3>🖼️ 新手婚俗物件實拍圖解（點圖片可放大）</h3>
       <p class="progtxt" style="margin:0 0 6px">沒看過橘子蘋果怎麼裝飾、帶路雞長什麼樣子（含電子版）、日課表／十二版帖或米篩火爐？直接看下方實拍示範照！</p>
       <div id="prepPicGrid" class="pic-grid"></div>
     </div>
-    <div class="card" data-role="mm"><h3>🌙 婚禮前一天必做的 10 件事</h3>
-      <ul>
-        <li><b>1. 流程再走一遍</b>：幾點起床、新秘婚攝幾點到、儀式時辰，媒人、伴郎伴娘、雙方父母都清楚。</li>
-        <li><b>2. 相關人員逐一確認</b>：婚宴場地（桌數、素食、尾款）、場佈、主持人、禮車隊（路線圖每車一份）、伴郎伴娘、攝影師、新秘、喜餅寄送；地址、樓層、廳別再核對一次，別跑錯地方。</li>
-        <li><b>3. 禮服配件清點</b>：西裝禮服、婚鞋便鞋、飾品檢查有無破損，配件清單寫下來交新秘和伴娘一起留意；鮮花捧花先冰冰箱；便服放隨身包。</li>
-        <li><b>4. 物品道具集中</b>：禮金簿、簽名冊、謝卡、紅包袋、桌卡、遊戲道具、探房禮、送客喜糖，列清單集中放，負責人各一份。</li>
-        <li><b>5. 私人小包備好</b>：髮夾、衛生用品、濕紙巾、棉花棒、蜜粉、隱形眼鏡、眼藥水、慣用藥品，裝一包隨身帶。</li>
-        <li><b>6. 紅包和囍字先備</b>：囍字前一天貼好；紅包背面註記對象和金額，多備幾個 200、600 的應急。</li>
-        <li><b>7. 家裡打掃整理</b>：儀式地點和新娘房整理乾淨、座位安排好，拍照才不會都是雜物。</li>
-        <li><b>8. 指甲和保養</b>：前一天做指甲、除毛；頭髮洗乾淨，不要用潤髮護髮，造型比較好做。</li>
-        <li><b>9. 手機充飽電</b>：手機、相機、行動電源都充滿，當天電話和拍照耗電很快。</li>
-        <li><b>10. 早點睡</b>：隔天忙一整天要體力，睡前少喝水免得水腫，膚質也比較好。</li>
-      </ul>
+    <div class="card" data-role="mm" id="eveCard">
+      <div class="setup-hd" style="margin-bottom:6px">
+        <h3>🌙 婚禮前一天必做的 10 件事（可勾選檢核）</h3>
+        <span class="progtxt" id="eveProgTxt">0 / 10</span>
+      </div>
+      <div class="cl" id="cl-eve"></div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button type="button" class="btn gold" id="btnPrintPrep">🖨️ 列印準備清單（給新人／媒人版）</button>
@@ -699,7 +919,19 @@
   </section>
 
   <section class="panel" id="p-words">
-    <div class="filter" id="wfilter"></div>
+    <div class="card" style="margin-bottom:10px">
+      <div class="setup-hd" style="margin-bottom:8px">
+        <h3>🗣️ 互動吉祥話庫＆現場提詞卡</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn sm" id="btnRandomCue">🎲 現場救場大字卡</button>
+          <button type="button" class="btn gold sm" id="btnPlayAllWords">▶️ 連續播放練習</button>
+        </div>
+      </div>
+      <div class="search-row" style="margin-bottom:6px">
+        <input type="search" id="wordSearch" class="search-inp" placeholder="🔍 搜尋吉祥話（例：奉茶、戒指、火爐、平安、甜甜…）" autocomplete="off">
+      </div>
+      <div class="filter" id="wfilter" style="margin-bottom:0"></div>
+    </div>
     <div id="wlist"></div>
   </section>
   <footer>※ 各地、各家習俗不同，實際流程以雙方家長協議為準。本工具僅供練習與參考。金額為行情參考、依地區／家庭協議為準，非固定行情或強制標準。</footer>
@@ -708,6 +940,7 @@
 <div id="sim">
   <div class="sim-top">
     <span class="ttl" id="simTitle">模擬中</span>
+    <button type="button" id="simAutoSpk" title="切換步驟時自動播放第一句台語">🔇 自動播音</button>
     <span class="score" id="simScore"></span>
     <button id="simClose">✕ 結束</button>
   </div>
@@ -716,6 +949,24 @@
   <div class="sim-nav">
     <button class="prev" id="simPrev">◀ 上一步</button>
     <button class="next" id="simNext">下一步 ▶</button>
+  </div>
+</div>
+
+<div id="cueModal" role="dialog" aria-modal="true" aria-label="現場大字提詞卡">
+  <div class="cue-top">
+    <span class="cue-tag" id="cueTag">🗣️ 現場大字提詞卡</span>
+    <button type="button" id="cueClose">✕ 關閉</button>
+  </div>
+  <div class="cue-card">
+    <div class="cue-zh" id="cueZh"></div>
+    <div class="cue-phon" id="cuePhon"></div>
+    <div class="cue-ctx" id="cueCtx"></div>
+  </div>
+  <div class="cue-acts">
+    <button type="button" class="c-spk" id="cueSpk">🔊 播放台語</button>
+    <button type="button" class="c-fav" id="cueFav">☆ 收藏常用</button>
+    <button type="button" class="c-fav" id="cueCopy">📋 複製這句</button>
+    <button type="button" class="c-next" id="cueNext">🎲 換下一句</button>
   </div>
 </div>
 
@@ -1506,9 +1757,11 @@ function sayCardHtml(twText,subLabel,extraStyle){
   const info=getSayInfo(twText);
   const phonHtml=info.phon?`<span class="phon">🗣️ 台語唸法：${esc(info.phon)}</span>`:'';
   const subHtml=subLabel?`<small>${esc(subLabel)}</small>`:'';
-  const btnHtml=SAY_AUDIO[twText]?`<div class="spk-grp"><button type="button" class="spk-mini pri" data-t="${esc(twText)}" title="播放台語人聲">台 🔊</button></div>`:'';
+  const isFav=!!(typeof S!=='undefined'&&S.favWords&&S.favWords[twText]);
+  const spkBtn=SAY_AUDIO[twText]?`<button type="button" class="spk-mini pri" data-t="${esc(twText)}" title="播放台語人聲">台 🔊</button>`:'';
+  const actHtml=`<div class="say-acts">${spkBtn}<button type="button" class="say-ico-btn ${isFav?'fav-on':''}" data-fav-word="${esc(twText)}" title="收藏為常用吉祥話">${isFav?'★':'☆'}</button><button type="button" class="say-ico-btn" data-cue-word="${esc(twText)}" data-cue-sub="${esc(subLabel||'')}" title="全螢幕大字提詞卡">📺</button><button type="button" class="say-ico-btn" data-copy-word="${esc(info.zh)}" title="複製吉祥話">📋</button></div>`;
   const st=extraStyle?` style="${extraStyle}"`:'';
-  return `<div class="say"${st}><div class="txt">「${esc(info.zh)}」${phonHtml}${subHtml}</div>${btnHtml}</div>`;
+  return `<div class="say"${st}><div class="txt">「${esc(info.zh)}」${phonHtml}${subHtml}</div>${actHtml}</div>`;
 }
 function sayFoldHtml(twText,subLabel,title,extraStyle){
   return `<details class="say-fold"><summary>🗣️ ${esc(title||subLabel||'媒人參考話術')}（點此展開）</summary>${sayCardHtml(twText,subLabel,extraStyle)}</details>`;
@@ -1689,6 +1942,15 @@ function renderFlow(k){
     :(fk==='eng_eq'?'男女平等現代簡化版，免聘金免繁禮':'時間依吉時自動推算，僅供參考');
   const wedGuideCard=(k==='wed')?renderWedGuideHtml():'';
   const caseBanner=renderCaseBannerHtml();
+  const nextIdx=F.steps.findIndex((_,i)=>!S.done[fk+i]);
+  const subDoneMap=S.subDone||{};
+  const jumpStrip=`<div class="step-jump-strip" aria-label="步驟快速跳轉">${F.steps.map((s,i)=>{
+    const isD=!!S.done[fk+i], isN=(i===nextIdx);
+    const shortT=s.title.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/,'').slice(0,8);
+    return `<button type="button" class="step-jump-btn ${isD?'done':(isN?'next-up':'')}" data-jump="${i}">${isD?'✓ ':''}${i+1}. ${esc(shortT)}</button>`;
+  }).join('')}</div>`;
+  const timerTxt=typeof liveTimerText==='function'?liveTimerText():'00:00';
+  const timerOn=typeof liveTimerRunning!=='undefined'&&liveTimerRunning;
   el.innerHTML=`
    ${caseBanner}${dateWarnHtml()}${(k==='eng'&&giftState().dayMode==='sameDay')?'<div class="live-warn acked" style="margin-bottom:8px">💍 目前已設為訂結同天，完整合併流程請見「結婚日」分頁（此頁僅供參考／文定段預覽）。</div>':''}
    ${k==='eng'?renderEngSetupHtml():''}
@@ -1697,27 +1959,33 @@ function renderFlow(k){
      ${modeHtml}
      <label>${F.icon} ${fk==='wed_sameday'?'文定開始時間（同天以文定起算）':((fk==='eng_eq'||fk==='eng_custom')?'會合／開場時間':'出發吉時')}</label><input type="time" value="${start}" data-k="${fk}" class="st">
      <button class="btn" data-sim="${fk}">▶ 開始模擬</button>
+     ${nextIdx>=0?`<button type="button" class="btn gold sm" data-jump-next="${nextIdx}">🎯 跳到下一步（第 ${nextIdx+1} 步）</button>`:''}
+     <button type="button" class="live-timer-bar ${timerOn?'running':''}" data-live-timer="1" title="現場場控計時器：點擊開始／暫停，雙擊歸零">⏱️ 場控 <span class="lt-val">${timerTxt}</span></button>
      <button class="btn gold sm" data-open="${k}">全部展開</button>
      <button type="button" class="btn gold sm" data-print-open="${k==='eng'?'eng_detail:couple':'wed_detail:couple'}">🖨️ 列印給新人</button>
      <button class="btn ghost sm" data-clear="${fk}">重設</button>
      <div class="prog"><i style="width:${done/F.steps.length*100}%"></i></div>
      <span class="progtxt">已完成 ${done} / ${F.steps.length} 步　（${esc(subNote)}）</span>
    </div>
-   <div class="timeline">${F.steps.map((s,i)=>`
+   ${jumpStrip}
+   <div class="timeline">${F.steps.map((s,i)=>{
+     const subCnt=s.todo.length;
+     const subDoneCnt=s.todo.filter((_,j)=>subDoneMap[`${fk}_${i}_${j}`]).length;
+     return `
      <div class="step ${s.isPreStep?'pre-step open':''} ${S.done[fk+i]?'done':''}" data-i="${i}">
        <div class="step-h">
          <span class="t">${s.timeLabel?esc(s.timeLabel):fmt(start,s.off)}</span>
          <span class="n">${esc(s.title)}</span>
-         <span class="tag">${esc(s.tag)}</span>
+         <span class="tag">${esc(s.tag)}${subDoneCnt>0?`・${subDoneCnt}/${subCnt}`:''}</span>
          <input type="checkbox" class="chk" data-d="${fk+i}" ${S.done[fk+i]?'checked':''} title="完成">
        </div>
        <div class="step-b">
-         <div class="sec"><h4>📋 媒人要做的事</h4><ul>${s.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+         <div class="sec"><h4>📋 媒人要做的事（點項目可逐條打勾）</h4><ul class="sub-todo">${s.todo.map((t,j)=>{const sk=`${fk}_${i}_${j}`, sd=!!subDoneMap[sk];return `<li><label class="${sd?'done':''}"><input type="checkbox" class="sub-chk" data-sub="${sk}" data-parent="${fk+i}" data-scnt="${subCnt}" data-fk="${fk}" data-si="${i}" ${sd?'checked':''}><span>${esc(t)}</span></label></li>`;}).join('')}</ul></div>
          <div class="sec"><h4>🗣️ 吉祥話</h4>${s.say.map(w=>sayCardHtml(w.t,w.r)).join('')}</div>
          ${s.note?`<div class="sec warn">💡 ${esc(s.note)}</div>`:''}
          <details class="origin-fold"><summary>📖 習俗典故與實拍圖解（點此展開給長輩說明）</summary><p>${esc(inferStepOrigin(s))}</p>${inferStepPics(s)}</details>
        </div>
-     </div>`).join('')}</div>`;
+     </div>`;}).join('')}</div>`;
 }
 function bindFlow(k){
   const el=document.getElementById('p-'+k);
@@ -1760,10 +2028,48 @@ function bindFlow(k){
     if(t.dataset.toggleWedGuide){wedGuideOpen=!wedGuideOpen;renderFlow('wed');return;}
     if(t.dataset.em){S.engMode=t.dataset.em;save();renderFlow('eng');return;}
     if(t.dataset.wm){S.wedMode=t.dataset.wm;save();renderFlow('wed');return;}
-    if(t.classList.contains('chk')){S.done[t.dataset.d]=t.checked;save();renderFlow(k);return;}
+    if(t.closest('[data-live-timer]')){toggleLiveTimer();return;}
+    const jb=t.closest('[data-jump],[data-jump-next]');
+    if(jb){
+      const idx=Number(jb.dataset.jump!==undefined?jb.dataset.jump:jb.dataset.jumpNext);
+      const stepEl=el.querySelector(`.step[data-i="${idx}"]`);
+      if(stepEl){
+        stepEl.classList.add('open');
+        stepEl.scrollIntoView({behavior:'smooth',block:'center'});
+      }
+      return;
+    }
+    if(t.classList.contains('sub-chk')){
+      S.subDone=S.subDone||{};
+      S.subDone[t.dataset.sub]=t.checked;
+      const fk=t.dataset.fk, si=t.dataset.si, scnt=Number(t.dataset.scnt||0);
+      const lbl=t.closest('label'); if(lbl) lbl.classList.toggle('done',t.checked);
+      let allSub=scnt>0;
+      for(let j=0;j<scnt;j++){if(!S.subDone[`${fk}_${si}_${j}`]){allSub=false;break;}}
+      if(allSub&&!S.done[fk+si]){
+        S.done[fk+si]=true;
+        showToast('✅ 此步驟細項全數完成，已自動標記步驟完成！');
+      }
+      save();renderDashBar();
+      if(allSub){
+        const F=getFlow(fk);
+        if(F.steps.every((_,idx)=>S.done[fk+idx])) triggerConfetti();
+        renderFlow(k);
+      }
+      return;
+    }
+    if(t.classList.contains('chk')){
+      S.done[t.dataset.d]=t.checked;save();renderFlow(k);renderDashBar();
+      const fk=(k==='eng')?engKey():(k==='wed'?wedKey():k);
+      if(t.checked&&getFlow(fk).steps.every((_,idx)=>S.done[fk+idx])){
+        showToast('🎉 恭喜！本流程已全數完成！');
+        triggerConfetti();
+      }
+      return;
+    }
     if(t.dataset.sim){openSim(t.dataset.sim);return;}
     if(t.dataset.open){const all=el.querySelectorAll('.step');const anyClosed=[...all].some(s=>!s.classList.contains('open'));all.forEach(s=>s.classList.toggle('open',anyClosed));t.textContent=anyClosed?'全部收合':'全部展開';return;}
-    if(t.dataset.clear){const fk=t.dataset.clear;if(confirm('重設此流程的完成紀錄？')){getFlow(fk).steps.forEach((_,i)=>delete S.done[fk+i]);save();renderFlow(k);}return;}
+    if(t.dataset.clear){const fk=t.dataset.clear;if(confirm('重設此流程的完成紀錄？')){getFlow(fk).steps.forEach((_,i)=>{delete S.done[fk+i];if(S.subDone){Object.keys(S.subDone).forEach(sk=>{if(sk.startsWith(fk+'_'+i+'_')) delete S.subDone[sk];});}});save();renderFlow(k);renderDashBar();showToast('已重設此流程完成紀錄');}return;}
     const h=t.closest('.step-h'); if(h&&!t.classList.contains('chk')) h.parentElement.classList.toggle('open');
   };
   el.onchange=e=>{if(e.target.classList.contains('st')){S.start[e.target.dataset.k]=e.target.value;save();renderFlow(k);}};
@@ -1813,6 +2119,10 @@ function drawSim(){
       ${s.q.o.map((o,j)=>`<button data-j="${j}" class="${ans!==undefined?(j===s.q.a?'ok':(j===ans?'no':'')):''}">${'ABC'[j]}. ${esc(o)}</button>`).join('')}
       ${ans!==undefined?`<div class="exp">${ans===s.q.a?'✅ 答對了！':'❌ 再想想～'} ${esc(s.q.e)}</div>`:''}</div>`:''}`;
   body.scrollTop=0;
+  if(typeof simAutoSpkOn!=='undefined'&&simAutoSpkOn&&s.say&&s.say.length){
+    const firstWithAudio=s.say.find(w=>SAY_AUDIO[w.t]);
+    if(firstWithAudio) speak(firstWithAudio.t);
+  }
 }
 document.getElementById('simBody').addEventListener('click',e=>{
   const b=e.target.closest('.sim-quiz button'); if(!b) return;
@@ -2116,13 +2426,35 @@ function renderCL(){
     </div>`;
   }
   document.querySelectorAll('#pfilter button').forEach(b=>b.classList.toggle('on',b.dataset.pf===pf));
+  const q=(typeof prepQuery==='string'?prepQuery:'').trim().toLowerCase();
+  const onlyU=(typeof prepUndoneOnly==='boolean'&&prepUndoneOnly);
   document.querySelectorAll('#p-prep .card[data-role]').forEach(c=>{
-    c.style.display=(pf==='all'||c.dataset.role===pf)?'':'none';
+    const roleOk=(pf==='all'||c.dataset.role===pf);
+    if(!roleOk){c.style.display='none';return;}
+    const clBox=c.querySelector('.cl');
+    if(clBox&&(q||onlyU)){
+      let vis=0;
+      clBox.querySelectorAll('label').forEach(lbl=>{
+        const txt=(lbl.textContent||'').toLowerCase();
+        const cb=lbl.querySelector('input[type=checkbox]');
+        const ok=(!q||txt.includes(q))&&(!onlyU||!(cb&&cb.checked));
+        lbl.style.display=ok?'':'none';
+        if(ok) vis++;
+      });
+      c.style.display=(vis>0)?'':'none';
+    }else{
+      if(clBox) clBox.querySelectorAll('label').forEach(lbl=>{lbl.style.display='';});
+      c.style.display='';
+    }
   });
   const pg=document.getElementById('prepPicGrid');
   if(pg&&!pg.innerHTML){
     pg.innerHTML=['fruit','chicken','fire','fan','poshui','cards','tea'].map(picCardHtml).join('');
   }
+  if(typeof renderCustomPrep==='function') renderCustomPrep();
+  if(typeof renderRedPackCalc==='function') renderRedPackCalc();
+  if(typeof renderEveChecklist==='function') renderEveChecklist();
+  if(typeof renderDashBar==='function') renderDashBar();
   termifyLists();
 }
 document.getElementById('pfilter').onclick=e=>{if(e.target.dataset.pf){pf=e.target.dataset.pf;renderCL();}};
@@ -2135,19 +2467,51 @@ document.getElementById('p-prep').addEventListener('change',e=>{if(e.target.data
 document.getElementById('resetAll').onclick=()=>{if(confirm('確定清除「目前喜事」的所有勾選與完成紀錄？')){S.done={};S.cl={};save();renderAll();}};
 
 /* ================= 吉祥話庫 ================= */
-let wf='all';
-function renderWords(){
-  const groups=[['all','全部'],['eng','💍 訂婚（傳統）'],['eng_eq','⚖️ 訂婚（平等簡化）'],['wed','🎎 結婚']];
-  document.getElementById('wfilter').innerHTML=groups.map(([k,v])=>`<button data-w="${k}" class="${wf===k?'on':''}">${v}</button>`).join('');
-  let html='';
+let wf='all', wordQuery='';
+function collectAllWords(){
+  const list=[];
   for(const k of ['eng','eng_eq','wed']){
-    if(wf!=='all'&&wf!==k) continue;
-    let itemsHtml='', cnt=0;
     FLOWS[k].steps.forEach(s=>s.say.forEach(w=>{
-      cnt++;
-      itemsHtml+=sayCardHtml(w.t,`${s.title}｜${w.r}`);
+      list.push({k,flowName:FLOWS[k].name,icon:FLOWS[k].icon,stepTitle:s.title,t:w.t,r:w.r,info:getSayInfo(w.t)});
     }));
-    html+=`<details class="card words-fold"><summary><span>${FLOWS[k].icon} ${FLOWS[k].name}</span><span class="wcnt">${cnt} 句・點此展開</span></summary>${itemsHtml}</details>`;
+  }
+  return list;
+}
+function renderWords(){
+  const favMap=S.favWords||{};
+  const favCnt=Object.keys(favMap).filter(k=>favMap[k]).length;
+  const groups=[['all','全部'],['fav',`⭐ 我的最愛 (${favCnt})`],['eng','💍 訂婚（傳統）'],['eng_eq','⚖️ 訂婚（平等簡化）'],['wed','🎎 結婚']];
+  document.getElementById('wfilter').innerHTML=groups.map(([k,v])=>`<button data-w="${k}" class="${wf===k?'on':''}">${v}</button>`).join('');
+  const q=(wordQuery||'').trim().toLowerCase();
+  let html='';
+  if(wf==='fav'){
+    const seen=new Set();
+    let itemsHtml='', cnt=0;
+    collectAllWords().forEach(x=>{
+      if(!favMap[x.t]||seen.has(x.t)) return;
+      const hay=(x.info.zh+' '+x.info.phon+' '+x.stepTitle+' '+x.r+' '+x.t).toLowerCase();
+      if(q&&!hay.includes(q)) return;
+      seen.add(x.t); cnt++;
+      itemsHtml+=sayCardHtml(x.t,`${x.icon} ${x.stepTitle}｜${x.r}`);
+    });
+    html=cnt
+      ?`<div class="card"><h3>⭐ 我收藏的常用吉祥話（${cnt} 句）</h3>${itemsHtml}</div>`
+      :`<div class="card" style="text-align:center;color:var(--muted);padding:24px">尚未收藏任何吉祥話～點任一句右邊的 <b>☆</b> 就能釘選到這裡，現場一秒找到！</div>`;
+  }else{
+    for(const k of ['eng','eng_eq','wed']){
+      if(wf!=='all'&&wf!==k) continue;
+      let itemsHtml='', cnt=0;
+      FLOWS[k].steps.forEach(s=>s.say.forEach(w=>{
+        const inf=getSayInfo(w.t);
+        const hay=(inf.zh+' '+inf.phon+' '+s.title+' '+w.r+' '+w.t).toLowerCase();
+        if(q&&!hay.includes(q)) return;
+        cnt++;
+        itemsHtml+=sayCardHtml(w.t,`${s.title}｜${w.r}`);
+      }));
+      if(q&&cnt===0) continue;
+      html+=`<details class="card words-fold" ${q||wf!=='all'?'open':''}><summary><span>${FLOWS[k].icon} ${FLOWS[k].name}</span><span class="wcnt">${cnt} 句・點此展開</span></summary>${itemsHtml}</details>`;
+    }
+    if(!html) html=`<div class="card" style="text-align:center;color:var(--muted);padding:24px">找不到符合「${esc(wordQuery)}」的吉祥話，試試換個關鍵字（如：奉茶、戒指、火爐、平安）。</div>`;
   }
   document.getElementById('wlist').innerHTML=html;
 }
@@ -3529,6 +3893,8 @@ function renderGiftOpts(){
     <div id="cntFeedback">${renderCntFeedbackHtml(ec)}</div>
   </div>`;
   document.getElementById('giftOpts').innerHTML=presetBar+segHtml+cntHtml;
+  applyPropWizardUi();
+  renderPropQuickChk();
   checkPropReminders(g); // v6.16 統一彈窗：狀態轉換觸發，同 case 同條件只自動彈一次
 }
 function renderGift(){renderGiftOpts();renderGiftOut();termifyLists();}
@@ -3921,7 +4287,10 @@ function renderGiftOut(){
     sumEl.innerHTML=`<div class="card gc-sum">
       <div class="setup-hd" style="margin-bottom:4px">
         <h3>🎁 ${isSameDayMode?'上午文定（訂結同天）禮清單':'訂婚日禮清單（訂結分開辦）'}（依「🤝 提親」結果自動判斷）</h3>
-        <button type="button" class="btn ghost sm" data-pgo="prop">✏️ 回提親修改</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn sm" id="btnCopyLineSummary">📋 複製 LINE 共識懶人包</button>
+          <button type="button" class="btn ghost sm" data-pgo="prop">✏️ 回提親修改</button>
+        </div>
       </div>
       <div class="tag-chips">${chipList.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
       ${isEq?'<div class="eq-inline">⚖️ <b>免聘金・男女平等簡化模式</b>：已改為雙方對等簡化版，各區塊以不同柔和底色區分，下方點選方案即可一鍵產生當日流程。</div>':''}
@@ -3979,11 +4348,34 @@ function renderGiftOut(){
     setName,goldName,tMode,wMode,wOne,wNone,hasRing
   };
 
+  // 互動式預算分布條資料
+  const bParts=[
+    {k:'pin',lbl:'聘金實收',val:ps.actual/10000,col:'#b3122b'},
+    {k:'gold',lbl:'金飾預算',val:['3','4','5'].includes(g.gold)?(gInfo.min+gInfo.max)/2:(isRent?0.55:0),col:'#e8b64c'},
+    {k:'cake',lbl:'喜餅（男方出）',val:(cInfo.min+cInfo.max)/2,col:'#C23B68'},
+    {k:'tbl',lbl:'訂婚宴壓桌禮',val:(hasEngBanquet&&tblAmt>0)?tblAmt/10000:0,col:'#0f766e'}
+  ].filter(p=>p.val>0);
+  const bTotal=bParts.reduce((a,b)=>a+b.val,0);
+  const budgetChartHtml=bTotal>0?`<div class="bchart" aria-label="預算占比互動分布圖">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:.86rem;font-weight:800;color:#7A1F2B">
+      <span>📊 估算花費分布（中位概估約 ${fmtWan(bTotal)} 萬元・點擊看佔比）</span>
+      <span style="font-size:.78rem;color:var(--muted)">區間 ${fmtWan(estMin)}～${fmtWan(estMax)} 萬</span>
+    </div>
+    <div class="bchart-bar">${bParts.map(p=>{const pct=Math.max(4,Math.round(p.val/bTotal*100));return `<div class="bchart-seg" style="width:${pct}%;background:${p.col}" data-bseg="${esc(p.lbl)}：約 ${fmtWan(p.val)} 萬元（佔 ${Math.round(p.val/bTotal*100)}%）" title="${esc(p.lbl)} 約 ${fmtWan(p.val)} 萬"></div>`;}).join('')}</div>
+    <div class="bchart-leg">${bParts.map(p=>`<span data-bseg="${esc(p.lbl)}：約 ${fmtWan(p.val)} 萬元（佔 ${Math.round(p.val/bTotal*100)}%）"><i style="background:${p.col}"></i>${esc(p.lbl)} ${fmtWan(p.val)}萬 (${Math.round(p.val/bTotal*100)}%)</span>`).join('')}</div>
+  </div>`:'';
+
   document.getElementById('giftOut').innerHTML=`
-   <div class="card gc-budget"><h3>💵 金額試算與程序判斷</h3>${budgetJudges.map(b=>`<div class="g-item">${b}</div>`).join('')}</div>
+   <div class="card gc-budget"><h3>💵 金額試算與程序判斷</h3>${budgetChartHtml}${budgetJudges.map(b=>`<div class="g-item">${b}</div>`).join('')}</div>
    ${planCard}
    <div class="card gc-list"><h3>📦 ${isEq?'雙方簡化準備清單':'儀式準備・收退清單'}（${esc(tags)}）</h3>
-     <div class="g-tbl-wrap"><table class="g"><tr><th>${col1Title}</th><th>${col2Title}</th></tr>${rows}</table></div></div>
+     <div class="gift-filter" id="giftRowFilter">
+       <button type="button" data-gf="all" class="on">全部項目</button>
+       <button type="button" data-gf="keep">✅ 收下／保留</button>
+       <button type="button" data-gf="ret">🔄 退回／拆半</button>
+       <button type="button" data-gf="other">💎 租借／簡化</button>
+     </div>
+     <div class="g-tbl-wrap"><table class="g" id="giftRowsTbl"><tr><th>${col1Title}</th><th>${col2Title}</th></tr>${rows}</table></div></div>
    <div class="card gc-back"><h3>${isEq?'🤝 雙方對等心意與簡化禮儀（男女平等）':'🎀 女方回禮給男方（已依情境與金額調整）'}</h3><ul class="g-ul">${back.map(x=>`<li>${x}</li>`).join('')}</ul></div>
    ${conflicts.length?`<div class="card gc-warn"><h3>🧩 制式清單衝突避雷與協調重點</h3>${conflicts.map(c=>`<div class="g-item">${c}</div>`).join('')}</div>`:''}
    ${teaOriginCard}
@@ -5134,7 +5526,114 @@ function buildFullExportHtml(audience){
     .ps-ft{margin-top:16px;padding-top:8px;border-top:1px solid #ddd;font-size:.78rem;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
     @media (max-width:640px){.ex-wrap{margin:0;border-radius:0;padding:15px 12px}.ps-hd h2{font-size:1.18rem}}
     @page{margin:12mm}
-    @media print{
+    /* v6.55 全站互動化元件樣式 */
+  @keyframes fadeSlideIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .panel.on{animation:fadeSlideIn .22s ease-out}
+  .btn,nav button,.seg button,.qchips button,.filter button,.plan-opt{transition:transform .12s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
+  .btn:active,.seg button:active,.qchips button:active,.filter button:active{transform:scale(.97)}
+  /* 全域互動總覽儀表板 */
+  .dash-bar{background:#fffdf9;border-bottom:1.5px solid #f0dcc0;padding:8px 20px}
+  .dash-in{width:100%;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media (max-width:760px){.dash-bar{padding:8px 10px}.dash-in{grid-template-columns:repeat(2,1fr);gap:6px}}
+  .dash-card{background:#FFF5F7;border:1.5px solid #F2B8C6;border-radius:12px;padding:8px 11px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px;color:#3a1d12;transition:transform .14s,box-shadow .15s,border-color .15s}
+  .dash-card:hover{transform:translateY(-1px);border-color:#C23B68;box-shadow:0 3px 10px rgba(194,59,104,.14)}
+  .dash-card .dlbl{font-size:.76rem;font-weight:800;color:#8a6d5d;display:flex;align-items:center;justify-content:space-between;gap:4px}
+  .dash-card .dval{font-size:1.02rem;font-weight:900;color:#7A1F2B;line-height:1.25}
+  .dash-card .dsub{font-size:.74rem;color:#78553a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dash-mini-prog{height:5px;background:#f5d5de;border-radius:99px;overflow:hidden;margin-top:2px}
+  .dash-mini-prog i{display:block;height:100%;background:linear-gradient(90deg,#e8b64c,#C23B68);transition:width .35s}
+  /* 互動 Toast */
+  .toast-box{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:rgba(122,31,43,.95);color:#fff;padding:9px 18px;border-radius:999px;font-size:.88rem;font-weight:800;z-index:95;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+  .toast-box.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* 提親逐題引導模式 */
+  .wiz-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:8px 10px;background:#FFF5F7;border:1.5px solid #F2B8C6;border-radius:12px}
+  .wiz-mode-grp{display:flex;gap:6px;flex-wrap:wrap}
+  .wiz-mode-grp button{border:1.5px solid #F2B8C6;background:#fff;color:#7A1F2B;border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:800;cursor:pointer}
+  .wiz-mode-grp button.on{background:#FCE4EC;border-color:#C23B68;color:#7A1F2B;box-shadow:0 2px 6px rgba(194,59,104,.16)}
+  .wiz-dots{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 10px}
+  .wiz-dot{border:1.5px solid #F2B8C6;background:#fff;color:#7A1F2B;border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:800;cursor:pointer;transition:.15s}
+  .wiz-dot.cur{background:#C23B68;border-color:#C23B68;color:#fff;box-shadow:0 2px 8px rgba(194,59,104,.28)}
+  .wiz-dot:hover:not(.cur){background:#FCE4EC}
+  .wiz-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1.5px dashed #f0dcc0}
+  .wiz-nav button{flex:1;padding:11px 14px;border-radius:12px;font-size:.96rem;font-weight:900;cursor:pointer}
+  .wiz-float{position:sticky;bottom:10px;z-index:20;margin-top:10px;background:rgba(255,253,249,.96);backdrop-filter:blur(6px);border:2px solid #C23B68;border-radius:14px;padding:9px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 6px 20px rgba(122,31,43,.16)}
+  .wiz-float .wf-info{font-size:.86rem;font-weight:800;color:#7A1F2B}
+  .wiz-float .wf-info b{color:#b3122b;font-size:.98rem}
+  /* 提親現場快檢核 */
+  .prop-quick-chk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .prop-quick-chk label{display:inline-flex;align-items:center;gap:6px;background:#FFF5F7;border:1.5px solid #F2B8C6;border-radius:999px;padding:5px 12px;font-size:.84rem;font-weight:800;color:#7A1F2B;cursor:pointer;transition:.15s}
+  .prop-quick-chk label.on{background:#e6f4ea;border-color:#52b788;color:#1b5e20;text-decoration:line-through}
+  .prop-quick-chk input{accent-color:#1b5e20;width:16px;height:16px;margin:0}
+  /* 禮清單互動預算條與篩選 */
+  .bchart{margin:10px 0 12px;background:#fff;border:1.5px solid #efd69b;border-radius:12px;padding:11px 12px}
+  .bchart-bar{display:flex;height:18px;border-radius:999px;overflow:hidden;background:#f6e6cf;margin:8px 0}
+  .bchart-seg{height:100%;transition:width .35s ease;cursor:pointer}
+  .bchart-seg:hover{filter:brightness(1.08)}
+  .bchart-leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.82rem;font-weight:700}
+  .bchart-leg span{display:inline-flex;align-items:center;gap:5px;cursor:pointer;padding:2px 6px;border-radius:6px}
+  .bchart-leg span:hover{background:#fff8e6}
+  .bchart-leg i{display:inline-block;width:11px;height:11px;border-radius:3px}
+  .gift-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+  .gift-filter button{border:1.5px solid #c7dbfb;background:#fff;color:#1e3a8a;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:800;cursor:pointer}
+  .gift-filter button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+  /* 流程頁互動元件：步驟跳轉、子清單、場控計時 */
+  .step-jump-strip{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;margin-bottom:8px;scrollbar-width:thin}
+  .step-jump-btn{flex:0 0 auto;border:1.5px solid #F2B8C6;background:#FFF5F7;color:#7A1F2B;border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:800;cursor:pointer;white-space:nowrap}
+  .step-jump-btn.done{background:#e6f4ea;border-color:#81c784;color:#1b5e20}
+  .step-jump-btn.next-up{background:#C23B68;border-color:#C23B68;color:#fff;box-shadow:0 2px 8px rgba(194,59,104,.25)}
+  .sub-todo{list-style:none;padding-left:0!important;margin:4px 0 0}
+  .sub-todo li{margin:4px 0}
+  .sub-todo label{display:flex;align-items:flex-start;gap:8px;padding:5px 8px;border-radius:8px;background:#fffaf5;border:1px solid #f2e0cb;cursor:pointer;font-size:.92rem;transition:.15s}
+  .sub-todo label:hover{background:#fff3e6}
+  .sub-todo label.done{background:#f3faf5;border-color:#cde8d5;color:#6b7280;text-decoration:line-through}
+  .sub-todo input{width:18px;height:18px;accent-color:#C23B68;margin-top:2px;flex-shrink:0}
+  .live-timer-bar{display:inline-flex;align-items:center;gap:6px;background:#FFF5F7;border:1.5px solid #C23B68;border-radius:999px;padding:4px 11px;font-size:.84rem;font-weight:900;color:#7A1F2B}
+  .live-timer-bar.running{background:#C23B68;color:#fff}
+  /* 搜尋列與控制列 */
+  .search-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .search-inp{flex:1 1 200px;padding:9px 13px;border:2px solid #F2B8C6;border-radius:999px;font-size:.95rem;background:#fff;color:var(--ink);font-family:inherit}
+  .search-inp:focus{outline:none;border-color:#C23B68;box-shadow:0 0 0 3px rgba(194,59,104,.12)}
+  .toggle-pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #F2B8C6;background:#FFF5F7;color:#7A1F2B;border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:800;cursor:pointer;user-select:none}
+  .toggle-pill.on{background:#C23B68;border-color:#C23B68;color:#fff}
+  /* 互動紅包計算機 */
+  .rp-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+  @media (min-width:640px){.rp-grid{grid-template-columns:1fr 1fr}}
+  .rp-row{background:#fffaf5;border:1.5px solid #f0dcc0;border-radius:11px;padding:9px 11px;display:flex;flex-direction:column;gap:5px}
+  .rp-row .rp-hd{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:.9rem;color:#7A1F2B}
+  .rp-row .rp-sub{font-size:.78rem;color:var(--muted)}
+  .rp-ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .rp-ctrl input[type=number]{width:78px;padding:5px 7px;border:1.5px solid #e6c99f;border-radius:8px;font-weight:800;font-size:.92rem;text-align:center;color:var(--ink)}
+  .rp-ctrl .rp-amt{width:96px}
+  .rp-total{margin-top:10px;background:linear-gradient(135deg,#fff5f7,#fff8e6);border:2px solid #C23B68;border-radius:12px;padding:10px 13px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+  .rp-total b{font-size:1.18rem;color:#b3122b}
+  /* 自訂準備項目 */
+  .custom-add-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .custom-add-row input{flex:1 1 180px;padding:8px 11px;border:1.5px solid #F2B8C6;border-radius:10px;font-size:.92rem;font-family:inherit}
+  .custom-add-row select{padding:8px 10px;border:1.5px solid #F2B8C6;border-radius:10px;font-size:.88rem;font-weight:700;background:#fff;color:var(--ink)}
+  .custom-del{border:none;background:#fde8e8;color:#b91c1c;border-radius:6px;padding:2px 7px;font-size:.78rem;font-weight:800;cursor:pointer;margin-left:auto}
+  /* 吉祥話大字提詞卡 Modal */
+  #cueModal{position:fixed;inset:0;background:linear-gradient(155deg,#6f0a19,#a8182e 55%,#7d0b1d);color:#fff;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
+  #cueModal.on{display:flex}
+  .cue-top{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cue-top .cue-tag{background:rgba(255,244,214,.2);border:1px solid rgba(232,182,76,.6);color:#fff4d6;border-radius:999px;padding:5px 14px;font-size:.88rem;font-weight:800}
+  .cue-top button{background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:999px;padding:8px 15px;font-weight:800;cursor:pointer}
+  .cue-card{width:100%;max-width:860px;text-align:center;background:rgba(255,255,255,.1);border:2px solid rgba(232,182,76,.45);border-radius:22px;padding:28px 22px;margin:auto 0}
+  .cue-zh{font-size:clamp(1.65rem,5vw,2.75rem);font-weight:900;line-height:1.45;color:#fff4d6;letter-spacing:1px}
+  .cue-phon{margin-top:14px;font-size:clamp(1rem,2.6vw,1.35rem);font-weight:700;color:#ffdca8}
+  .cue-ctx{margin-top:10px;font-size:.92rem;color:rgba(255,255,255,.82)}
+  .cue-acts{width:100%;max-width:860px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .cue-acts button{flex:1 1 130px;padding:13px 16px;border-radius:14px;border:none;font-size:1rem;font-weight:900;cursor:pointer}
+  .cue-acts .c-spk{background:#e8b64c;color:#3a1d12}
+  .cue-acts .c-next{background:#fff;color:#8B2E2E}
+  .cue-acts .c-fav{background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  /* 吉祥話卡片互動小按鈕 */
+  .say-acts{display:flex;gap:4px;flex-shrink:0;align-items:center}
+  .say-ico-btn{border:1.5px solid #e6c99f;background:#fff;color:#7A1F2B;border-radius:999px;padding:4px 8px;font-size:.78rem;font-weight:800;cursor:pointer;line-height:1.1}
+  .say-ico-btn.fav-on{background:#fff3c4;border-color:#e8b64c;color:#9a5200}
+  /* 喜慶撒花粒子 */
+  .confetti-p{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:120;pointer-events:none;animation:confFall 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+  @keyframes confFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(96vh) rotate(540deg);opacity:0}}
+  @media print{
       .ex-bar,.ex-filter,.ex-actions,.ex-empty{display:none!important}
       body{background:#fff;font-size:12px}
       .ex-wrap{margin:0;padding:0;box-shadow:none;max-width:none}
@@ -5227,6 +5726,577 @@ if(typeof window!=='undefined'&&window.addEventListener){
   });
 }
 
+/* ================= v6.55 全站互動核心模組 ================= */
+let toastTimer=null;
+function showToast(msg){
+  const el=document.getElementById('toastBox'); if(!el) return;
+  el.textContent=msg; el.classList.add('on');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('on'),2400);
+}
+function triggerConfetti(){
+  const cols=['#b3122b','#e8b64c','#C23B68','#f59e0b','#10b981','#fb7185'];
+  for(let i=0;i<36;i++){
+    const p=document.createElement('div');
+    p.className='confetti-p';
+    p.style.left=(Math.random()*100)+'vw';
+    p.style.background=cols[i%cols.length];
+    p.style.animationDelay=(Math.random()*0.45)+'s';
+    p.style.animationDuration=(1.2+Math.random()*0.9)+'s';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),2300);
+  }
+}
+function copyTextSafe(txt,okMsg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>showToast(okMsg||'✅ 已複製到剪貼簿')).catch(()=>fallbackCopy(txt,okMsg));
+  }else{fallbackCopy(txt,okMsg);}
+}
+function fallbackCopy(txt,okMsg){
+  const ta=document.createElement('textarea');
+  ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{document.execCommand('copy');showToast(okMsg||'✅ 已複製到剪貼簿');}catch(_){showToast('⚠️ 無法自動複製，請手動選取');}
+  ta.remove();
+}
+function switchTab(tab){
+  const btn=document.querySelector(`nav button[data-tab="${tab}"]`);
+  if(btn) btn.click();
+}
+
+/* --- 1. 全域互動總覽儀表板 --- */
+function renderDashBar(){
+  const bar=document.getElementById('dashBar'); if(!bar) return;
+  const c=curCase(), g=giftState();
+  const isSame=(g.dayMode==='sameDay');
+  // 倒數天數計算
+  const now=new Date(); now.setHours(0,0,0,0);
+  const pickDate=(!isSame&&c.engDate)?{lbl:'距訂婚日',d:c.engDate}:(c.wedDate?{lbl:isSame?'距訂結同天':'距結婚日',d:c.wedDate}:(c.engDate?{lbl:'距訂婚日',d:c.engDate}:null));
+  let cdVal='點此填喜日', cdSub='設定日期自動倒數';
+  if(pickDate&&pickDate.d){
+    const t=new Date(pickDate.d+'T00:00:00');
+    if(!isNaN(t.getTime())){
+      const diff=Math.round((t-now)/86400000);
+      cdVal=diff>0?`倒數 ${diff} 天`:(diff===0?'🎉 就是今天！':`已過 ${Math.abs(diff)} 天`);
+      cdSub=`${pickDate.lbl} ${pickDate.d}`;
+    }
+  }
+  // 預算概估
+  const gd=LAST_GIFT_DATA;
+  const bVal=gd?`${fmtWan(gd.estMin)}～${fmtWan(gd.estMax)} 萬`:'計算中';
+  const bSub=isSame?'訂結同天・點看預算圖':(g.pin==='none'?'免聘金平權・點看明細':'點看預算分布與收退');
+  // 流程進度
+  const activeFk=isSame?wedKey():engKey();
+  const af=getFlow(activeFk);
+  const fDone=af.steps.filter((_,i)=>S.done[activeFk+i]).length;
+  const fPct=af.steps.length?Math.round(fDone/af.steps.length*100):0;
+  // 準備清單進度
+  const isTrad=(S.prepMode==='trad');
+  const dyn=buildDynamicChecklists();
+  const data=isTrad?filteredStaticChecklists(g):dyn.lists;
+  let clTot=0, clDone=0;
+  for(const id in data){
+    data[id].forEach(([k])=>{
+      const key=isTrad?(id+k.slice(1)):(`${id}_${k}`);
+      clTot++; if(S.cl[key]) clDone++;
+    });
+  }
+  const clPct=clTot?Math.round(clDone/clTot*100):0;
+  bar.innerHTML=`<div class="dash-in">
+    <button type="button" class="dash-card" data-dash="case">
+      <span class="dlbl"><span>📅 喜日倒數</span><span>✏️</span></span>
+      <span class="dval">${esc(cdVal)}</span>
+      <span class="dsub">${esc(cdSub)}</span>
+    </button>
+    <button type="button" class="dash-card" data-dash="gift">
+      <span class="dlbl"><span>💰 預估花費</span><span>📊</span></span>
+      <span class="dval">${esc(bVal)}</span>
+      <span class="dsub">${esc(bSub)}</span>
+    </button>
+    <button type="button" class="dash-card" data-dash="${isSame?'wed':'eng'}">
+      <span class="dlbl"><span>${isSame?'🎎 訂結同天':'💍 訂婚流程'}</span><span>${fPct}%</span></span>
+      <span class="dval">${fDone} / ${af.steps.length} 步</span>
+      <div class="dash-mini-prog"><i style="width:${fPct}%"></i></div>
+    </button>
+    <button type="button" class="dash-card" data-dash="prep">
+      <span class="dlbl"><span>🧧 備物進度</span><span>${clPct}%</span></span>
+      <span class="dval">${clDone} / ${clTot} 項</span>
+      <div class="dash-mini-prog"><i style="width:${clPct}%"></i></div>
+    </button>
+  </div>`;
+}
+document.getElementById('dashBar').addEventListener('click',e=>{
+  const card=e.target.closest('.dash-card'); if(!card) return;
+  const act=card.dataset.dash;
+  if(act==='case'){
+    const dr=document.getElementById('caseDrawer');
+    if(dr){dr.classList.add('open');dr.scrollIntoView({behavior:'smooth',block:'start'});}
+  }else{
+    switchTab(act);
+  }
+});
+
+/* --- 2. 提親出發快檢核 & 逐題引導模式（Wizard） --- */
+const PROP_QUICK_ITEMS=[
+  ['q1','🍎 圓形伴手禮（避梨）'],
+  ['q2','🕛 約好中午前結束'],
+  ['q3','🗣️ 確認雙方長輩稱謂'],
+  ['q4','📱 開好本頁隨時勾選']
+];
+function renderPropQuickChk(){
+  const el=document.getElementById('propQuickChk'); if(!el) return;
+  const pq=S.propQuick||{};
+  el.innerHTML=PROP_QUICK_ITEMS.map(([k,lbl])=>`<label class="${pq[k]?'on':''}"><input type="checkbox" data-pq="${k}" ${pq[k]?'checked':''}><span>${lbl}</span></label>`).join('');
+}
+document.getElementById('propQuickChk').addEventListener('change',e=>{
+  const k=e.target.dataset.pq; if(!k) return;
+  S.propQuick=S.propQuick||{}; S.propQuick[k]=e.target.checked;
+  save(); renderPropQuickChk();
+  if(PROP_QUICK_ITEMS.every(([id])=>S.propQuick[id])) showToast('✨ 提親行前 4 項全部確認完成！');
+});
+
+let propWizMode=false, propWizIdx=0;
+function applyPropWizardUi(){
+  const root=document.getElementById('giftOpts'); if(!root) return;
+  const opts=[...root.querySelectorAll(':scope > .opt[id^="opt-"]')];
+  if(!opts.length) return;
+  if(propWizIdx>=opts.length) propWizIdx=opts.length-1;
+  if(propWizIdx<0) propWizIdx=0;
+  // 移除舊控制列
+  root.querySelectorAll('.wiz-bar,.wiz-dots,.wiz-nav,.wiz-float').forEach(x=>x.remove());
+  const shortTitle=(el,idx)=>{
+    const b=el.querySelector('b');
+    const txt=(b?b.textContent:'').replace(/^[①-⑬\s]+/,'').replace(/（.*?）/g,'').trim();
+    return `${idx+1}. ${txt.slice(0,6)}`;
+  };
+  const bar=document.createElement('div');
+  bar.className='wiz-bar';
+  bar.innerHTML=`<div class="wiz-mode-grp">
+      <button type="button" data-wiz-mode="all" class="${!propWizMode?'on':''}">📋 全部展開一覽（${opts.length} 題）</button>
+      <button type="button" data-wiz-mode="step" class="${propWizMode?'on':''}">🧭 逐題引導模式（現場帶家長最順）</button>
+    </div>
+    <span style="font-size:.8rem;color:var(--muted);font-weight:700">${propWizMode?`目前第 ${propWizIdx+1} / ${opts.length} 題`:'點下方圓點可快速跳題'}</span>`;
+  const dots=document.createElement('div');
+  dots.className='wiz-dots';
+  dots.innerHTML=opts.map((o,i)=>`<button type="button" class="wiz-dot ${propWizMode&&i===propWizIdx?'cur':''}" data-wiz-go="${i}">${esc(shortTitle(o,i))}</button>`).join('');
+  // 插入在 presetBar 之後（第一個 .opt[id^="opt-"] 之前）
+  const firstOpt=opts[0];
+  root.insertBefore(bar,firstOpt);
+  root.insertBefore(dots,firstOpt);
+  opts.forEach((o,i)=>{
+    o.style.display=(!propWizMode||i===propWizIdx)?'':'none';
+  });
+  if(propWizMode){
+    const nav=document.createElement('div');
+    nav.className='wiz-nav';
+    nav.innerHTML=`<button type="button" class="btn ghost" data-wiz-prev="1" ${propWizIdx===0?'disabled style="opacity:.45"':''}>◀ 上一題</button>
+      <button type="button" class="btn" data-wiz-next="1">${propWizIdx===opts.length-1?'🎁 完成！查看禮清單 →':'下一題 ▶'}</button>`;
+    root.appendChild(nav);
+    const gd=LAST_GIFT_DATA;
+    const fl=document.createElement('div');
+    fl.className='wiz-float';
+    fl.innerHTML=`<span class="wf-info">💰 即時概估：<b>${gd?`${fmtWan(gd.estMin)}～${fmtWan(gd.estMax)} 萬元`:'試算中'}</b>（第 ${propWizIdx+1}/${opts.length} 題）</span>
+      <button type="button" class="btn gold sm" data-pgo="gift">🎁 直接看禮清單</button>`;
+    root.appendChild(fl);
+  }
+}
+document.getElementById('giftOpts').addEventListener('click',e=>{
+  const wm=e.target.closest('button[data-wiz-mode]');
+  if(wm){
+    propWizMode=(wm.dataset.wizMode==='step');
+    applyPropWizardUi();
+    showToast(propWizMode?'🧭 已切換為逐題引導模式':'📋 已切換為全部展開一覽');
+    return;
+  }
+  const wg=e.target.closest('button[data-wiz-go]');
+  if(wg){
+    const idx=Number(wg.dataset.wizGo);
+    if(propWizMode){
+      propWizIdx=idx; applyPropWizardUi();
+      const bar=document.querySelector('#giftOpts .wiz-bar');
+      if(bar) bar.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }else{
+      const opts=[...document.querySelectorAll('#giftOpts > .opt[id^="opt-"]')];
+      if(opts[idx]) opts[idx].scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    return;
+  }
+  if(e.target.closest('button[data-wiz-prev]')){
+    if(propWizIdx>0){propWizIdx--; applyPropWizardUi();}
+    return;
+  }
+  if(e.target.closest('button[data-wiz-next]')){
+    const opts=[...document.querySelectorAll('#giftOpts > .opt[id^="opt-"]')];
+    if(propWizIdx<opts.length-1){propWizIdx++; applyPropWizardUi();}
+    else{switchTab('gift'); showToast('🎉 提親共識確認完畢！已為您產出禮清單');}
+    return;
+  }
+  const pgo=e.target.closest('button[data-pgo]');
+  if(pgo){switchTab(pgo.dataset.pgo);return;}
+});
+
+/* --- 3. 禮清單互動：預算條點擊、收退篩選、一鍵複製 LINE 共識懶人包 --- */
+document.getElementById('p-gift').addEventListener('click',e=>{
+  const seg=e.target.closest('[data-bseg]');
+  if(seg){showToast('📊 '+seg.dataset.bseg);return;}
+  const gf=e.target.closest('#giftRowFilter button[data-gf]');
+  if(gf){
+    const mode=gf.dataset.gf;
+    document.querySelectorAll('#giftRowFilter button').forEach(b=>b.classList.toggle('on',b===gf));
+    const rows=document.querySelectorAll('#giftRowsTbl tr');
+    rows.forEach((tr,i)=>{
+      if(i===0) return;
+      const p=tr.querySelector('.pill');
+      const cls=p?p.className:'';
+      let show=true;
+      if(mode==='keep') show=cls.includes('keep');
+      else if(mode==='ret') show=(cls.includes('back')||cls.includes('half'));
+      else if(mode==='other') show=(cls.includes('rent')||cls.includes('custom'));
+      tr.style.display=show?'':'none';
+    });
+    return;
+  }
+  if(e.target.closest('#btnCopyLineSummary')){
+    const c=curCase(), gd=LAST_GIFT_DATA;
+    if(!gd) return;
+    const title=caseDisplayTitle(c);
+    const lines=[
+      `【${title}｜提親共識與禮清單摘要】`,
+      ...gd.chipList.map(x=>'• '+x),
+      `• 預估實付合計：約 ${fmtWan(gd.estMin)}～${fmtWan(gd.estMax)} 萬元（行情參考，依雙方協議為準）`,
+      '（由「明媒正娶」婚禮媒人互動助手產生）'
+    ];
+    copyTextSafe(lines.join('\n'),'📋 已複製 LINE 共識懶人包，可直接貼到群組！');
+  }
+});
+
+/* --- 4. 場控計時器與模擬器強化 --- */
+let liveTimerSec=0, liveTimerRunning=false, liveTimerIv=null;
+function liveTimerText(){
+  const m=String(Math.floor(liveTimerSec/60)).padStart(2,'0');
+  const s=String(liveTimerSec%60).padStart(2,'0');
+  return `${m}:${s}`;
+}
+function updateLiveTimerDom(){
+  document.querySelectorAll('.live-timer-bar').forEach(b=>{
+    b.classList.toggle('running',liveTimerRunning);
+    const sp=b.querySelector('.lt-val'); if(sp) sp.textContent=liveTimerText();
+  });
+}
+function toggleLiveTimer(){
+  liveTimerRunning=!liveTimerRunning;
+  if(liveTimerRunning){
+    if(liveTimerIv) clearInterval(liveTimerIv);
+    liveTimerIv=setInterval(()=>{liveTimerSec++;updateLiveTimerDom();},1000);
+    showToast('⏱️ 現場場控計時已開始（雙擊可歸零）');
+  }else{
+    if(liveTimerIv){clearInterval(liveTimerIv);liveTimerIv=null;}
+    showToast('⏸️ 場控計時已暫停');
+  }
+  updateLiveTimerDom();
+}
+document.addEventListener('dblclick',e=>{
+  if(e.target.closest('[data-live-timer]')){
+    liveTimerSec=0; liveTimerRunning=false;
+    if(liveTimerIv){clearInterval(liveTimerIv);liveTimerIv=null;}
+    updateLiveTimerDom();
+    showToast('⏱️ 場控計時已歸零');
+  }
+});
+
+let simAutoSpkOn=false;
+const simAutoBtn=document.getElementById('simAutoSpk');
+if(simAutoBtn){
+  simAutoBtn.onclick=()=>{
+    simAutoSpkOn=!simAutoSpkOn;
+    simAutoBtn.textContent=simAutoSpkOn?'🔊 自動播音：開':'🔇 自動播音';
+    showToast(simAutoSpkOn?'🔊 切步時將自動播放台語吉祥話':'🔇 已關閉切步自動播音');
+  };
+}
+document.addEventListener('keydown',e=>{
+  const simEl=document.getElementById('sim');
+  if(simEl&&simEl.classList.contains('on')){
+    if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('simNext').click();}
+    else if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('simPrev').click();}
+    else if(e.key==='Escape'){closeSim();}
+    else if(e.key===' '){
+      e.preventDefault();
+      const btn=simEl.querySelector('.spk-mini[data-t]');
+      if(btn) speak(btn.dataset.t);
+    }
+    return;
+  }
+  const cueEl=document.getElementById('cueModal');
+  if(cueEl&&cueEl.classList.contains('on')){
+    if(e.key==='Escape') closeCueModal();
+    else if(e.key==='ArrowRight') nextRandomCue();
+    else if(e.key===' '){e.preventDefault();document.getElementById('cueSpk').click();}
+  }
+});
+
+/* --- 5. 準備清單：搜尋（注音組字保護）、未完成切換、自訂清單、紅包試算、前一天 10 件事 --- */
+let prepQuery='', prepUndoneOnly=false, prepComp=false;
+const prepSearchInp=document.getElementById('prepSearch');
+if(prepSearchInp){
+  prepSearchInp.addEventListener('compositionstart',()=>{prepComp=true;});
+  prepSearchInp.addEventListener('compositionend',e=>{prepComp=false;prepQuery=e.target.value;renderCL();});
+  prepSearchInp.addEventListener('input',e=>{if(!prepComp){prepQuery=e.target.value;renderCL();}});
+}
+const prepUndoneBtn=document.getElementById('prepOnlyUndone');
+if(prepUndoneBtn){
+  prepUndoneBtn.onclick=()=>{
+    prepUndoneOnly=!prepUndoneOnly;
+    prepUndoneBtn.classList.toggle('on',prepUndoneOnly);
+    prepUndoneBtn.textContent=prepUndoneOnly?'☑️ 只看未完成（開啟）':'⬜ 只看未完成';
+    renderCL();
+  };
+}
+function renderCustomPrep(){
+  const box=document.getElementById('cl-custom'); if(!box) return;
+  const list=S.customPrep||[];
+  const roleLbl={mm:'🧑‍🤝‍🧑 媒人',groom:'🤵 男方',bride:'👰 女方'};
+  if(!list.length){
+    box.innerHTML='<div style="font-size:.84rem;color:var(--muted);padding:4px 0">還沒有自訂備忘項目，可在上方輸入新增。</div>';
+    return;
+  }
+  box.innerHTML=list.map((it,idx)=>`<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-custom-chk="${idx}" ${it.done?'checked':''}><span style="flex:1"><b>[${roleLbl[it.role]||'媒人'}]</b> ${esc(it.text)}</span><button type="button" class="custom-del" data-custom-del="${idx}" title="刪除此項">✕</button></label>`).join('');
+}
+document.getElementById('btnAddCustomPrep').onclick=()=>{
+  const inp=document.getElementById('customPrepInp'), role=document.getElementById('customPrepRole');
+  const txt=(inp.value||'').trim();
+  if(!txt){showToast('請先輸入備忘內容');inp.focus();return;}
+  S.customPrep=S.customPrep||[];
+  S.customPrep.push({text:txt,role:role.value||'mm',done:false});
+  inp.value='';
+  save(); renderCustomPrep();
+  showToast('✅ 已加入自訂備忘清單');
+};
+document.getElementById('customPrepInp').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();document.getElementById('btnAddCustomPrep').click();}
+});
+document.getElementById('cl-custom').addEventListener('click',e=>{
+  const del=e.target.closest('button[data-custom-del]');
+  if(del){
+    e.preventDefault();
+    const idx=Number(del.dataset.customDel);
+    if(S.customPrep) S.customPrep.splice(idx,1);
+    save(); renderCustomPrep();
+    showToast('🗑️ 已移除自訂項目');
+  }
+});
+document.getElementById('cl-custom').addEventListener('change',e=>{
+  const idx=e.target.dataset.customChk;
+  if(idx!==undefined&&S.customPrep&&S.customPrep[idx]){
+    S.customPrep[idx].done=e.target.checked;
+    save(); renderCustomPrep();
+  }
+});
+
+const RP_DEFS=[
+  {k:'mmG',lbl:'🏮 媒人禮（男方包）',sub:'通常比女方多，建議 3,600～12,000',defCnt:1,defAmt:6000},
+  {k:'mmB',lbl:'🏮 媒人禮（女方包）',sub:'建議 2,000～6,000（雙數）',defCnt:1,defAmt:3600},
+  {k:'gm',lbl:'🤵 伴郎紅包',sub:'每人約 1,200～3,600',defCnt:2,defAmt:2000},
+  {k:'bm',lbl:'👰 伴娘紅包',sub:'每人約 1,200～3,600',defCnt:2,defAmt:2000},
+  {k:'kid',lbl:'👧 花童紅包',sub:'每人約 600～1,200',defCnt:2,defAmt:1200},
+  {k:'drv',lbl:'🚗 禮車司機紅包',sub:'每台約 1,200～3,600',defCnt:2,defAmt:2000},
+  {k:'wrk',lbl:'📷 工作車／攝影車司機',sub:'不結彩同樣包雙數 1,200～2,000',defCnt:1,defAmt:1200},
+  {k:'emg',lbl:'🆘 應急備用小紅包',sub:'多備 200／600 討喜用',defCnt:6,defAmt:600}
+];
+function getRedPackState(){
+  S.redPack=S.redPack||{};
+  RP_DEFS.forEach(d=>{
+    if(!S.redPack[d.k]) S.redPack[d.k]={cnt:d.defCnt,amt:d.defAmt};
+  });
+  return S.redPack;
+}
+function renderRedPackCalc(){
+  const box=document.getElementById('redPackCalc'); if(!box) return;
+  const rp=getRedPackState();
+  let totalAmt=0, totalBags=0, warn4=[];
+  const rows=RP_DEFS.map(d=>{
+    const v=rp[d.k];
+    const sub=(Number(v.cnt)||0)*(Number(v.amt)||0);
+    totalAmt+=sub; totalBags+=(Number(v.cnt)||0);
+    if(v.cnt>0&&String(v.amt).includes('4')) warn4.push(d.lbl.replace(/^[^\u4e00-\u9fa5]+/,''));
+    return `<div class="rp-row">
+      <div class="rp-hd"><span>${d.lbl}</span><span>小計 ${fmtNtd(sub)}</span></div>
+      <div class="rp-sub">${d.sub}</div>
+      <div class="rp-ctrl">
+        <span>數量</span><input type="number" min="0" max="30" value="${v.cnt}" data-rp-cnt="${d.k}"><span>包 ×</span>
+        <input type="number" class="rp-amt" min="0" step="200" value="${v.amt}" data-rp-amt="${d.k}"><span>元</span>
+      </div>
+    </div>`;
+  }).join('');
+  box.innerHTML=`<div class="rp-grid">${rows}</div>
+    ${warn4.length?`<div class="warn" style="margin-top:8px">⚠️ 避 4 提醒：<b>${esc(warn4.join('、'))}</b> 金額含有數字「4」，建議改為 2、6、8 等吉利雙數！</div>`:''}
+    <div class="rp-total">
+      <div>共需 <b>${totalBags}</b> 個紅包袋｜總金額 <b>${fmtNtd(totalAmt)}</b></div>
+      <button type="button" class="btn sm" id="btnCopyRedPacks">📋 複製紅包袋便利貼清單</button>
+    </div>`;
+}
+document.getElementById('redPackCalc').addEventListener('input',e=>{
+  const ck=e.target.dataset.rpCnt, ak=e.target.dataset.rpAmt;
+  if(!ck&&!ak) return;
+  const rp=getRedPackState();
+  if(ck) rp[ck].cnt=Math.max(0,parseInt(e.target.value||'0',10)||0);
+  if(ak) rp[ak].amt=Math.max(0,parseInt(e.target.value||'0',10)||0);
+  save(); renderRedPackCalc();
+});
+document.getElementById('redPackCalc').addEventListener('click',e=>{
+  if(e.target.closest('#btnCopyRedPacks')){
+    const rp=getRedPackState();
+    let total=0, bags=0;
+    const lines=['【婚禮紅包袋便利貼分袋清單】'];
+    RP_DEFS.forEach(d=>{
+      const v=rp[d.k]; if(!v.cnt) return;
+      const sub=v.cnt*v.amt; total+=sub; bags+=v.cnt;
+      lines.push(`• ${d.lbl}：${v.cnt} 包 × ${fmtNtd(v.amt)} = ${fmtNtd(sub)}`);
+    });
+    lines.push(`👉 合計：${bags} 個紅包袋，共 ${fmtNtd(total)}`);
+    copyTextSafe(lines.join('\n'),'📋 已複製紅包分袋清單，方便寫便利貼！');
+  }
+});
+
+const EVE_ITEMS=[
+  '1. 流程再走一遍：幾點起床、新秘婚攝幾點到、儀式時辰，媒人、伴郎伴娘、雙方父母都清楚。',
+  '2. 相關人員逐一確認：婚宴場地（桌數、素食、尾款）、場佈、主持人、禮車隊（路線圖每車一份）、伴郎伴娘、攝影師、新秘、喜餅寄送。',
+  '3. 禮服配件清點：西裝禮服、婚鞋便鞋、飾品檢查有無破損；鮮花捧花先冰冰箱；便服放隨身包。',
+  '4. 物品道具集中：禮金簿、簽名冊、謝卡、紅包袋、桌卡、遊戲道具、探房禮、送客喜糖，列清單集中放。',
+  '5. 私人小包備好：髮夾、衛生用品、濕紙巾、棉花棒、蜜粉、隱形眼鏡、眼藥水、慣用藥品。',
+  '6. 紅包和囍字先備：囍字前一天貼好；紅包背面註記對象和金額，多備幾個 200、600 的應急。',
+  '7. 家裡打掃整理：儀式地點和新娘房整理乾淨、座位安排好，拍照才不會都是雜物。',
+  '8. 指甲和保養：前一天做指甲、除毛；頭髮洗乾淨，不要用潤髮護髮，造型比較好做。',
+  '9. 手機充飽電：手機、相機、行動電源都充滿，當天電話和拍照耗電很快。',
+  '10. 早點睡：隔天忙一整天要體力，睡前少喝水免得水腫，膚質也比較好。'
+];
+function renderEveChecklist(){
+  const box=document.getElementById('cl-eve'); if(!box) return;
+  const ev=S.eveDone||{};
+  let done=0;
+  box.innerHTML=EVE_ITEMS.map((t,i)=>{
+    if(ev[i]) done++;
+    return `<label><input type="checkbox" data-eve="${i}" ${ev[i]?'checked':''}><span>${esc(t)}</span></label>`;
+  }).join('');
+  const pt=document.getElementById('eveProgTxt');
+  if(pt) pt.textContent=`已完成 ${done} / ${EVE_ITEMS.length}`;
+}
+document.getElementById('cl-eve').addEventListener('change',e=>{
+  const idx=e.target.dataset.eve; if(idx===undefined) return;
+  S.eveDone=S.eveDone||{}; S.eveDone[idx]=e.target.checked;
+  save(); renderEveChecklist();
+  if(EVE_ITEMS.every((_,i)=>S.eveDone[i])){
+    showToast('🌙 婚禮前一天 10 件事全數完成！祝明天大喜圓滿！');
+    triggerConfetti();
+  }
+});
+
+/* --- 6. 吉祥話庫：搜尋（注音保護）、收藏、複製、全螢幕大字提詞卡、連續播放 --- */
+let wordComp=false;
+const wordSearchInp=document.getElementById('wordSearch');
+if(wordSearchInp){
+  wordSearchInp.addEventListener('compositionstart',()=>{wordComp=true;});
+  wordSearchInp.addEventListener('compositionend',e=>{wordComp=false;wordQuery=e.target.value;renderWords();});
+  wordSearchInp.addEventListener('input',e=>{if(!wordComp){wordQuery=e.target.value;renderWords();}});
+}
+let cueCurrent=null;
+function openCueModal(twText,subLabel){
+  const inf=getSayInfo(twText);
+  cueCurrent={t:twText,sub:subLabel||''};
+  document.getElementById('cueZh').textContent=`「${inf.zh}」`;
+  document.getElementById('cuePhon').textContent=inf.phon?`🗣️ 台語唸法：${inf.phon}`:'';
+  document.getElementById('cueCtx').textContent=subLabel||'';
+  const spk=document.getElementById('cueSpk');
+  spk.style.display=SAY_AUDIO[twText]?'':'none';
+  const favBtn=document.getElementById('cueFav');
+  const isF=!!(S.favWords&&S.favWords[twText]);
+  favBtn.textContent=isF?'★ 已收藏':'☆ 收藏常用';
+  document.getElementById('cueModal').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeCueModal(){
+  document.getElementById('cueModal').classList.remove('on');
+  document.body.style.overflow='';
+}
+function nextRandomCue(){
+  const all=collectAllWords();
+  const pool=(wf==='fav')?all.filter(x=>S.favWords&&S.favWords[x.t]):all;
+  const src=pool.length?pool:all;
+  const pick=src[Math.floor(Math.random()*src.length)];
+  if(pick) openCueModal(pick.t,`${pick.icon} ${pick.stepTitle}｜${pick.r}`);
+}
+document.getElementById('btnRandomCue').onclick=nextRandomCue;
+document.getElementById('cueClose').onclick=closeCueModal;
+document.getElementById('cueNext').onclick=nextRandomCue;
+document.getElementById('cueSpk').onclick=()=>{if(cueCurrent) speak(cueCurrent.t);};
+document.getElementById('cueCopy').onclick=()=>{if(cueCurrent) copyTextSafe(getSayInfo(cueCurrent.t).zh,'📋 已複製這句吉祥話');};
+document.getElementById('cueFav').onclick=()=>{
+  if(!cueCurrent) return;
+  S.favWords=S.favWords||{};
+  S.favWords[cueCurrent.t]=!S.favWords[cueCurrent.t];
+  save(); renderWords();
+  document.getElementById('cueFav').textContent=S.favWords[cueCurrent.t]?'★ 已收藏':'☆ 收藏常用';
+  showToast(S.favWords[cueCurrent.t]?'⭐ 已加入我的最愛':'已從最愛移除');
+};
+
+let wordPlaylistPlaying=false, wordPlaylistIdx=0, wordPlaylistArr=[];
+function stopWordPlaylist(){
+  wordPlaylistPlaying=false;
+  const btn=document.getElementById('btnPlayAllWords');
+  if(btn) btn.textContent='▶️ 連續播放練習';
+  if(twPlayer){try{twPlayer.pause();twPlayer.onended=()=>setVoiceStatus('');}catch(_){}}
+  setVoiceStatus('');
+}
+function playNextInList(){
+  if(!wordPlaylistPlaying||wordPlaylistIdx>=wordPlaylistArr.length){stopWordPlaylist();showToast('✅ 吉祥話連續播放完畢');return;}
+  const item=wordPlaylistArr[wordPlaylistIdx++];
+  const src=SAY_AUDIO[item.t];
+  if(!src){playNextInList();return;}
+  if(!twPlayer){twPlayer=new Audio();twPlayer.preload='auto';}
+  twPlayer.src=src;
+  setVoiceStatus(`🔊 連播練習 (${wordPlaylistIdx}/${wordPlaylistArr.length})：${item.info.zh.slice(0,16)}…`);
+  twPlayer.onended=()=>{if(wordPlaylistPlaying) setTimeout(playNextInList,450);};
+  twPlayer.onerror=()=>{if(wordPlaylistPlaying) playNextInList();};
+  const p=twPlayer.play(); if(p&&p.catch) p.catch(()=>stopWordPlaylist());
+}
+document.getElementById('btnPlayAllWords').onclick=()=>{
+  if(wordPlaylistPlaying){stopWordPlaylist();return;}
+  const q=(wordQuery||'').trim().toLowerCase();
+  const favMap=S.favWords||{};
+  const seen=new Set();
+  wordPlaylistArr=collectAllWords().filter(x=>{
+    if(!SAY_AUDIO[x.t]||seen.has(x.t)) return false;
+    if(wf==='fav'&&!favMap[x.t]) return false;
+    if(wf!=='all'&&wf!=='fav'&&x.k!==wf) return false;
+    const hay=(x.info.zh+' '+x.info.phon+' '+x.stepTitle+' '+x.r+' '+x.t).toLowerCase();
+    if(q&&!hay.includes(q)) return false;
+    seen.add(x.t); return true;
+  });
+  if(!wordPlaylistArr.length){showToast('目前篩選結果沒有可播放的台語語音');return;}
+  wordPlaylistPlaying=true; wordPlaylistIdx=0;
+  document.getElementById('btnPlayAllWords').textContent='⏹️ 停止連播';
+  playNextInList();
+};
+
+// 全站吉祥話卡片互動按鈕事件代理（收藏／大字提詞卡／複製）
+document.addEventListener('click',e=>{
+  const fav=e.target.closest('button[data-fav-word]');
+  if(fav){
+    const t=fav.dataset.favWord;
+    S.favWords=S.favWords||{};
+    S.favWords[t]=!S.favWords[t];
+    save();
+    fav.classList.toggle('fav-on',!!S.favWords[t]);
+    fav.textContent=S.favWords[t]?'★':'☆';
+    renderWords();
+    showToast(S.favWords[t]?'⭐ 已收藏到「我的最愛」':'已取消收藏');
+    return;
+  }
+  const cue=e.target.closest('button[data-cue-word]');
+  if(cue){openCueModal(cue.dataset.cueWord,cue.dataset.cueSub||'');return;}
+  const cp=e.target.closest('button[data-copy-word]');
+  if(cp){copyTextSafe(cp.dataset.copyWord,'📋 已複製這句吉祥話');return;}
+});
+
 /* ================= 分頁 ================= */
 document.querySelector('nav').onclick=e=>{
   const b=e.target.closest('button'); if(!b) return;
@@ -5235,7 +6305,7 @@ document.querySelector('nav').onclick=e=>{
   window.scrollTo(0,0);
 };
 
-function renderAll(){const g=giftState();S.wedMode=(g.dayMode==='sameDay')?'sameDay':'split';updateVoiceBar();renderFlow('eng');renderFlow('wed');renderCL();renderWords();renderGift();renderCaseUi(false);}
+function renderAll(){const g=giftState();S.wedMode=(g.dayMode==='sameDay')?'sameDay':'split';updateVoiceBar();renderFlow('eng');renderFlow('wed');renderCL();renderWords();renderGift();renderCaseUi(false);renderDashBar();}
 bindFlow('eng');bindFlow('wed');renderAll();renderCaseUi(true);
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
